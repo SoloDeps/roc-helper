@@ -50,20 +50,20 @@ const content: Record<"male" | "female" | "male2", ContentItem> = {
   },
   // Temporary
   female: {
-    imgClass: "h-60 left-[95px] hidden md:block",
-    image: "/images/characters/female_japan.webp",
+    imgClass: "h-60 left-[73px] hidden md:block",
+    image: "/images/characters/female_he.webp",
     textClass: "ps-5 md:ps-44",
-    text: "Welcome, distant friend.",
+    text: "Welcome, esteemed friend.",
     description:
-      "Here, you can view the resources you need.\nMay you find everything in its right place.",
+      "A great kingdom demands wisdom and foresight.\nMay these tools guide your empire to prosperity.",
   },
   male: {
     imgClass: "h-60 left-28 hidden md:block",
-    image: "/images/characters/male_japan.webp",
-    textClass: "ps-5 md:ps-52",
-    text: "So, you have come.",
+    image: "/images/characters/male_he.webp",
+    textClass: "ps-5 md:ps-60",
+    text: "Well, look who's aboard!",
     description:
-      "A great work cannot be rushed.\nA wise lord raises new halls before the empire can flourish.",
+      "A fine ship is never truly finished.\nCome, let's add something new!",
   },
 };
 

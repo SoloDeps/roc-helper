@@ -9,7 +9,7 @@ export default function Home() {
         <div className="flex flex-col gap-4 size-full max-w-4xl">
           <div className="relative shrink-0 h-36 md:h-44 overflow-hidden rounded-xl border shadow-xs">
             <Image
-              src="/images/banners/banner3.webp"
+              src="/images/banners/banner_he.webp"
               alt=""
               width={900}
               height={200}
