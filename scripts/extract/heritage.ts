@@ -319,8 +319,17 @@ function translate(src: SourceIndex, key: string): string {
 // `gameDesignAge` est déclaré là-bas comme « seul pont » avec le vocabulaire
 // d'extraction. Rien n'est redéclaré ici.
 
-const AGES = ERAS.map((era) => era.gameDesignAge);
-const AGE_INDEX = new Map(AGES.map((age, i) => [age, i]));
+const PROJECT_AGES = ERAS.map((era) => era.gameDesignAge);
+const AGE_INDEX = new Map(PROJECT_AGES.map((age, i) => [age, i]));
+
+/**
+ * Les ères du projet que le game design déclare (`AgeDefinition`).
+ *
+ * Le projet peut annoncer une ère avant le game design (HE) : sans `order`,
+ * aucune formule lisant `playerAgeOrder` ne s'évalue pour elle. Elle est donc
+ * absente de l'extraction, et y entrera d'elle-même dès qu'elle sera déclarée.
+ */
+let AGES: string[] = [];
 const ABBR_BY_AGE = new Map(ERAS.map((era) => [era.gameDesignAge, era.abbr]));
 
 /** Les âges projet gouvernés par `age`, jusqu'au palier suivant exclu (C9). */
@@ -1483,6 +1492,22 @@ function extractReward(raw: Json, chance: number | null, ctx: EffectContext): He
     }
     case "resource": {
       node.definitionId = asString(reward.resource);
+      // Le montant est soit fixe (`amount`), soit une formule Lua évaluée au
+      // niveau du vault et à l'ère du joueur (`dynamicAmountId`).
+      const dynamicAmountId = asString(reward.dynamicAmountId);
+      if (dynamicAmountId !== null && node.definitionId !== null) {
+        const resources = [toProjectResourceKey(node.definitionId)];
+        const { curve, ageCurve } = luaCurves(ctx.src, dynamicAmountId, ctx.levels, null);
+        node.curve = curve;
+        node.ageCurve =
+          ageCurve === null
+            ? null
+            : { ...ageCurve, entries: ageCurve.entries.map((entry) => ({ ...entry, resources })) };
+        node.resources = resources;
+      }
+      if (node.amount === null && node.curve === null && node.ageCurve === null) {
+        fail(`Ressource de coffre sans montant : ${node.definitionId} (${ctx.effectId})`);
+      }
       break;
     }
   }
@@ -1749,6 +1774,19 @@ function toRegistryKey(themeId: string): string {
   return `heritage_${snake}`;
 }
 
+/**
+ * Évolutifs rattachés à la main, par `themeId` de vault.
+ *
+ * Grain Mill vient de l'event celtique et son jeton porte bien un
+ * `HeritageContributionTraitDTO`, mais `eligibleResourceIds` du vault celtique
+ * ne le liste pas encore (1.154.2), alors que Camel Camp, son équivalent mongol,
+ * est listé. `eligibleResourceIds` reste fidèle à la source ; cette entrée ne
+ * complète que la liste des bâtiments, et devient sans effet si le jeu l'ajoute.
+ */
+const EXTRA_EVOLVING_BUILDINGS: Record<string, string[]> = {
+  "heritage_vault.Heritage_Celtic": ["Building_EventCeltic_Evolving_GrainMill_1"],
+};
+
 /** `EvolutionToken|Building_X` → `Building_X`. */
 function evolvingBuildingIdOf(resourceId: string): string | null {
   const match = /^EvolutionToken\|(.+)$/.exec(resourceId);
@@ -1757,6 +1795,7 @@ function evolvingBuildingIdOf(resourceId: string): string | null {
 
 export function extractHeritage(root: string): HeritageExtractBundle {
   const src = loadSource(root);
+  AGES = PROJECT_AGES.filter((age) => src.ageOrder.has(age));
   const gaps = new GapCollector();
   const warnings: string[] = [];
 
@@ -1881,9 +1920,14 @@ export function extractHeritage(root: string): HeritageExtractBundle {
       order: asNumber(definition.order),
       maxLevel,
       eligibleResourceIds,
-      eligibleEvolvingBuildingIds: eligibleResourceIds
-        .map(evolvingBuildingIdOf)
-        .filter((id): id is string => id !== null),
+      eligibleEvolvingBuildingIds: [
+        ...new Set([
+          ...eligibleResourceIds
+            .map(evolvingBuildingIdOf)
+            .filter((id): id is string => id !== null),
+          ...(EXTRA_EVOLVING_BUILDINGS[themeId] ?? []),
+        ]),
+      ],
       slots: asArray(definition.slots)
         .map((raw) => extractSlot(raw, themeId))
         .sort((a, b) => a.slotIndex - b.slotIndex),

@@ -42,11 +42,11 @@ import type {
   BuildingBonusFormat,
   BuildingBonusScope,
 } from "@/data/buildings/generated/types";
-import { GAME_DESIGN_AGE_BY_ERA } from "@/data/config";
+import { ERAS, GAME_DESIGN_AGE_BY_ERA, type EraDefinition } from "@/data/config";
 import { evaluateLuaFormula } from "@/resolvers/lua-formula";
 import type { EraCode } from "@/types/shared";
 
-import { bonusKey, getBonusLabel } from "./bonus";
+import { bonusKey, getScopedBonusLabel } from "./bonus";
 import { resolveBonus, resolveByAgeAndLevel, resolveByLevel } from "./building-curves";
 import {
   getConstructionCost as getEvolvingConstructionCost,
@@ -54,6 +54,15 @@ import {
   getEvolvingBuildingByDefinitionId,
   getUpgradeCost as getEvolvingUpgradeCost,
 } from "./evolving-buildings";
+
+/**
+ * Les ères que le Heritage Vault sait calculer : celles que le game design
+ * déclare. Une ère seulement annoncée par le projet (HE) n'a pas encore de
+ * montants ; elle rejoint cette liste à l'extraction qui la déclarera.
+ */
+export const HERITAGE_ERAS: EraDefinition[] = ERAS.filter(
+  (era) => HERITAGE_EXTRACT.playerAgeOrderByAge[era.gameDesignAge] !== undefined,
+);
 
 // ═════════════════════════════════════════════════════════════════════════════
 // CONVENTIONS ASSUMÉES
@@ -629,7 +638,7 @@ function resolveOne(
   const value = reading?.amount ?? null;
   return {
     type: bonus.type,
-    label: getBonusLabel(bonus.type, bonus.instance),
+    label: getScopedBonusLabel(bonus),
     value,
     amplified: amplifyBonusValue(bonus.type, value, multiplier),
     format: bonus.format,

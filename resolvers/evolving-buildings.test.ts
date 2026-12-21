@@ -18,8 +18,8 @@ function pick(bonuses: ResolvedEvolvingBonus[], type: string): ResolvedEvolvingB
 }
 
 describe("catalogue", () => {
-  it("expose les 46 bâtiments évolutifs, tous à 60 niveaux", () => {
-    expect(EVOLVING_BUILDINGS).toHaveLength(46);
+  it("expose les 48 bâtiments évolutifs, tous à 60 niveaux", () => {
+    expect(EVOLVING_BUILDINGS).toHaveLength(48);
     for (const building of EVOLVING_BUILDINGS) {
       expect(building.maxLevel, building.key).toBe(60);
       expect(building.key, building.chainKey).toMatch(/^evolving_/);
@@ -28,7 +28,7 @@ describe("catalogue", () => {
 
   it("`starLevels` reprend les paliers d'étoiles du game design", () => {
     expect(getEvolvingBuilding("evolving_aqueduct")?.starLevels).toEqual([10, 20, 30, 40, 60]);
-    // 3 des 46 sont décalés d'un niveau (03-batiments.md B9).
+    // 3 des 48 sont décalés d'un niveau (03-batiments.md B9).
     expect(getEvolvingBuilding("evolving_hydra")?.starLevels).toEqual([11, 21, 31, 41, 60]);
   });
 
@@ -143,7 +143,7 @@ describe("coût de montée en jetons d'évolution", () => {
     expect(resolved.upgradeCost).toBeNull();
   });
 
-  it("les 46 ont un barème, au niveau 1 comme au niveau 59", () => {
+  it("les 48 ont un barème, au niveau 1 comme au niveau 59", () => {
     for (const building of EVOLVING_BUILDINGS) {
       expect(getUpgradeCost(building.key, 1)?.evolution_tokens, building.key).toBeGreaterThan(0);
       expect(getUpgradeCost(building.key, 59)?.evolution_tokens, building.key).toBeGreaterThan(0);

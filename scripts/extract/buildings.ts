@@ -1345,6 +1345,51 @@ function agesGovernedBy(age: string, nextAge: string | null): string[] {
   return AGES.slice(from, to).map((a) => a.age);
 }
 
+/**
+ * Les `GoodRewardDTO` d'une feuille d'âge dont le montant est une formule Lua
+ * (`dynamicAmountId`) lisant `entityAgeOrder`, l'ère figée du bâtiment.
+ *
+ * Une telle feuille (`…_LateGothicEraAndLater`) couvre plusieurs ères avec un
+ * montant différent pour chacune : elle est résolue une fois par ère gouvernée.
+ */
+function hasDynamicGoodAmount(mapping: JsonObject): boolean {
+  return asArray(mapping.values).some((row) =>
+    asArray(asObject(asObject(row).then).rewards).some(
+      (reward) =>
+        shortType(reward) === "GoodRewardDTO" && asString(asObject(reward).dynamicAmountId) !== null,
+    ),
+  );
+}
+
+function resolveDynamicGoodAmounts(
+  src: SourceIndex,
+  mapping: JsonObject,
+  age: string,
+  warnings: string[],
+): JsonObject {
+  const entityAgeOrder = asNumber(asObject(src.byId.get(age)).order);
+  const values = asArray(mapping.values).map((row) => {
+    const then = asObject(asObject(row).then);
+    const rewards = asArray(then.rewards).map((raw) => {
+      const reward = asObject(raw);
+      const luaId = asString(reward.dynamicAmountId);
+      if (shortType(reward) !== "GoodRewardDTO" || luaId === null) return raw;
+      const script = asString(asObject(src.byId.get(luaId)).luaScript);
+      const foreign =
+        script === null
+          ? ["(script introuvable)"]
+          : collectLuaVariables(script).filter((name) => name !== "entityAgeOrder");
+      if (script === null || entityAgeOrder === null || foreign.length > 0) {
+        warnings.push(`Montant de bien non résolu : ${luaId} (${age}) ${foreign.join(", ")}`);
+        return raw;
+      }
+      return { ...reward, amount: round(evaluateLuaFormula(script, { entityAgeOrder })) };
+    });
+    return { ...asObject(row), then: { ...then, rewards } };
+  });
+  return { ...mapping, values };
+}
+
 function buildAgeCurve(
   src: SourceIndex,
   definitionId: string,
@@ -1386,14 +1431,36 @@ function buildAgeCurve(
       continue;
     }
     const leafMapping = firstMapping(leaf);
-    const curve = buildCurve(leafMapping, leafId, null, maxLevel, reader.value, flooredFormula);
-    if (curve === null) continue;
-    entries.push({
-      age,
-      appliesTo: agesGovernedBy(age, declared[index + 1]?.age ?? null),
-      resources: reader.resources(leafMapping).map((d) => projectProducedResource(d).key),
-      curve,
-    });
+    const governed = agesGovernedBy(age, declared[index + 1]?.age ?? null);
+    const readings = hasDynamicGoodAmount(leafMapping)
+      ? governed.map((governedAge) => ({
+          age: governedAge,
+          appliesTo: [governedAge],
+          dated: true,
+          mapping: resolveDynamicGoodAmounts(src, leafMapping, governedAge, warnings),
+        }))
+      : [{ age, appliesTo: governed, dated: false, mapping: leafMapping }];
+    for (const reading of readings) {
+      const curve = buildCurve(
+        reading.mapping,
+        leafId,
+        null,
+        maxLevel,
+        reader.value,
+        flooredFormula,
+      );
+      if (curve === null) continue;
+      entries.push({
+        age: reading.age,
+        appliesTo: reading.appliesTo,
+        // Un rang nu résolu pour UNE ère est un bien de cette ère.
+        resources: reader
+          .resources(leafMapping)
+          .map((d) => (reading.dated && /^Good\d$/.test(d) ? `DYN|${reading.age}_${d}` : d))
+          .map((d) => projectProducedResource(d).key),
+        curve,
+      });
+    }
   }
   return entries.length === 0 ? null : { indexedBy: "buildingAge", definitionId, entries };
 }

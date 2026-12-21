@@ -12,7 +12,7 @@ import {
   resolveEvolvingBuilding,
 } from "@/resolvers/evolving-buildings";
 import { bonusKey } from "@/resolvers/bonus";
-import { describeHeritageBonus } from "./effect-display";
+import { describeHeritageBonus, type DisplayableBonus } from "./effect-display";
 import { EffectIcon } from "./effect-icon";
 
 // ============================================================
@@ -492,5 +492,47 @@ describe("icône principale — aucun bonus ne retombe sur `info`", () => {
       instance: 1,
     } as never;
     expect(describeHeritageBonus(named, []).src).toContain("mead");
+  });
+});
+
+describe("réduction du temps de recrutement — une caserne, une unité", () => {
+  const TIME = "/images/icons/icon_time_boost.webp";
+  const recruitment = (bonuses: DisplayableBonus[]) =>
+    bonuses
+      .filter((bonus) => bonus.type === "recruitment_time_reduction")
+      .map((bonus) => {
+        const { src, overlaySrc, label } = describeHeritageBonus(bonus, []);
+        expect(overlaySrc).toBe(TIME);
+        return [src.replace(/^.*icon_unit_|\.webp$/g, ""), label];
+      });
+
+  // Unité relevée dans `BoostProductionTimeComponentDTO.buildingGroup`.
+  it.each([
+    ["heritage_winter", [["siege", "Siege Recruitment Time"]]],
+    ["heritage_mongol", [["cavalry", "Cavalry Recruitment Time"]]],
+    ["heritage_halloween", [["ranged", "Ranged Recruitment Time"]]],
+    ["heritage_celtic", [["heavyinfantry", "Heavy Infantry Recruitment Time"]]],
+    [
+      "heritage_persian",
+      [
+        ["infantry", "Infantry Recruitment Time"],
+        ["heavyinfantry", "Heavy Infantry Recruitment Time"],
+      ],
+    ],
+    // `buildingType: "barracks"` : toutes les casernes, donc le casque.
+    ["heritage_ath", [["general", "Recruitment Time Bonus"]]],
+  ])("vault %s", (key, expected) => {
+    const vault = resolveHeritageVault(key, 60, "LG")!;
+    expect(recruitment(vault.effects.flatMap((effect) => effect.bonuses))).toEqual(expected);
+  });
+
+  it.each([
+    ["evolving_sleigh_station", "siege"],
+    ["evolving_camel_camp", "cavalry"],
+    ["evolving_grain_mill", "heavyinfantry"],
+    ["evolving_dracula_castle", "ranged"],
+  ])("évolutif %s", (key, unit) => {
+    const building = resolveEvolvingBuilding(key, 60, "LG")!;
+    expect(recruitment(building.bonuses).map(([icon]) => icon)).toEqual([unit]);
   });
 });

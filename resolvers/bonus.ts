@@ -231,6 +231,52 @@ export function getBonusLabel(type: string, instance = 1): string {
   return instance > 1 ? `${base} (${ordinal(instance)})` : base;
 }
 
+// ─── Portée par caserne ───────────────────────────────────────────────────────
+
+/** Unité recrutée par une caserne : la clé d'icône et le nom à afficher. */
+export interface BarracksUnit {
+  unitType: "infantry" | "heavyInfantry" | "ranged" | "cavalry" | "siege";
+  name: string;
+}
+
+const UNIT_BY_BARRACKS: Record<string, BarracksUnit> = {
+  infantryBarracks: { unitType: "infantry", name: "Infantry" },
+  heavyInfantryBarracks: { unitType: "heavyInfantry", name: "Heavy Infantry" },
+  rangedBarracks: { unitType: "ranged", name: "Ranged" },
+  cavalryBarracks: { unitType: "cavalry", name: "Cavalry" },
+  siegeBarracks: { unitType: "siege", name: "Siege" },
+};
+
+/**
+ * L'unité que vise un bonus limité à UNE caserne.
+ *
+ * Le game design cible soit une caserne (`buildingGroup: "siegeBarracks"`), soit
+ * toutes (`buildingType: "barracks"`, extrait en `scope: null` : vault ATH et
+ * Pirate Fortress). `null` dans ce second cas.
+ */
+export function getBarracksUnit(
+  scope: { kind: string; value: string } | null,
+): BarracksUnit | null {
+  if (scope?.kind !== "buildingGroup") return null;
+  return UNIT_BY_BARRACKS[scope.value] ?? null;
+}
+
+/**
+ * `getBonusLabel`, précédé de l'unité quand le bonus n'en vise qu'une.
+ *
+ * « Bonus » tombe alors : « Heavy Infantry Recruitment Time Bonus » élargissait
+ * la colonne du tableau des paliers.
+ */
+export function getScopedBonusLabel(bonus: {
+  type: string;
+  instance: number;
+  scope: { kind: string; value: string } | null;
+}): string {
+  const label = getBonusLabel(bonus.type, bonus.instance);
+  const unit = getBarracksUnit(bonus.scope);
+  return unit === null ? label : `${unit.name} ${label.replace(/ Bonus$/, "")}`;
+}
+
 // ─── Stable identity ──────────────────────────────────────────────────────────
 
 /**

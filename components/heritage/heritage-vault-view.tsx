@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { ERAS } from "@/data/config";
 import type { EraCode } from "@/types/shared";
 import {
   HERITAGE_KEEPER_MAX_REPUTATION_LEVEL,
@@ -12,6 +11,7 @@ import {
   getHeritageVaultBySlug,
   heritageVaultSlug,
   resolveHeritageVault,
+  HERITAGE_ERAS,
 } from "@/resolvers/heritage";
 import {
   getHeritageVaultPortraitUrl,
@@ -140,11 +140,11 @@ function syncVaultUrl(vaultKey: string, tab: HeritageTab) {
  * explicite, plutôt qu'une dérivation qui donnerait une borne fausse.
  */
 const HERITAGE_VAULT_MIN_ERA: EraCode = "BE";
-const HERITAGE_VAULT_MIN_ERA_INDEX = ERAS.findIndex(
+const HERITAGE_VAULT_MIN_ERA_INDEX = HERITAGE_ERAS.findIndex(
   (era) => era.abbr === HERITAGE_VAULT_MIN_ERA,
 );
 
-const ERA_OPTIONS = ERAS.filter((_, index) => index >= HERITAGE_VAULT_MIN_ERA_INDEX).map(
+const ERA_OPTIONS = HERITAGE_ERAS.filter((_, index) => index >= HERITAGE_VAULT_MIN_ERA_INDEX).map(
   (era) => ({ value: era.abbr, label: era.name }),
 );
 

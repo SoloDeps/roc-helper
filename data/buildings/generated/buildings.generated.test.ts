@@ -24,16 +24,16 @@ const ERA_GOOD = /^(primary|secondary|tertiary)_([a-z]{2})$/;
 const ERA_ABBRS: Set<string> = new Set(ERAS.map((era) => era.abbr));
 
 describe("bâtiments — extraction", () => {
-  it("194 chaînes pour 695 définitions, 146 projetées vers l'app", () => {
-    expect(BUILDING_EXTRACT.buildings.length).toBe(194);
+  it("196 chaînes pour 697 définitions, 148 projetées vers l'app", () => {
+    expect(BUILDING_EXTRACT.buildings.length).toBe(196);
     const definitions = BUILDING_EXTRACT.buildings.reduce(
       (total, building) => total + building.levels.length,
       0,
     );
-    expect(definitions).toBe(695);
-    expect(BUILDING_RAW_DATA.length).toBe(146);
+    expect(definitions).toBe(697);
+    expect(BUILDING_RAW_DATA.length).toBe(148);
     expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "app").length).toBe(100);
-    expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "evolving").length).toBe(46);
+    expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "evolving").length).toBe(48);
   });
 
   // `BuildingRawEntry` porte les dimensions par chaîne : ce serait une perte si
@@ -263,9 +263,9 @@ describe("bâtiments — vocabulaire de bonus", () => {
     }
   });
 
-  it("les 46 `evolving` plafonnent à 60 (§1.3)", () => {
+  it("les 48 `evolving` plafonnent à 60 (§1.3)", () => {
     const evolving = BUILDING_EXTRACT.buildings.filter((b) => b.buildingType === "evolving");
-    expect(evolving.length).toBe(46);
+    expect(evolving.length).toBe(48);
     for (const building of evolving) {
       expect(building.levelUp?.maxLevel, building.chainKey).toBe(60);
       expect(building.levels.length, building.chainKey).toBe(1);

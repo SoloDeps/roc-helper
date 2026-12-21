@@ -141,8 +141,11 @@ describe("catalogue", () => {
       "Building_EventJapan_Evolving_Shrine_1",
     ]);
     const total = HERITAGE_VAULTS.reduce((n, v) => n + v.eligibleEvolvingBuildingIds.length, 0);
-    // Les 43 jetons portant un `HeritageContributionTraitDTO`, sur 46 évolutifs.
-    expect(total).toBe(43);
+    // 44 jetons listés par les vaults, plus Grain Mill rattaché à la main.
+    expect(total).toBe(45);
+    expect(getHeritageVault("heritage_celtic")!.eligibleEvolvingBuildingIds).toContain(
+      "Building_EventCeltic_Evolving_GrainMill_1",
+    );
   });
 });
 
@@ -789,10 +792,10 @@ describe("vocabulaire de bonus", () => {
       // Cap » sur des tentatives de chasse au trésor.
       expect(bonus.resource, type).toBe("treasure_hunt_attempt");
     }
-    // Le plafond monte de 4 à 9 tentatives sur les 60 niveaux — un compte entier.
+    // Le plafond monte de 5 à 9 tentatives sur les 60 niveaux — un compte entier.
     const cap = findBonus("regeneration_cap");
     expect(cap.format).toBe("integer");
-    expect(cap.curve?.effective[0]).toBe(4);
+    expect(cap.curve?.effective[0]).toBe(5);
     expect(cap.curve?.effective[59]).toBe(9);
     // Les deux clés Wonders restent intactes et distinctes de la paire générique.
     expect(BONUS_LABELS.research_point_cap).toBe("Research Point Cap");
@@ -1128,12 +1131,13 @@ describe("bâtiments évolutifs éligibles", () => {
     expect(wreckSignatures).toEqual(expected);
   });
 
-  it("le vault celtique donne ses quatre bâtiments, dans l'ordre du game design", () => {
+  it("le vault celtique donne ses quatre bâtiments, dans l'ordre du game design, puis Grain Mill", () => {
     expect(getEligibleEvolvingBuildings("heritage_celtic").map((b) => b.name)).toEqual([
       "Celtic Broch",
       "Grand Smithy",
       "Druid Grove",
       "Celtic Arch",
+      "Grain Mill",
     ]);
   });
 
@@ -1302,5 +1306,34 @@ describe("portraits des vaults", () => {
 
   it("un thème inconnu rend null, pas une image inventée", () => {
     expect(getHeritageVaultPortraitUrl("heritage_vault.Heritage_Inexistant")).toBeNull();
+  });
+});
+
+describe("coffres — montants en formule Lua (`dynamicAmountId`)", () => {
+  const chest = (key: string, level: number) => {
+    const vault = resolveHeritageVault(key, level, "LG")!;
+    const amounts = new Map<string, number | null>();
+    const visit = (nodes: ReturnType<typeof resolveChestRewards>) =>
+      nodes.forEach((node) => {
+        if (node.resources.length > 0) amounts.set(node.resources[0], node.amount);
+        visit(node.children);
+      });
+    vault.effects.forEach((e) => visit(resolveChestRewards(e.rewards, level, "LG")));
+    return amounts;
+  };
+
+  // Valeurs attendues calculées à la main depuis les scripts, à `playerAgeOrder` 15 :
+  // ⌊340000 × (14n + 6) / d⌋ pièces, ⌊255000 × (14n + 6) / d⌋ nourriture.
+  it("Khan's Games verse pièces et nourriture selon le niveau (d = 250)", () => {
+    expect(chest("heritage_mongol", 40).get("coins")).toBe(769_760);
+    expect(chest("heritage_mongol", 40).get("food")).toBe(577_320);
+    expect(chest("heritage_mongol", 60).get("coins")).toBe(1_150_560);
+  });
+
+  it("les 4 autres coffres concernés ont un montant (d = 300)", () => {
+    expect(chest("heritage_world_fair", 40).get("coins")).toBe(641_466);
+    for (const key of ["heritage_polynesian", "heritage_mali_empire", "heritage_thai"]) {
+      expect(chest(key, 40).get("food"), key).toBe(481_100);
+    }
   });
 });

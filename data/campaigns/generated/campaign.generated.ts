@@ -14,8 +14,8 @@ import type {
 /** Extraction complète et fidèle du domaine Campaign. */
 export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
   "generatedFrom": {
-    "gameDesignChecksum": "45gEaibPziT8_c3f7a67c84112e8d27c89ebccd70b9e9",
-    "locaChecksum": "1+O0wMFBKpPJ",
+    "gameDesignChecksum": "COBbNqqf1EfB_c3f7a67c84112e8d27c89ebccd70b9e9",
+    "locaChecksum": "tToywP9NYVG6",
     "locale": "en_DK"
   },
   "ages": [
@@ -44600,19 +44600,6 @@ export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
       "crossAgeRequiresCodes": [],
       "regionRewards": [
         {
-          "type": "IncreaseTradingCultureExpansionsRewardDTO",
-          "ownId": null,
-          "payload": {
-            "tradingCultureDefinitionId": "trading_culture.OttomanEmpire",
-            "amount": 1
-          },
-          "projection": {
-            "resource": "trading_culture_ottomanempire",
-            "amount": 1,
-            "name": null
-          }
-        },
-        {
           "type": "ResourceRewardDTO",
           "ownId": null,
           "payload": {
@@ -44622,6 +44609,19 @@ export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
           "projection": {
             "resource": "research_points",
             "amount": 5,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 100
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 100,
             "name": null
           }
         }
@@ -46547,19 +46547,6 @@ export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
       "crossAgeRequiresCodes": [],
       "regionRewards": [
         {
-          "type": "IncreaseTradingCultureExpansionsRewardDTO",
-          "ownId": null,
-          "payload": {
-            "tradingCultureDefinitionId": "trading_culture.OttomanEmpire",
-            "amount": 1
-          },
-          "projection": {
-            "resource": "trading_culture_ottomanempire",
-            "amount": 1,
-            "name": null
-          }
-        },
-        {
           "type": "ResourceRewardDTO",
           "ownId": null,
           "payload": {
@@ -46569,6 +46556,19 @@ export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
           "projection": {
             "resource": "research_points",
             "amount": 8,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 100
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 100,
             "name": null
           }
         }
@@ -64320,12 +64320,12 @@ export const CAMPAIGN_RAW_DATA: CampaignRawRegion[] = [
     },
     "regionRewards": [
       {
-        "resource": "trading_culture_ottomanempire",
-        "amount": 1
-      },
-      {
         "resource": "research_points",
         "amount": 5
+      },
+      {
+        "resource": "gears",
+        "amount": 100
       }
     ],
     "parts": [
@@ -65070,12 +65070,12 @@ export const CAMPAIGN_RAW_DATA: CampaignRawRegion[] = [
     },
     "regionRewards": [
       {
-        "resource": "trading_culture_ottomanempire",
-        "amount": 1
-      },
-      {
         "resource": "research_points",
         "amount": 8
+      },
+      {
+        "resource": "gears",
+        "amount": 100
       }
     ],
     "parts": [

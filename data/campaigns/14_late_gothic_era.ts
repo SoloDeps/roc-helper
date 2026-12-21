@@ -325,8 +325,8 @@ export const campaign_LG: CampaignRegion[] = [
     required: ["lg_9"],
     scout: { coins: 1700000, duration: 16200 },
     regionRewards: [
-      { resource: "trading_culture_ottomanempire", amount: 1 },
       { resource: "research_points", amount: 5 },
+      { resource: "gears", amount: 100 },
     ],
     parts: [
       {
@@ -634,8 +634,8 @@ export const campaign_LG: CampaignRegion[] = [
     required: ["lg_19"],
     scout: { coins: 2000000, duration: 16200 },
     regionRewards: [
-      { resource: "trading_culture_ottomanempire", amount: 1 },
       { resource: "research_points", amount: 8 },
+      { resource: "gears", amount: 100 },
     ],
     parts: [
       {

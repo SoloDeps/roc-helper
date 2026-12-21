@@ -31,7 +31,7 @@ import type {
 } from "@/data/buildings/generated/types";
 import type { EraCode } from "@/types/shared";
 
-import { getBonusLabel } from "./bonus";
+import { getScopedBonusLabel } from "./bonus";
 import { resolveBonus, resolveByLevel } from "./building-curves";
 
 // ─── Catalogue ────────────────────────────────────────────────────────────────
@@ -56,7 +56,7 @@ export interface EvolvingBuilding {
  * `evolvingAztecGardenBath`, la loca du jeu y a mis le libellé du JETON —
  * « 'Aztec Garden Bath' Evolution Token » — au lieu du nom du bâtiment
  * (`Base.Buildings.…_1_Name` dit bien « Aztec Garden Bath »). C'est une
- * anomalie de la donnée amont, pas de l'extraction : 1 cas sur les 44.
+ * anomalie de la donnée amont, pas de l'extraction : 1 cas sur les 48.
  *
  * La forme est reconnaissable et régulière — c'est exactement le patron que
  * la loca applique à TOUS les jetons (« 'Madrasa' Evolution Token ») — donc
@@ -71,7 +71,7 @@ function buildingName(name: string): string {
   return TOKEN_LABEL.exec(name)?.[1] ?? name;
 }
 
-/** Les 44 bâtiments évolutifs, dans l'ordre de l'extraction. */
+/** Les 48 bâtiments évolutifs, dans l'ordre de l'extraction. */
 export const EVOLVING_BUILDINGS: EvolvingBuilding[] = BUILDING_EXTRACT.buildings
   .filter((chain) => chain.buildingType === "evolving")
   .map((chain) => ({
@@ -177,7 +177,7 @@ function resolveOne(bonus: BuildingBonus, age: string, level: number): ResolvedE
   const reading = resolveBonus(bonus, age, level);
   return {
     type: bonus.type,
-    label: getBonusLabel(bonus.type, bonus.instance),
+    label: getScopedBonusLabel(bonus),
     value: reading?.amount ?? null,
     format: bonus.format,
     scope: bonus.scope,
@@ -212,7 +212,7 @@ export function getUpgradeCost(key: string, level: number): EvolvingUpgradeCost 
  * Jetons facturés pour CONSTRUIRE le bâtiment, c'est-à-dire obtenir son
  * niveau 1 — distinct de `getUpgradeCost`, qui ne facture que les montées
  * ultérieures. `ConstructionComponentDTO.start` du premier maillon, sur les
- * 44 bâtiments évolutifs, ne porte jamais qu'une seule ligne : le jeton
+ * 48 bâtiments évolutifs, ne porte jamais qu'une seule ligne : le jeton
  * propre au bâtiment (vérifié à l'extraction, aucune exception).
  *
  * `null` sur une clé inconnue ou un premier maillon sans coût déclaré.

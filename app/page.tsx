@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HomeCards } from "@/components/cards/home-card";
+import { GAME_VERSION } from "@/data/game-version.generated";
 import { SITE_TAGLINE } from "@/lib/seo";
 
 export default function Home() {
@@ -36,6 +37,9 @@ export default function Home() {
             </div>
           </div>
           <HomeCards />
+          <p className="mt-auto self-end pb-3 text-[13px] font-medium tabular-nums text-muted-foreground">
+            Game data v{GAME_VERSION}
+          </p>
         </div>
       </div>
     </div>

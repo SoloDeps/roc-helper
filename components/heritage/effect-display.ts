@@ -24,7 +24,7 @@ import {
   getItemIconLocal,
   getUnitIconLocal,
 } from "@/lib/utils";
-import { formatBonusValue } from "@/resolvers/bonus";
+import { formatBonusValue, getBarracksUnit } from "@/resolvers/bonus";
 import {
   resolveChestRewards,
   type ResolvedChestReward,
@@ -291,7 +291,14 @@ function bonusIconsBase(
     }
   }
   if (bonus.type === "recruitment_time_reduction") {
-    return { src: resolveIconPath("icon_unit_general"), overlaySrc: resolveIconPath("icon_time_boost"), good: null };
+    // Le casque (`icon_unit_general`) veut dire « toutes les troupes » : réservé
+    // aux bonus sans caserne précise. Les autres montrent l'unité, comme en jeu.
+    const unit = getBarracksUnit(scope);
+    return {
+      src: resolveIconPath(unit === null ? "icon_unit_general" : UNIT_ICONS[unit.unitType]),
+      overlaySrc: resolveIconPath("icon_time_boost"),
+      good: null,
+    };
   }
   if (bonus.type.startsWith("culture_")) {
     return { src: imagesUrl.cultureBoost, overlaySrc: null, good: null };

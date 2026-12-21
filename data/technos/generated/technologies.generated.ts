@@ -14,8 +14,8 @@ import type {
 /** Extraction complète et fidèle du domaine Technologies. */
 export const TECHNOLOGY_EXTRACT: TechnologyExtractBundle = {
   "generatedFrom": {
-    "gameDesignChecksum": "45gEaibPziT8_c3f7a67c84112e8d27c89ebccd70b9e9",
-    "locaChecksum": "1+O0wMFBKpPJ",
+    "gameDesignChecksum": "COBbNqqf1EfB_c3f7a67c84112e8d27c89ebccd70b9e9",
+    "locaChecksum": "tToywP9NYVG6",
     "locale": "en_DK"
   },
   "ages": [

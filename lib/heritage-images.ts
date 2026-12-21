@@ -2,7 +2,7 @@
 // Images du domaine Heritage Vault.
 //
 // L'extraction ne porte AUCUN nom d'image pour ces bâtiments : `imageName` est
-// vide sur les 44 évolutifs comme sur les 13 bâtiments-marqueurs. La seule
+// vide sur les 48 évolutifs comme sur les 13 bâtiments-marqueurs. La seule
 // entrée disponible est donc le NOM affiché, et la convention du wiki est de
 // le reprendre mot pour mot, espaces en soulignés (« Grand Smithy » →
 // `Grand_Smithy.png`). Les jetons suivent la même règle, suffixés `_Token`.

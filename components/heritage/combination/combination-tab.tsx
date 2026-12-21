@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
 
-import { ERAS } from "@/data/config";
 import type { EraCode } from "@/types/shared";
 import {
   HERITAGE_KEEPER_MAX_REPUTATION_LEVEL,
@@ -17,6 +16,7 @@ import {
   tokensToVaultLevel,
   type HeritageEligibleBuilding,
   type ResolvedHeritageVault,
+  HERITAGE_ERAS,
 } from "@/resolvers/heritage";
 import { resolveEvolvingBuilding } from "@/resolvers/evolving-buildings";
 import {
@@ -84,14 +84,14 @@ type BuildingPicker = { mode: "add" } | { mode: "edit"; cardId: string };
  * carte neuve, elle doit apparaître en tête du menu, pas tout en bas après un
  * défilement.
  */
-const ERA_OPTIONS = [...ERAS].reverse().map((era) => ({ value: era.abbr, label: era.name }));
+const ERA_OPTIONS = [...HERITAGE_ERAS].reverse().map((era) => ({ value: era.abbr, label: era.name }));
 
 /**
- * Ère par défaut d'une carte neuve : la DERNIÈRE de `ERAS`, jamais "CG"
+ * Ère par défaut d'une carte neuve : la DERNIÈRE de `HERITAGE_ERAS`, jamais "CG"
  * (Classical Greece, 4ᵉ sur ~15) qui traînait ici sans rapport avec l'ordre du
  * jeu. Dérivée de la liste pour rester juste si une ère est ajoutée derrière.
  */
-const LAST_ERA: EraCode = ERAS[ERAS.length - 1].abbr;
+const LAST_ERA: EraCode = HERITAGE_ERAS[HERITAGE_ERAS.length - 1].abbr;
 
 function levelOptions(maxLevel: number) {
   return Array.from({ length: maxLevel }, (_, i) => ({
