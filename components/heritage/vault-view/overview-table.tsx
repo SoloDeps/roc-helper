@@ -170,7 +170,7 @@ export function OverviewTable({
                 <td className="px-3 py-2 tabular-nums text-muted-foreground">
                   {effect.minLevel}
                 </td>
-                <td className="px-3 py-2">
+                <td className="px-2 py-2 !w-82.5">
                   <div className="flex items-center gap-2">
                     <EffectIcon src={src} overlaySrc={overlaySrc} extraSrcs={extraSrcs} alt={label} size={24} />
                     <span className="truncate font-medium text-muted-foreground">
