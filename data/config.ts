@@ -29,8 +29,6 @@ export interface EraDefinition {
   gameDesignAge: string;
   /** Libellé affiché, ex. "Late Gothic Era" */
   name: string;
-  /** Visuel de couverture */
-  image: string;
   /**
    * L'ère est-elle sortie en production ? `true` par défaut.
    *
@@ -50,106 +48,90 @@ export const ALL_ERAS: EraDefinition[] = [
     gameDesignAge: "StoneAge",
     id: "stone_age",
     name: "Stone Age",
-    image: "/eras/1_SA_cover.webp",
   },
   {
     abbr: "BA",
     gameDesignAge: "BronzeAge",
     id: "bronze_age",
     name: "Bronze Age",
-    image: "/eras/2_BA_cover.webp",
   },
   {
     abbr: "ME",
     gameDesignAge: "MinoanEra",
     id: "minoan_era",
     name: "Minoan Era",
-    image: "/eras/3_ME_cover.webp",
   },
   {
     abbr: "CG",
     gameDesignAge: "ClassicGreece",
     id: "classical_greece",
     name: "Classical Greece",
-    image: "/eras/4_CG_cover.webp",
   },
   {
     abbr: "ER",
     gameDesignAge: "EarlyRome",
     id: "early_rome",
     name: "Early Rome",
-    image: "/eras/5_ER_cover.webp",
   },
   {
     abbr: "RE",
     gameDesignAge: "RomanEmpire",
     id: "roman_empire",
     name: "Roman Empire",
-    image: "/eras/6_RE_cover.webp",
   },
   {
     abbr: "BE",
     gameDesignAge: "ByzantineEra",
     id: "byzantine_era",
     name: "Byzantine Era",
-    image: "/eras/7_BE_cover.webp",
   },
   {
     abbr: "AF",
     gameDesignAge: "AgeOfTheFranks",
     id: "age_of_the_franks",
     name: "Age of the Franks",
-    image: "/eras/8_AoF_cover.webp",
   },
   {
     abbr: "FA",
     gameDesignAge: "FeudalAge",
     id: "feudal_age",
     name: "Feudal Age",
-    image: "/eras/9_FA_cover.webp",
   },
   {
     abbr: "IE",
     gameDesignAge: "IberianEra",
     id: "iberian_era",
     name: "Iberian Era",
-    image: "/eras/10_IE_cover.webp",
   },
   {
     abbr: "KS",
     gameDesignAge: "KingdomOfSicily",
     id: "kingdom_of_sicily",
     name: "Kingdom of Sicily",
-    image: "/eras/11_KoS_cover.webp",
   },
   {
     abbr: "HM",
     gameDesignAge: "HighMiddleAges",
     id: "high_middle_ages",
     name: "High Middle Ages",
-    image: "/eras/12_HMA_cover.webp",
   },
   {
     abbr: "EG",
     gameDesignAge: "EarlyGothicEra",
     id: "early_gothic_era",
     name: "Early Gothic Era",
-    image: "/eras/13_EGE_cover.webp",
   },
   {
     abbr: "LG",
     gameDesignAge: "LateGothicEra",
     id: "late_gothic_era",
     name: "Late Gothic Era",
-    image: "/eras/14_LGE_cover.webp",
   },
   {
     abbr: "HE",
     gameDesignAge: "HanseaticEra",
     id: "hanseatic_era",
     name: "Hanseatic Era",
-    // Pas encore de visuel : la couverture s'ajoutera à la sortie.
-    image: "/eras/15_HE_cover.webp",
     released: false,
   },
 ];
