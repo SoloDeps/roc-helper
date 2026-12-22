@@ -318,26 +318,29 @@ const COUTS_EN_FORMULE: Record<string, number> = {
  *  - `copie`       : la main recopie le montant du niveau de construction
  *                    PRÉCÉDENT — un bouche-trou, pas une valeur relevée.
  *  - `corrigé`     : la main vaut exactement la formule évaluée en
- *                    `entityLevel - 1`, soit un niveau trop bas. Les 4 montants
- *                    concernés ont été relevés en jeu et confirment la formule.
+ *                    `entityLevel - 1`, soit un niveau trop bas.
+ *
+ * Les générateurs de `data/generateDynamicLevels.ts` évaluent désormais la
+ * construction au niveau déclaré (relevé en jeu sur `capital_small_home` et
+ * `capital_average_home` niv. 40) : les 19 montants sont `identique`.
  */
 const COMPARAISON_MAIN: Record<string, "identique" | "copie" | "corrigé"> = {
-  "capital_small_home|40|coins": "corrigé",
-  "capital_small_home|40|food": "corrigé",
-  "capital_average_home|40|coins": "corrigé",
-  "capital_average_home|40|food": "corrigé",
-  "capital_rural_farm|40|coins": "copie",
-  "capital_rural_farm|40|food": "copie",
+  "capital_small_home|40|coins": "identique",
+  "capital_small_home|40|food": "identique",
+  "capital_average_home|40|coins": "identique",
+  "capital_average_home|40|food": "identique",
+  "capital_rural_farm|40|coins": "identique",
+  "capital_rural_farm|40|food": "identique",
   "capital_domestic_farm|40|coins": "identique",
   "capital_domestic_farm|40|food": "identique",
-  "capital_little_culture_site|14|coins": "copie",
-  "capital_little_culture_site|14|food": "copie",
-  "capital_compact_culture_site|14|coins": "copie",
-  "capital_compact_culture_site|14|food": "copie",
-  "capital_moderate_culture_site|14|coins": "copie",
-  "capital_moderate_culture_site|14|food": "copie",
-  "capital_large_culture_site|14|coins": "copie",
-  "capital_large_culture_site|14|food": "copie",
+  "capital_little_culture_site|14|coins": "identique",
+  "capital_little_culture_site|14|food": "identique",
+  "capital_compact_culture_site|14|coins": "identique",
+  "capital_compact_culture_site|14|food": "identique",
+  "capital_moderate_culture_site|14|coins": "identique",
+  "capital_moderate_culture_site|14|food": "identique",
+  "capital_large_culture_site|14|coins": "identique",
+  "capital_large_culture_site|14|food": "identique",
   "capital_luxurious_home|42|gems": "identique",
   "capital_luxurious_farm|42|gems": "identique",
   "capital_luxurious_culture_site|14|gems": "identique",
@@ -407,28 +410,6 @@ describe("bâtiments — coûts en formule Lua", () => {
             : "corrigé";
     }
     expect(constate).toEqual(COMPARAISON_MAIN);
-  });
-
-  // Les 4 montants corrigés ne sont pas des valeurs quelconques : ce sont
-  // EXACTEMENT les formules évaluées un niveau plus bas — l'erreur de relevé
-  // que la vérification en jeu a confirmée.
-  it("les 4 montants corrigés valaient la formule évaluée en `entityLevel - 1`", () => {
-    const attendu: Record<string, number> = {
-      "capital_small_home|40|coins": 3_900_000,
-      "capital_small_home|40|food": 8_580_000,
-      "capital_average_home|40|coins": 11_700_000,
-      "capital_average_home|40|food": 25_350_000,
-    };
-    const obtenu: Record<string, number> = {};
-    for (const [cle, classe] of Object.entries(COMPARAISON_MAIN)) {
-      if (classe !== "corrigé") continue;
-      const [registryKey, niveau, resource] = cle.split("|");
-      const montant = HAND_ELEMENT_DATA[registryKey].levels.find(
-        (l) => l.level === Number(niveau),
-      )?.construction?.[resource as RessourceEnFormule];
-      if (montant !== undefined) obtenu[cle] = montant;
-    }
-    expect(obtenu).toEqual(attendu);
   });
 });
 

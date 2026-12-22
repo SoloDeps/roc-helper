@@ -98,13 +98,15 @@ describe("bascule — les champs déjà comparés par le diff sont inchangés", 
     expect(divergences).toEqual([]);
   });
 
-  it("les 7 chaînes concernées sont les seules à bouger", () => {
+  // Les générateurs évaluent désormais la construction au niveau déclaré : la
+  // main porte déjà les montants de l'extraction, le registre ne change rien.
+  it("aucune chaîne ne bouge : la main suit les formules de construction", () => {
     const bougent = CLES_MAIN.filter(
       (cle) =>
         JSON.stringify(HAND_ELEMENT_DATA[cle].levels) !==
         JSON.stringify(ELEMENT_DATA_REGISTRY[cle].levels),
     );
-    expect(bougent.sort()).toEqual(Object.keys(COUTS_REPRIS_A_LEXTRACTION).sort());
+    expect(bougent).toEqual([]);
   });
 
   // Vérifiés en jeu : la main les relevait un niveau trop bas.

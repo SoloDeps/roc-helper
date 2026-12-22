@@ -4,15 +4,15 @@ import { generateStandardLevels } from "@/data/generateDynamicLevels";
 export const domesticFarmDynamic = generateStandardLevels({
   buildingId: "domestic_farm",
   defaultMaxQty: 11,
-  goodsAmounts: [2800, 1500, 2000],
+  goodsAmounts: [2000, 2800, 1500],
   constructionGoodsAmount: 8000,
   upgrade: {
     coins: (l) => (l - 1) * 150000 - 2750000,
     food: (l) => (l - 1) * 70000 - 1510000,
   },
   construction: {
-    coins: (l) => (l - 1) * 6000000 - 199000000,
-    food: (l) => (l - 1) * 3000000 - 102000000,
+    coins: (l) => l * 6000000 - 199000000,
+    food: (l) => l * 3000000 - 102000000,
   },
 });
 

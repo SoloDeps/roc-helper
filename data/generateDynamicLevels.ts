@@ -36,9 +36,25 @@ function getGoods(era: EraCode, eraGoodsMap?: EraGoodsMap): EraGoods {
 // small_home, average_home, rural_farm, domestic_farm…
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Les formules Lua du game design (`Lua_Building_City_<Bâtiment>_*`) lues avec
+ * leur `entityLevel` :
+ *
+ *  - CONSTRUCTION : `entityLevel` = niveau construit (`level`). Le coût de
+ *    construction du niveau 40 est la formule évaluée en 40.
+ *  - UPGRADE : `entityLevel` = niveau de DÉPART (`level - 1`). Le coût pour
+ *    atteindre le niveau 41 est la formule évaluée en 40 — c'est elle qui
+ *    reproduit l'upgrade statique 39 → 40 de la chaîne EG.
+ */
 export interface StandardLevelConfig {
   buildingId: BuildingId;
   defaultMaxQty: number;
+  /**
+   * Montant de bien de l'upgrade, indexé par `eraPos - 1` (niveaux 1, 2, 3 de
+   * l'ère). `Lua_Building_City_*_LevelUp_GoodCost_1` le donne par
+   * `entityLevel % 3` sur le niveau de départ : `% 3 == 1` → `goodsAmounts[1]`,
+   * `% 3 == 2` → `goodsAmounts[2]`, `% 3 == 0` → `goodsAmounts[0]`.
+   */
   goodsAmounts: [number, number, number];
   constructionGoodsAmount: number;
   upgrade: {
@@ -75,7 +91,12 @@ export function generateStandardLevels(
     const eraPos = eraBuildingLevel(level);
     const currentEra = getEraForLevel(level);
     const previousEra = getPrevEra(currentEra);
-    const goodsEra = eraPos - 1 === 1 ? previousEra : currentEra;
+    // Les biens se lisent sur l'ère du niveau de DÉPART (`level - 1`), décalée
+    // d'une ère par `OffsetModulo_1` au 2e niveau : deux montées en biens de
+    // l'ère précédente (1er niveau : départ encore dans l'ère précédente ;
+    // 2e niveau : offset -1), puis une en biens de l'ère courante. Relevé en
+    // jeu : 40 et 41 en biens EG, 42 en biens LG.
+    const goodsEra = eraPos === 3 ? currentEra : previousEra;
     const goodsAmount = config.goodsAmounts[eraPos - 1];
 
     // ── Upgrade ──────────────────────────────────────────────────────────────
