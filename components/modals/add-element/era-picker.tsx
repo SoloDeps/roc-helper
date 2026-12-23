@@ -2,7 +2,6 @@
 
 import { Fragment, memo, type ReactNode } from "react";
 import Image from "next/image";
-import { Pin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Era } from "@/lib/constants";
@@ -51,17 +50,16 @@ export const EraPicker = memo<EraPickerProps>(
                 className="size-10 object-contain opacity-60 invert-100 dark:invert-0 shrink-0 select-none"
                 unoptimized
               />
-              <span className="flex flex-1 min-w-0 items-center gap-2">
+              <span className="flex flex-1 min-w-0 items-center gap-2.5">
                 {/* Deux lignes plutôt qu'une troncature : à 375 px, « Kingdom
                     of Sicily » ne tient pas sur une seule. */}
                 <span className="min-w-0 whitespace-normal line-clamp-2 text-sm font-medium leading-tight">
                   {era.name}
                 </span>
                 {isPinned(era) && (
-                  <Pin
-                    aria-label="Pinned"
-                    className="size-3.5 shrink-0 rotate-45 fill-current text-muted-foreground"
-                  />
+                  <span className="inline-flex h-[18px] shrink-0 items-center rounded-[4px] px-1 text-[11px] font-semibold uppercase leading-none tracking-wide border border-blue-600/40 bg-blue-500/10 text-blue-600 dark:border-blue-400/40 dark:bg-blue-400/10 dark:text-blue-400">
+                    New
+                  </span>
                 )}
               </span>
               <span className="hidden md:block shrink-0 text-muted-foreground [&_svg]:size-5">
