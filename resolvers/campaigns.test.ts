@@ -44,6 +44,8 @@ const SAISIE_A_LA_MAIN: Record<string, CampaignRegion[]> = {
 };
 
 const ERA_IDS_HAND = Object.keys(SAISIE_A_LA_MAIN);
+/** HE n'a jamais été saisie à la main : elle n'existe que dans l'extraction. */
+const ERA_IDS_ATTENDUES = [...ERA_IDS_HAND, "hanseatic_era"];
 const getFromHand = (eraId: string): CampaignRegion[] =>
   SAISIE_A_LA_MAIN[eraId] ?? [];
 
@@ -72,15 +74,16 @@ function extraire(region: CampaignRegion) {
 }
 
 describe("corpus", () => {
-  it("les deux sources couvrent les mêmes ères et les mêmes régions", () => {
-    expect(ERA_IDS_EXTRACT).toEqual(ERA_IDS_HAND);
+  it("l'extraction couvre la saisie à la main, plus les 25 régions HE", () => {
+    expect(ERA_IDS_EXTRACT).toEqual(ERA_IDS_ATTENDUES);
 
     const total = ERA_IDS_HAND.reduce(
       (n, eraId) => n + getFromHand(eraId).length,
       0,
     );
     expect(total).toBe(272);
-    expect(CAMPAIGN_RAW_DATA.length).toBe(272);
+    expect(getFromExtract("hanseatic_era").length).toBe(25);
+    expect(CAMPAIGN_RAW_DATA.length).toBe(297);
   });
 
   it("chaque ère a le même nombre de régions, dans le même ordre", () => {
@@ -210,9 +213,9 @@ describe("groupCampaignsByEra", () => {
     const groupes = groupCampaignsByEra(CAMPAIGN_RAW_DATA);
     const total = Object.values(groupes).reduce((n, g) => n + g.length, 0);
     expect(total).toBe(CAMPAIGN_RAW_DATA.length);
-    expect(Object.keys(groupes)).toEqual(ERA_IDS_HAND);
+    expect(Object.keys(groupes)).toEqual(ERA_IDS_ATTENDUES);
 
-    const aplati = ERA_IDS_HAND.flatMap((eraId) => groupes[eraId].map((r) => r.id));
+    const aplati = ERA_IDS_ATTENDUES.flatMap((eraId) => groupes[eraId].map((r) => r.id));
     expect(aplati).toEqual(CAMPAIGN_RAW_DATA.map((r) => r.id));
   });
 

@@ -113,6 +113,7 @@ const SCALAR_KEYS = [
   "cocoa",
   "pennies",
   "dirham",
+  "lubeck_mark",
   "research_points",
   "culture_range",
   "culture_bonus",

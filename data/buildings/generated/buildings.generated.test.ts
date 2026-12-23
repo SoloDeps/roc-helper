@@ -24,15 +24,15 @@ const ERA_GOOD = /^(primary|secondary|tertiary)_([a-z]{2})$/;
 const ERA_ABBRS: Set<string> = new Set(ERAS.map((era) => era.abbr));
 
 describe("bâtiments — extraction", () => {
-  it("196 chaînes pour 697 définitions, 148 projetées vers l'app", () => {
-    expect(BUILDING_EXTRACT.buildings.length).toBe(196);
+  it("198 chaînes pour 715 définitions, 149 projetées vers l'app", () => {
+    expect(BUILDING_EXTRACT.buildings.length).toBe(198);
     const definitions = BUILDING_EXTRACT.buildings.reduce(
       (total, building) => total + building.levels.length,
       0,
     );
-    expect(definitions).toBe(697);
-    expect(BUILDING_RAW_DATA.length).toBe(148);
-    expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "app").length).toBe(100);
+    expect(definitions).toBe(715);
+    expect(BUILDING_RAW_DATA.length).toBe(149);
+    expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "app").length).toBe(101);
     expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "evolving").length).toBe(48);
   });
 
@@ -428,7 +428,7 @@ describe("bâtiments — coûts en formule Lua", () => {
 // `evolving`, jamais dans un `start`. Hors périmètre, et hors de ce test.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Les 12 biens résolus, figés. Le rang et l'ère sortent de `offset` + `number`. */
+/** Les 27 biens résolus, figés. Le rang et l'ère sortent de `offset` + `number`. */
 const BIENS_DE_CONSTRUCTION: Record<string, Good[]> = {
   "capital_small_home|40": [
     { resource: "primary_eg", amount: 2_500 },
@@ -450,6 +450,31 @@ const BIENS_DE_CONSTRUCTION: Record<string, Good[]> = {
     { resource: "secondary_eg", amount: 8_000 },
     { resource: "tertiary_eg", amount: 8_000 },
   ],
+  "capital_infantry_barracks|15": [
+    { resource: "primary_he", amount: 8_500 },
+    { resource: "secondary_he", amount: 8_500 },
+    { resource: "tertiary_he", amount: 8_500 },
+  ],
+  "capital_ranged_barracks|15": [
+    { resource: "primary_he", amount: 9_250 },
+    { resource: "secondary_he", amount: 9_250 },
+    { resource: "tertiary_he", amount: 9_250 },
+  ],
+  "capital_cavalry_barracks|15": [
+    { resource: "primary_he", amount: 11_000 },
+    { resource: "secondary_he", amount: 11_000 },
+    { resource: "tertiary_he", amount: 11_000 },
+  ],
+  "capital_heavy_infantry_barracks|15": [
+    { resource: "primary_he", amount: 12_500 },
+    { resource: "secondary_he", amount: 12_500 },
+    { resource: "tertiary_he", amount: 12_500 },
+  ],
+  "capital_siege_barracks|15": [
+    { resource: "primary_he", amount: 15_500 },
+    { resource: "secondary_he", amount: 15_500 },
+    { resource: "tertiary_he", amount: 15_500 },
+  ],
 };
 
 /** `[{ resource, amount }]` → `["primary_eg:2500", …]`, insensible à l'ordre des clés. */
@@ -464,7 +489,7 @@ function biensExtraits(cle: string): Good[] | undefined {
 }
 
 describe("bâtiments — biens de construction en `costs[]`", () => {
-  it("les 12 biens sont résolus, rang et ère compris", () => {
+  it("les 27 biens sont résolus, rang et ère compris", () => {
     const obtenu = Object.fromEntries(
       Object.keys(BIENS_DE_CONSTRUCTION).map((cle) => [cle, couples(biensExtraits(cle))]),
     );
@@ -474,9 +499,9 @@ describe("bâtiments — biens de construction en `costs[]`", () => {
     expect(obtenu).toEqual(attendu);
   });
 
-  // Non-régression de la bascule : la main portait déjà ces 12 montants, à
+  // Non-régression de la bascule : la main porte ces 27 montants, à
   // l'identique. C'est la provenance qui change, pas la valeur.
-  it("les 12 biens sont identiques à la saisie à la main", () => {
+  it("les 27 biens sont identiques à la saisie à la main", () => {
     const divergences: string[] = [];
     for (const cle of Object.keys(BIENS_DE_CONSTRUCTION)) {
       const [registryKey, niveau] = cle.split("|");
@@ -502,6 +527,28 @@ describe("bâtiments — biens de construction en `costs[]`", () => {
       }
     }
     expect(new Set(porteurs)).toEqual(attendus);
+  });
+
+  // Les ressources de culture sont désignées par type, rang et décalage d'âge.
+  it("les coûts en ressources de culture du port HE sont résolus", () => {
+    const culture = (cle: string, niveau: number) => {
+      const costs = BUILDING_RAW_DATA.find((e) => e.key === cle)?.levels.find(
+        (l) => l.level === niveau,
+      )?.construction;
+      return [costs?.lubeck_mark, ...couples(costs?.goods?.filter((g) => !ERA_GOOD.test(g.resource)))];
+    };
+    expect(culture("harbor_pier", 2)).toEqual([50_000, "baltic_oil:5000"]);
+    expect(culture("harbor_lighthouse", 2)).toEqual([75_000, "draperies:5000"]);
+    expect(culture("harbor_shipyard", 3)).toEqual([undefined, "tea:3000", "brocade:3000"]);
+    expect(culture("harbor_common_warehouse", 4)).toEqual([undefined, "apricot:5000", "mohair:5000"]);
+    expect(culture("harbor_seafarer_house", 5)).toEqual([undefined, "tea:2000", "brocade:2000"]);
+  });
+
+  it("les bateaux ottoman et balte sont deux chaînes distinctes", () => {
+    const niveaux = (cle: string) =>
+      BUILDING_RAW_DATA.find((e) => e.key === cle)?.levels.map((l) => `${l.level}/${l.era}`);
+    expect(niveaux("ottoman_empire_ship")).toEqual(["1/EG", "2/EG", "3/LG", "4/LG"]);
+    expect(niveaux("baltic_nations_ship")).toEqual(["1/HE", "2/HE"]);
   });
 
   it("aucun coût de `costs[]` n'est laissé non traité", () => {

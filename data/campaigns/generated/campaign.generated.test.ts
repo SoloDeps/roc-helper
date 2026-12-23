@@ -22,10 +22,10 @@ const PROJECT_ID = /^([a-z]{2})_(\d+)$/;
 const PART_TYPES = new Set(["combat", "combat_waves", "negotiation"]);
 
 describe("campaign — extraction", () => {
-  it("272 régions sur 14 âges, un âge = une ère du projet", () => {
-    expect(CAMPAIGN_EXTRACT.regions.length).toBe(272);
-    expect(CAMPAIGN_RAW_DATA.length).toBe(272);
-    expect(CAMPAIGN_EXTRACT.ages.length).toBe(14);
+  it("297 régions sur 15 âges, un âge = une ère du projet", () => {
+    expect(CAMPAIGN_EXTRACT.regions.length).toBe(297);
+    expect(CAMPAIGN_RAW_DATA.length).toBe(297);
+    expect(CAMPAIGN_EXTRACT.ages.length).toBe(15);
     for (const age of CAMPAIGN_EXTRACT.ages) {
       expect(ERA_ID_TO_ABBR[age.eraId], `ère ${age.eraId}`).toBe(age.eraAbbr);
     }
@@ -42,7 +42,7 @@ describe("campaign — extraction", () => {
       expect(ABBR_TO_ERA_ID[abbr], `abbr ${abbr}`).toBeDefined();
       byAbbr.set(abbr, [...(byAbbr.get(abbr) ?? []), Number(m![2])]);
     }
-    expect(byAbbr.size).toBe(14);
+    expect(byAbbr.size).toBe(15);
     for (const [abbr, indexes] of byAbbr) {
       expect(
         [...indexes].sort((a, b) => a - b),
@@ -93,7 +93,7 @@ describe("campaign — extraction", () => {
         expect(raw.required, `${region.code} → ${code}`).not.toContain(code);
       }
     }
-    expect(crossAge).toBe(13);
+    expect(crossAge).toBe(14);
   });
 
   it("le graphe d'une ère est acyclique et n'a qu'une racine", () => {
@@ -146,7 +146,7 @@ describe("campaign — extraction", () => {
         for (const type of part.type) expect(PART_TYPES.has(type), `mode ${type}`).toBe(true);
       }
     }
-    expect(parts).toBe(1046);
+    expect(parts).toBe(1158);
   });
 
   // docs/data-contracts.md §3.1 contrainte 3 : `name` n'est lu que pour les

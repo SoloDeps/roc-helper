@@ -377,6 +377,7 @@ export interface BuildingRawCosts {
   cocoa?: number;
   pennies?: number;
   dirham?: number;
+  lubeck_mark?: number;
   goods?: BuildingRawGood[];
 }
 

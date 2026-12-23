@@ -11,10 +11,11 @@ export type alliedCity =
   | "maya_empire"
   | "viking_kingdom"
   | "arabia"
-  | "ottoman_empire";
+  | "ottoman_empire"
+  | "baltic_nations";
 
 /**
- * Les 14 ères du jeu, dans l'ordre chronologique.
+ * Les ères du jeu, dans l'ordre chronologique.
  * Ré-export de la source unique (data/config.ts) — ne pas redéclarer ici.
  */
 export const eras: EraDefinition[] = ERAS;
@@ -48,6 +49,7 @@ export const alliedCityColors: Record<alliedCity, string> = {
   viking_kingdom: "90, 152, 189",
   arabia: "191, 96, 96",
   ottoman_empire: "93, 194, 152",
+  baltic_nations: "104, 109, 196",
 };
 
 // Couleurs spéciales pour les catégories de ressources
@@ -378,8 +380,7 @@ export const goodsUrlByEra: Record<
       url: "/images/thumb/e/e2/Stained_Glass.png/32px-Stained_Glass.png",
     },
   },
-  // Clés et libellés lus dans la loca (1.154.2) ; les biens eux-mêmes ne sont
-  // pas encore déclarés. ⚠️ Icônes PROVISOIRES : copies de `default.webp`.
+  // Clés et libellés lus dans la loca, biens déclarés par le game design (1.154.4).
   HE: {
     jeweler: {
       key: "cloisonne_ornaments",
@@ -529,6 +530,20 @@ export const goodsByCivilization: Record<
       "aspers",
     ],
   },
+  "BALTIC NATIONS": {
+    name: "BALTIC NATIONS",
+    goods: [
+      "lubeck_mark",
+      "amber",
+      "pelt",
+      "baltic_oil",
+      "draperies",
+      "beeswax",
+      "baltic_fish",
+      "candles",
+      "salted_herring",
+    ],
+  },
   ITEMS: {
     name: "ITEMS",
     goods: [
@@ -568,6 +583,7 @@ export const formatColumns = [
   "wu zhu",
   "deben",
   "dirham",
+  "lubeck mark",
   "rice",
   "food",
   "build cost",
@@ -595,6 +611,7 @@ export const skipBuildingLimit = [
   "heavy_infantry_barracks",
   "large_culture_site",
   "ottoman_empire_ship",
+  "baltic_nations_ship",
 ];
 
 export const limitAlliedBuildingsByEra: Record<
@@ -662,4 +679,5 @@ export const limitAlliedBuildingsByEra: Record<
     luxurious_workshop: { KS: 2, HM: 2 },
   },
   ottoman_empire: {},
+  baltic_nations: {},
 };

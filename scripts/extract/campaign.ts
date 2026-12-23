@@ -116,6 +116,7 @@ const AGES: { age: string; abbr: string; eraId: string }[] = [
   { age: "HighMiddleAges", abbr: "hm", eraId: "high_middle_ages" },
   { age: "EarlyGothicEra", abbr: "eg", eraId: "early_gothic_era" },
   { age: "LateGothicEra", abbr: "lg", eraId: "late_gothic_era" },
+  { age: "HanseaticEra", abbr: "he", eraId: "hanseatic_era" },
 ];
 
 const AGE_INDEX = new Map(AGES.map((a, i) => [a.age, i]));

@@ -21,7 +21,8 @@ export type PreAlliedCity =
   | "maya"
   | "vikings"
   | "arabia"
-  | "ottoman";
+  | "ottoman"
+  | "baltic";
 
 export type PostLGEra = "LG" | "HE"; // next eras
 export type EraCode = PreLGEra | PostLGEra;
@@ -45,6 +46,7 @@ export interface Costs {
   cocoa?: number;
   pennies?: number;
   dirham?: number;
+  lubeck_mark?: number;
   // culture sites
   culture_range?: number;
   culture_bonus?: number;

@@ -169,6 +169,7 @@ import {
 } from "@/data/allieds/arabia/workshops";
 // #endregion
 import { ottomanEmpireShip } from "@/data/allieds/ottoman/ship";
+import { balticNationsShip } from "@/data/allieds/baltic/ship";
 
 /**
  * Saisie à la main, telle qu'elle existe depuis l'origine du projet.
@@ -293,5 +294,7 @@ export const HAND_ELEMENT_DATA: Record<string, BuildingData> = {
   arabia_luxurious_workshop: arabiaLuxuriousWorkshop,
   arabia_oil_lamp_crafter: arabiaOilLampCrafter,
   // ottoman
-  ottoman_empire_ship: ottomanEmpireShip
+  ottoman_empire_ship: ottomanEmpireShip,
+  // baltic
+  baltic_nations_ship: balticNationsShip,
 };

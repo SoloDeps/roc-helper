@@ -37,10 +37,10 @@ describe("axe âge × niveau — points de culture", () => {
     expect(resolveByAgeAndLevel(bonus.ageCurve!, "ClassicGreece", 30)?.amount).toBe(240);
   });
 
-  it("couvre les 14 âges du projet, un par un", () => {
+  it("couvre les 15 âges du projet, un par un", () => {
     const covered = bonus.ageCurve!.entries.flatMap((e) => e.appliesTo);
-    expect(covered).toHaveLength(14);
-    expect(new Set(covered).size).toBe(14);
+    expect(covered).toHaveLength(15);
+    expect(new Set(covered).size).toBe(15);
   });
 });
 
@@ -97,7 +97,7 @@ describe("axe âge × niveau — production de biens", () => {
     // La table s'arrête à RomanEmpire (`…_RomanEmpireAndLater`).
     const entry = bonus.ageCurve!.entries.at(-1)!;
     expect(entry.age).toBe("RomanEmpire");
-    expect(entry.appliesTo).toHaveLength(9);
+    expect(entry.appliesTo).toHaveLength(10);
     // "(#level * 5.5) + 69" au niveau 60.
     expect(resolveByAgeAndLevel(bonus.ageCurve!, "LateGothicEra", 60)?.amount).toBe(399);
     expect(resolveByAgeAndLevel(bonus.ageCurve!, "RomanEmpire", 60)?.amount).toBe(399);
@@ -136,17 +136,17 @@ describe("axe âge × niveau — table qui saute un âge", () => {
 describe("valeurs calculées en Lua — mêmes fonctions de lecture", () => {
   it("la nourriture d'`evolvingAztecGardenBath` vient d'un script, lu à la dernière ère", () => {
     // ⚠️ Le script lit `playerAgeOrder` (ère courante du joueur) : la courbe est
-    // évaluée à LateGothicEra (order 15), la dernière ère sortie.
+    // évaluée à HanseaticEra (order 16), la dernière ère sortie.
     const bonus = only("evolvingAztecGardenBath", "food_output");
     expect(bonus.ageCurve).toBeNull();
     expect(bonus.curve!.luaScript).toBe(
       "return math.floor(400 * playerAgeOrder * entityLevel + 5500 * playerAgeOrder)",
     );
-    expect(resolveByLevel(bonus.curve!, 1)).toBe(88_500);
-    expect(resolveByLevel(bonus.curve!, 10)).toBe(142_500);
-    expect(resolveByLevel(bonus.curve!, 60)).toBe(442_500);
+    expect(resolveByLevel(bonus.curve!, 1)).toBe(94_400);
+    expect(resolveByLevel(bonus.curve!, 10)).toBe(152_000);
+    expect(resolveByLevel(bonus.curve!, 60)).toBe(472_000);
     expect(resolveBonus(bonus, "ClassicGreece", 1)).toEqual({
-      amount: 88_500,
+      amount: 94_400,
       resources: ["food"],
     });
   });

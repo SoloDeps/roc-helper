@@ -1,12 +1,25 @@
 # Ère hanséatique (HE) — état de préparation
 
-> **Mise à jour 1.154.2 (2026-12-21).** La loca nomme désormais l'ère, ses ateliers et ses
-> biens : Jeweler → `cloisonne_ornaments`, Alchemist → `black_powder`, Glassblower →
-> `clear_glass` (branchés dans `goodsUrlByEra.HE`, icônes provisoires). Elle nomme aussi
-> ~40 technologies, 5 unités, la culture `BalticNations` et ses ressources. Le game design,
-> lui, ne déclare toujours ni l'ère, ni bâtiment, ni coût HE : le Heritage Vault et les
-> évolutifs s'arrêtent donc à LG (`HERITAGE_ERAS`). Les sections ci-dessous datent du
-> 2026-10-26.
+> **Mise à jour 1.154.4 (2026-12-23).** Le game design déclare désormais l'ère :
+> 44 technologies, 25 régions, les bâtiments HE et leurs coûts. Ce qui suit fait foi ;
+> les sections 1 à 5 sont l'historique du 2026-10-26 et leurs estimations sont périmées.
+>
+> - **Coûts** : les niveaux HE des ateliers, des casernes et du port dans `data/capital/**`
+>   sont ceux du game design. Seuls Seafarer House 6 et Common Warehouse 5 restent issus
+>   des formules `Lua_Building_DynamicHarbor_*`.
+> - **Pier et Lighthouse** : la montée 1 → 2 est déclarée sans aucun coût.
+> - **`tcResource`** : une partie de culture correspond à l'âge de ses biens exotiques
+>   (EG et LG ottomans, HE balte). `good` n° N = N-ième bien exotique ; `soft_currency`
+>   n° 1 = monnaie principale (`asper`, `lubeck_mark`), n° 2 et 3 = monnaies de la partie
+>   (LG : `apricot`, `mohair` ; HE : `amber`, `pelt`). La numérotation des monnaies de la
+>   partie 2 est déduite, pas déclarée.
+> - **Bateaux** : `cultureShip` donne deux chaînes, `…|OttomanEmpire` et `…|BalticNations`.
+> - **Partie 2 balte** (`beeswax`, `baltic_fish`, `candles`, `salted_herring`) : ses biens
+>   exotiques portent l'âge `ComingSoon`.
+>
+> **Reste à faire** : saisir les technologies HE (`data/technos/`, la page Technologies lit
+> la saisie à la main), les comptoirs et aires baltes, le Kontor (extrait, hors périmètre
+> de l'app) et les `max_qty` HE, encore repris de LG.
 
 Game design du 2026-10-26 (checksum `vbFbHLBDE+SQ_…`), comparé à celui du 2026-10-25.
 HE est une ère de l'application à part entière (plus de drapeau `released`) : ce que

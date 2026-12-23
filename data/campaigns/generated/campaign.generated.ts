@@ -14,8 +14,8 @@ import type {
 /** Extraction complète et fidèle du domaine Campaign. */
 export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
   "generatedFrom": {
-    "gameDesignChecksum": "COBbNqqf1EfB_c3f7a67c84112e8d27c89ebccd70b9e9",
-    "locaChecksum": "tToywP9NYVG6",
+    "gameDesignChecksum": "y6Mo6GiIAb0a_9a80521f60c74b2a1cadda69547c40a5",
+    "locaChecksum": "VFFIGH+h86NZ",
     "locale": "en_DK"
   },
   "ages": [
@@ -157,6 +157,16 @@ export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
       "regionCount": 25,
       "continents": [
         "Continent_TheAlps"
+      ]
+    },
+    {
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 15,
+      "regionCount": 25,
+      "continents": [
+        "Continent_BalticSea"
       ]
     }
   ],
@@ -47444,6 +47454,4892 @@ export const CAMPAIGN_EXTRACT: CampaignExtractBundle = {
         }
       ],
       "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_101",
+      "code": "he_1",
+      "name": "Buda",
+      "rawName": "Buda",
+      "discoveredText": "I was born here in Buda, daughter of King Louis the Great. Even as an infant I was promised in marriages I never chose, bound to crowns before I could understand them.",
+      "acquiredText": "Buda raised me, but it could not keep me. Poland called, and a child's throne awaited me far from everything I knew as home.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 1,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 101,
+      "column": 0,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1500000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_TheAlps_Region_125"
+      ],
+      "requiresCodes": [
+        "lg_25"
+      ],
+      "crossAgeRequiresCodes": [
+        "lg_25"
+      ],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 5
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 5,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_101_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_101_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 6,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_101_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 7000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 7000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_101_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_101_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_101_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 6,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_101_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 8000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 8000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_101_Part_3",
+          "index": 3,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_101_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_101_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 9000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 9000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_101_Part_4",
+          "index": 4,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_101_Part_4_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_101_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 10000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 10000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_102",
+      "code": "he_2",
+      "name": "Vienna",
+      "rawName": "Vienna",
+      "discoveredText": "At the Habsburg court in Vienna, I was raised alongside William, the boy I was betrothed to as a small child, not yet knowing a crown would soon call me away.",
+      "acquiredText": "I left Vienna still promised to William. I did not yet know Poland's lords would choose a different husband, and a different destiny, for me.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 2,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 102,
+      "column": 1,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1600000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_101"
+      ],
+      "requiresCodes": [
+        "he_1"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 5
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 5,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_102_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_102_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_102_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 10000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 10000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_102_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_103_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_102_Part_2_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 150000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 150000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_102_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_102_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_102_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_102_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 14000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 14000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_102_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_102_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_102_Part_4_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 250000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 250000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_102_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_102_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_102_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 14000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 14000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_103",
+      "code": "he_3",
+      "name": "Kraków",
+      "rawName": "Kraków",
+      "discoveredText": "My father died in 1382, and Poland's lords summoned me here to Kraków. They wanted a monarch of their own blood, not my sister Mary's Hungarian husband.",
+      "acquiredText": "Kraków became my city. A girl of ten or eleven, I arrived to rule a kingdom I barely knew, among nobles who had chosen me for their own reasons.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 3,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 103,
+      "column": 2,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1600000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_102"
+      ],
+      "requiresCodes": [
+        "he_2"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 5
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 5,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_103_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_103_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_103_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_103_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_102_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_103_Part_2_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 300000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 300000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_103_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_103_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_103_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_103_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 10000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 10000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_103_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_103_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_103_Part_4_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 200000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 200000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_103_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_103_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_103_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_104",
+      "code": "he_4",
+      "name": "Wawel Hill",
+      "rawName": "Wawel Hill",
+      "discoveredText": "On this hill stands Wawel Cathedral, where in October 1384 I was crowned not queen, but King of Poland - rex, in the masculine, so none could doubt I reigned.",
+      "acquiredText": "I was crowned on Wawel Hill as Poland's sovereign in my own right. A child's coronation, but the crown itself was entirely real.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 4,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 104,
+      "column": 3,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1600000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_102",
+        "Continent_BalticSea_Region_103"
+      ],
+      "requiresCodes": [
+        "he_2",
+        "he_3"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1
+          },
+          "projection": {
+            "resource": "expansion_capital",
+            "amount": 1,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_104_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_104_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_104_Part_1_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 200000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 200000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_104_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_105_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_104_Part_2_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 220000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 220000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_104_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_104_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_104_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_104_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_104_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_104_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_104_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_105",
+      "code": "he_5",
+      "name": "Niepołomice Forest",
+      "rawName": "Niepołomice Forest",
+      "discoveredText": "Niepołomice's royal forest became my refuge in those uncertain early years - a quiet place for a young ruler surrounded by lords who all wanted something from her.",
+      "acquiredText": "I kept returning to Niepołomice throughout my reign, even as my betrothal to William was broken and a new, stranger alliance was arranged in its place.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 5,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 105,
+      "column": 4,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1600000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_104"
+      ],
+      "requiresCodes": [
+        "he_4"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 200
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 200,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_105_Part_1",
+          "index": 1,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_105_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_105_Part_1_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_105_Part_1_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 200000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 200000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_105_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_104_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_105_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_105_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_105_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_105_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_105_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 14000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 14000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_105_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_105_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_105_Part_4_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 200000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 200000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_105_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_105_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_105_Part_5_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 220000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 220000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_106",
+      "code": "he_6",
+      "name": "Krewo",
+      "rawName": "Krewo",
+      "discoveredText": "At Krewo, in August 1385, Lithuania's Grand Duke Jogaila offered Poland's lords a bargain: his baptism, his alliance, and his hand in marriage - mine, though no one asked me.",
+      "acquiredText": "The Union of Krewo was sealed. William of Habsburg was pushed aside, and I was betrothed instead to a pagan duke who promised to become a Christian king.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 6,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 106,
+      "column": 4,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1600000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_104"
+      ],
+      "requiresCodes": [
+        "he_4"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 200
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 200,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_106_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_106_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_106_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_106_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_105_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_106_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_106_Part_2_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 350000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 350000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_106_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_106_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_106_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_106_Part_4",
+          "index": 4,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_105_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_106_Part_4_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_106_Part_4_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 150000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 150000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_106_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_106_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_106_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 14000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 14000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_107",
+      "code": "he_7",
+      "name": "Wawel Cathedral",
+      "rawName": "Wawel Cathedral",
+      "discoveredText": "Jogaila came to Kraków, was baptized Władysław, and here at Wawel Cathedral, in February 1386, we were married. I was twelve; he was a man grown.",
+      "acquiredText": "Władysław was crowned king of Poland beside me weeks later. Ours was a marriage built from politics, not love - yet I resolved to make something lasting of it.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 7,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 107,
+      "column": 5,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1600000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_105"
+      ],
+      "requiresCodes": [
+        "he_5"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 5
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 5,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_107_Part_1",
+          "index": 1,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_107_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_107_Part_1_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_107_Part_1_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 340000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 340000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_107_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_106_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_107_Part_2_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 125000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 125000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_107_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_107_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_107_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_107_Part_4",
+          "index": 4,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_106_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_107_Part_4_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_107_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_107_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_107_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_107_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_108",
+      "code": "he_8",
+      "name": "Vilnius",
+      "rawName": "Vilnius",
+      "discoveredText": "Lithuania was Europe's last pagan realm. I urged my husband to bring the faith there in earnest, and sent my own resources to found churches in Vilnius.",
+      "acquiredText": "Vilnius received its cathedral and its bishop. Lithuania's old gods gave way, and I had helped shape a Christian nation where none had stood before.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 8,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 108,
+      "column": 5,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1700000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_106"
+      ],
+      "requiresCodes": [
+        "he_6"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 5
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 5,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_108_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_108_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 11,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_108_Part_1_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 140000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 140000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_108_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_107_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_108_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_108_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_108_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_108_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_108_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 11,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_108_Part_3_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 310000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 310000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_108_Part_4",
+          "index": 4,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_109_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 13,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_108_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_108_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_108_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_108_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_109",
+      "code": "he_9",
+      "name": "Lviv",
+      "rawName": "Lviv",
+      "discoveredText": "Red Ruthenia had slipped into Hungarian hands under my late father's rule. In 1387 I rode east myself, at the head of an army, to reclaim what I believed was Poland's.",
+      "acquiredText": "Lviv and Red Ruthenia submitted to me without great battle. I had proven a ruler could lead an army, not merely inherit a throne.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 9,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 109,
+      "column": 6,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1700000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_107",
+        "Continent_BalticSea_Region_108"
+      ],
+      "requiresCodes": [
+        "he_7",
+        "he_8"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1
+          },
+          "projection": {
+            "resource": "expansion_capital",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 300
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 300,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_109_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_109_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 13,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_109_Part_1_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 330000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 330000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_109_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_108_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 11,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_109_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 11000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 11000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_109_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_109_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_109_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 13,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_109_Part_3_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 115000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 115000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_109_Part_4",
+          "index": 4,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_108_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 11,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_109_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_110",
+      "code": "he_10",
+      "name": "Dobrzyń Land",
+      "rawName": "Dobrzyń Land",
+      "discoveredText": "Władysław of Opole had pawned Dobrzyń Land to the Teutonic Knights for coin. I could not let Polish land remain mortgaged to the Order.",
+      "acquiredText": "In 1392 we paid the debt and Dobrzyń Land returned to Poland. Some battles are won with a ledger, not a sword.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 10,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 110,
+      "column": 7,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1700000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_109"
+      ],
+      "requiresCodes": [
+        "he_9"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 5
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 5,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_110_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_110_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_110_Part_1_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 115000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 115000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_110_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_111_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_110_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_110_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_110_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_110_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_110_Part_3_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 180000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 180000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_110_Part_4",
+          "index": 4,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_111_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_110_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_110_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves",
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_110_Part_3",
+          "negotiationGameId": "Continent_BalticSea_Region_110_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_110_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 18000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 18000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_111",
+      "code": "he_11",
+      "name": "Malbork",
+      "rawName": "Malbork",
+      "discoveredText": "The Teutonic Knights ruled from their great castle at Malbork, ever at odds with Poland over land and over Lithuania's newly converted soul.",
+      "acquiredText": "I sought peace with the Order, not conquest. I would not live to see the wars that followed, but I never stopped trying to prevent them.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 11,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 111,
+      "column": 7,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1700000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_109"
+      ],
+      "requiresCodes": [
+        "he_9"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 5
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 5,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_111_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_111_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_111_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 12000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 12000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_111_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_110_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_111_Part_2_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 265000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 265000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_111_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_111_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_111_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_111_Part_3_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 185000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 185000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_111_Part_4",
+          "index": 4,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_110_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_111_Part_4_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 14,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_111_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_111_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_111_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_111_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 18000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 18000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_112",
+      "code": "he_12",
+      "name": "Kraków Academy",
+      "rawName": "Kraków Academy",
+      "discoveredText": "Kraków's old academy had fallen into ruin since King Kazimierz's day. I believed Poland needed scholars as much as soldiers.",
+      "acquiredText": "I gave my own jewels to refound the Kraków Academy before my death in 1399. My daughter, born weeks earlier, did not survive either - but the academy did, and still teaches.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 12,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 112,
+      "column": 8,
+      "faction": "Faction_HanseaticEra_JagiellonianDynasty",
+      "leader": "FactionLeader_HanseaticEra_Jadwiga",
+      "isInitial": false,
+      "boss": true,
+      "scout": {
+        "coins": 1700000,
+        "duration": 43200,
+        "rawDuration": "43200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_110",
+        "Continent_BalticSea_Region_111"
+      ],
+      "requiresCodes": [
+        "he_10",
+        "he_11"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 300
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 300,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "wonder_orb",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "wonder_orb",
+            "amount": 1,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_112_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_112_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_112_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 25000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 25000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_113",
+      "code": "he_13",
+      "name": "Wismar",
+      "rawName": "Wismar",
+      "discoveredText": "Duke Albert of Mecklenburg needed ships to fight Denmark's Queen Margaret. I took his letter of marque and became a privateer out of Wismar's harbor.",
+      "acquiredText": "From Wismar we sailed as the Vitalienbrüder - victual brothers - hired to break a siege, armed with little but our own nerve and the Duke's blessing.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 13,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 113,
+      "column": 9,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1800000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_112"
+      ],
+      "requiresCodes": [
+        "he_12"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1
+          },
+          "projection": {
+            "resource": "expansion_capital",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 300
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 300,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_113_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_113_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_113_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 10000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 10000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_113_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_114_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_113_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_113_Part_2_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 215000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 215000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_113_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_113_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_113_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 10000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 10000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_113_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves",
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_113_Part_3",
+          "negotiationGameId": "Continent_BalticSea_Region_113_Part_4_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_113_Part_4_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 330000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 330000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_114",
+      "code": "he_14",
+      "name": "Rostock",
+      "rawName": "Rostock",
+      "discoveredText": "Rostock gave our brotherhood its ships and its name. We called ourselves Gottes Freunde und der Welt Feinde - friends of God, enemies of the whole world.",
+      "acquiredText": "We organized at Rostock as equals, likedeelers, sharing plunder alike between captain and crew. No lord stood above us but the sea itself.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 14,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 114,
+      "column": 10,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1800000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_113"
+      ],
+      "requiresCodes": [
+        "he_13"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 6
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 6,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_114_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_114_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_114_Part_1_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 200000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 200000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_114_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_113_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_114_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_114_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_114_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_114_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_114_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_114_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 18000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 18000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_114_Part_4",
+          "index": 4,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_115_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_114_Part_4_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 330000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 330000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_114_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves",
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_114_Part_3",
+          "negotiationGameId": "Continent_BalticSea_Region_114_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_114_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_115",
+      "code": "he_15",
+      "name": "Stockholm",
+      "rawName": "Stockholm",
+      "discoveredText": "Stockholm starved under Queen Margaret's blockade. Our task was simple: run the Danish ships, and feed a city that could not feed itself.",
+      "acquiredText": "We broke the blockade and brought Stockholm its victuals time and again. The city held out - and so did the taste I'd gained for defying a queen.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 15,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 115,
+      "column": 10,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1800000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_113"
+      ],
+      "requiresCodes": [
+        "he_13"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 6
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 6,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_115_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_115_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_115_Part_1_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 115000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 115000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_115_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_116_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_115_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_115_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_115_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_115_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 8,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_115_Part_3_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 330000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 330000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_115_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_115_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_115_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 18000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 18000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_115_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_115_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_115_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_116",
+      "code": "he_16",
+      "name": "Åland Islands",
+      "rawName": "Åland Islands",
+      "discoveredText": "When the siege at last was settled, so was our commission. Among the Åland Islands, idle ships and idle men found a new trade no duke had hired us for.",
+      "acquiredText": "We kept raiding long after Stockholm's war was over. The Hanseatic merchants who once ignored us now feared the name Vitalienbrüder.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 16,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 116,
+      "column": 11,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1800000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_114",
+        "Continent_BalticSea_Region_115"
+      ],
+      "requiresCodes": [
+        "he_14",
+        "he_15"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 300
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 300,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_116_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_116_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_116_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 15000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 15000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_116_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_117_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_116_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_116_Part_2_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 190000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 190000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_116_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_116_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_116_Part_3_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 170000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 170000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_116_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_116_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_116_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 18000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 18000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_116_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_116_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_116_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_117",
+      "code": "he_17",
+      "name": "Danzig",
+      "rawName": "Danzig",
+      "discoveredText": "Danzig's harbor filled with Hanseatic cogs bound for every Baltic port. Rich, slow, and poorly guarded - exactly what we were looking for.",
+      "acquiredText": "We took ships bound for Danzig as we pleased. The Hanseatic League cursed my name in every counting house from here to Lübeck.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 17,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 117,
+      "column": 12,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1900000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_116"
+      ],
+      "requiresCodes": [
+        "he_16"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 7
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 7,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_117_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_117_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_117_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 18000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 18000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_117_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_116_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_117_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_117_Part_2_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 190000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 190000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_117_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_117_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 7,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_117_Part_3_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 170000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 170000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_117_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_117_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_117_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_117_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_117_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_117_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_118",
+      "code": "he_18",
+      "name": "Kalmar",
+      "rawName": "Kalmar",
+      "discoveredText": "Denmark, Norway, and Sweden bound themselves together at Kalmar in 1397, hoping a single crown could keep these waters safe. It did not keep us out.",
+      "acquiredText": "Even the new Kalmar Union's ships were not spared. Three kingdoms joined against pirates like me, and still their cargo found its way into our holds.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 18,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 118,
+      "column": 12,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1900000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_116"
+      ],
+      "requiresCodes": [
+        "he_16"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 7
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 7,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_118_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_118_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_118_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_118_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_119_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_118_Part_2_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 250000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 250000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_118_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_118_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_118_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_118_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_118_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_118_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_118_Part_4_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 175000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 175000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_118_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_118_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_118_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_119",
+      "code": "he_19",
+      "name": "Visby",
+      "rawName": "Visby",
+      "discoveredText": "On Gotland's shore stood Visby, a rich Hanseatic town we made our own stronghold - a pirate's capital in the middle of the Baltic's busiest lanes.",
+      "acquiredText": "Visby became ours. From its walls we ruled the sea routes around it, and merchants paid us the toll no king could collect.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 19,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 119,
+      "column": 13,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1900000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_117",
+        "Continent_BalticSea_Region_118"
+      ],
+      "requiresCodes": [
+        "he_17",
+        "he_18"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1
+          },
+          "projection": {
+            "resource": "expansion_capital",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 300
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 300,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_119_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_119_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_119_Part_1_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 230000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 230000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_119_Part_2",
+          "index": 2,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_118_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_119_Part_2_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_119_Part_2_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 220000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 220000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_119_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_119_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 9,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_119_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_119_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves",
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_119_Part_3",
+          "negotiationGameId": "Continent_BalticSea_Region_119_Part_4_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_119_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_120",
+      "code": "he_20",
+      "name": "Gotland",
+      "rawName": "Gotland",
+      "discoveredText": "All of Gotland answered to the Vitalienbrüder now. No Baltic trader passed these waters without reckoning with us first.",
+      "acquiredText": "Gotland was the height of what we built - free men ruling an island, answerable to no crown. It could not last forever.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 20,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 120,
+      "column": 14,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 1900000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_119"
+      ],
+      "requiresCodes": [
+        "he_19"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 8
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 8,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_120_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_120_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_120_Part_1_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 170000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 170000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_120_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_121_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 11,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_120_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_120_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_120_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_120_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_120_Part_3_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 350000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 350000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_120_Part_4",
+          "index": 4,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_120_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_120_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_120_Part_5",
+          "index": 5,
+          "types": [
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_120_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_120_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_121",
+      "code": "he_21",
+      "name": "Bornholm",
+      "rawName": "Bornholm",
+      "discoveredText": "Bornholm's cliffs hid our ships well, another outpost where the brotherhood gathered its plunder far from any Hanseatic patrol.",
+      "acquiredText": "We held Bornholm too, tightening our grip on the Baltic. Every island we took made the merchants' maps a little more dangerous.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 21,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 121,
+      "column": 14,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 2000000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_119"
+      ],
+      "requiresCodes": [
+        "he_19"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 8
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 8,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_121_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_121_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_121_Part_1_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 280000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 280000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_121_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_120_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_121_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_121_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_121_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_121_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 11,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_121_Part_3_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 125000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 125000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_121_Part_4",
+          "index": 4,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_120_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_121_Part_4_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_121_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_121_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_121_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_121_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_122",
+      "code": "he_22",
+      "name": "Öland",
+      "rawName": "Öland",
+      "discoveredText": "Word reached us that the Teutonic Knights were done tolerating pirates in their sea. Near Öland, their fleet began to gather.",
+      "acquiredText": "We could not hold against the Order's full strength. Öland slipped from our grasp as the Knights closed in on Gotland itself.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 22,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 122,
+      "column": 15,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 2000000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_120"
+      ],
+      "requiresCodes": [
+        "he_20"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1,
+            "subType": "ExpansionSubType_HARBOR"
+          },
+          "projection": {
+            "resource": "expansion_capital_harbor",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 10
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 10,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_122_Part_1",
+          "index": 1,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_122_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_122_Part_1_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_122_Part_1_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 190000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 190000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_122_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_123_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 16,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_122_Part_2_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 20000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 20000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_122_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_122_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_122_Part_3_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 330000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 330000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_122_Part_4",
+          "index": 4,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_123_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_122_Part_4_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 16,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_122_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_122_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_122_Part_3",
+          "negotiationGameId": null,
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_122_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_123",
+      "code": "he_23",
+      "name": "Rügen",
+      "rawName": "Rügen",
+      "discoveredText": "In 1398 the Teutonic Knights took Gotland from us by force. I fled west with what ships remained, toward Rügen and the German coast.",
+      "acquiredText": "Rügen gave us only a brief harbor. The Baltic was closing to us, so I turned the brotherhood toward the North Sea instead.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 23,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 123,
+      "column": 15,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 2000000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_121"
+      ],
+      "requiresCodes": [
+        "he_21"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "research_points",
+            "amount": 10
+          },
+          "projection": {
+            "resource": "research_points",
+            "amount": 10,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_123_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_123_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 16,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_123_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_123_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_122_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_123_Part_2_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 200000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 200000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_123_Part_3",
+          "index": 3,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_123_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_123_Part_3_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 16,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_123_Part_3_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 132000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 132000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_123_Part_4",
+          "index": 4,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_122_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_123_Part_4_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 22000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 22000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_123_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves",
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_123_Part_3",
+          "negotiationGameId": "Continent_BalticSea_Region_123_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_123_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 24000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 24000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_124",
+      "code": "he_24",
+      "name": "Heligoland",
+      "rawName": "Heligoland",
+      "discoveredText": "Off Heligoland we found new refuge among the Frisians, far from Hanseatic reach - or so I believed, until Hamburg built its own fleet to hunt us.",
+      "acquiredText": "Hamburg's ships under Simon of Utrecht caught me near Heligoland in 1401. My fighting days ended with my capture, not my surrender.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 24,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 124,
+      "column": 16,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": false,
+      "scout": {
+        "coins": 2000000,
+        "duration": 16200,
+        "rawDuration": "16200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_122",
+        "Continent_BalticSea_Region_123"
+      ],
+      "requiresCodes": [
+        "he_22",
+        "he_23"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "ownId": null,
+          "payload": {
+            "city": "City_Capital",
+            "regular": 1
+          },
+          "projection": {
+            "resource": "expansion_capital",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 300
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 300,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_124_Part_1",
+          "index": 1,
+          "types": [
+            "combat",
+            "negotiation"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_124_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": "Continent_BalticSea_Region_124_Part_1_Negotiation",
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 16,
+          "waveCount": 0,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_124_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 25000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 25000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_124_Part_2",
+          "index": 2,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_123_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 16,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_124_Part_2_reward_01",
+              "payload": {
+                "resource": "food",
+                "amount": 140000
+              },
+              "projection": {
+                "resource": "food",
+                "amount": 140000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_124_Part_3",
+          "index": 3,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_124_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 15,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_124_Part_3_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 30000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 30000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_124_Part_4",
+          "index": 4,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_123_Part_2",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 16,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_124_Part_4_reward_01",
+              "payload": {
+                "resource": "coins",
+                "amount": 280000
+              },
+              "projection": {
+                "resource": "coins",
+                "amount": 280000,
+                "name": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "Continent_BalticSea_Region_124_Part_5",
+          "index": 5,
+          "types": [
+            "combat_waves",
+            "negotiation"
+          ],
+          "combatId": null,
+          "combatWavesId": "Bfw_Continent_BalticSea_Region_124_Part_3",
+          "negotiationGameId": "Continent_BalticSea_Region_124_Part_5_Negotiation",
+          "sceneId": null,
+          "enemyUnitCount": 0,
+          "waveCount": 2,
+          "negotiationTurns": 3,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_124_Part_5_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 30000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 30000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Continent_BalticSea_Region_125",
+      "code": "he_25",
+      "name": "Hamburg",
+      "rawName": "Hamburg",
+      "discoveredText": "They brought me to Hamburg in chains, to stand before the council that had sworn to end the Vitalienbrüder for good.",
+      "acquiredText": "On the Grasbrook, in October 1401, I was executed with dozens of my men. I lived as a free man on a free sea, and I beg for nothing else.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 25,
+      "continent": "Continent_BalticSea",
+      "regionNumber": 125,
+      "column": 17,
+      "faction": "Faction_HanseaticEra_Privateers",
+      "leader": "FactionLeader_HanseaticEra_Stoertebeker",
+      "isInitial": false,
+      "boss": true,
+      "scout": {
+        "coins": 2000000,
+        "duration": 43200,
+        "rawDuration": "43200s"
+      },
+      "requires": [
+        "Continent_BalticSea_Region_124"
+      ],
+      "requiresCodes": [
+        "he_24"
+      ],
+      "crossAgeRequiresCodes": [],
+      "regionRewards": [
+        {
+          "type": "IncreaseTradingCultureExpansionsRewardDTO",
+          "ownId": null,
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "trading_culture_balticnations",
+            "amount": 1,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "gears",
+            "amount": 400
+          },
+          "projection": {
+            "resource": "gears",
+            "amount": 400,
+            "name": null
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "ownId": null,
+          "payload": {
+            "resource": "wonder_orb",
+            "amount": 1
+          },
+          "projection": {
+            "resource": "wonder_orb",
+            "amount": 1,
+            "name": null
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "Continent_BalticSea_Region_125_Part_1",
+          "index": 1,
+          "types": [
+            "combat"
+          ],
+          "combatId": "Bf_Continent_BalticSea_Region_125_Part_1",
+          "combatWavesId": null,
+          "negotiationGameId": null,
+          "sceneId": "Grass_Medium",
+          "enemyUnitCount": 12,
+          "waveCount": 0,
+          "negotiationTurns": null,
+          "rewards": [
+            {
+              "type": "ResourceRewardDTO",
+              "ownId": "Continent_BalticSea_Region_125_Part_1_reward_01",
+              "payload": {
+                "resource": "lubeck_mark",
+                "amount": 100000
+              },
+              "projection": {
+                "resource": "lubeck_mark",
+                "amount": 100000,
+                "name": null
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": []
     }
   ]
 };
@@ -65411,6 +70307,1889 @@ export const CAMPAIGN_RAW_DATA: CampaignRawRegion[] = [
         "rewards": [
           {
             "resource": "aspers",
+            "amount": 100000
+          }
+        ]
+      }
+    ],
+    "boss": true
+  },
+  {
+    "id": "he_1",
+    "name": "Buda",
+    "column": 0,
+    "required": [],
+    "scout": {
+      "coins": 1500000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 5
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 7000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 8000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 9000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_2",
+    "name": "Vienna",
+    "column": 1,
+    "required": [
+      "he_1"
+    ],
+    "scout": {
+      "coins": 1600000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 5
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 10000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 150000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 14000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 250000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 14000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_3",
+    "name": "Kraków",
+    "column": 2,
+    "required": [
+      "he_2"
+    ],
+    "scout": {
+      "coins": 1600000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 5
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 300000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 10000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 200000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_4",
+    "name": "Wawel Hill",
+    "column": 3,
+    "required": [
+      "he_2",
+      "he_3"
+    ],
+    "scout": {
+      "coins": 1600000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital",
+        "amount": 1
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 200000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 220000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_5",
+    "name": "Niepołomice Forest",
+    "column": 4,
+    "required": [
+      "he_4"
+    ],
+    "scout": {
+      "coins": 1600000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 200
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 200000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 14000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 200000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 220000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_6",
+    "name": "Krewo",
+    "column": 4,
+    "required": [
+      "he_4"
+    ],
+    "scout": {
+      "coins": 1600000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 200
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 350000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 150000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 14000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_7",
+    "name": "Wawel Cathedral",
+    "column": 5,
+    "required": [
+      "he_5"
+    ],
+    "scout": {
+      "coins": 1600000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 5
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 340000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 125000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_8",
+    "name": "Vilnius",
+    "column": 5,
+    "required": [
+      "he_6"
+    ],
+    "scout": {
+      "coins": 1700000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 5
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 140000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 310000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_9",
+    "name": "Lviv",
+    "column": 6,
+    "required": [
+      "he_7",
+      "he_8"
+    ],
+    "scout": {
+      "coins": 1700000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 300
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 330000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 11000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 115000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_10",
+    "name": "Dobrzyń Land",
+    "column": 7,
+    "required": [
+      "he_9"
+    ],
+    "scout": {
+      "coins": 1700000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 5
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 115000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 180000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 18000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_11",
+    "name": "Malbork",
+    "column": 7,
+    "required": [
+      "he_9"
+    ],
+    "scout": {
+      "coins": 1700000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 5
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 12000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 265000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 185000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 18000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_12",
+    "name": "Kraków Academy",
+    "column": 8,
+    "required": [
+      "he_10",
+      "he_11"
+    ],
+    "scout": {
+      "coins": 1700000,
+      "duration": 43200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 300
+      },
+      {
+        "resource": "wonder_orb",
+        "amount": 1
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 25000
+          }
+        ]
+      }
+    ],
+    "boss": true
+  },
+  {
+    "id": "he_13",
+    "name": "Wismar",
+    "column": 9,
+    "required": [
+      "he_12"
+    ],
+    "scout": {
+      "coins": 1800000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "expansion_capital",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 300
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 10000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 215000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 10000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 330000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_14",
+    "name": "Rostock",
+    "column": 10,
+    "required": [
+      "he_13"
+    ],
+    "scout": {
+      "coins": 1800000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 6
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 200000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 18000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 330000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_15",
+    "name": "Stockholm",
+    "column": 10,
+    "required": [
+      "he_13"
+    ],
+    "scout": {
+      "coins": 1800000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 6
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 115000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 330000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 18000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_16",
+    "name": "Åland Islands",
+    "column": 11,
+    "required": [
+      "he_14",
+      "he_15"
+    ],
+    "scout": {
+      "coins": 1800000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 300
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 15000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 190000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 170000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 18000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_17",
+    "name": "Danzig",
+    "column": 12,
+    "required": [
+      "he_16"
+    ],
+    "scout": {
+      "coins": 1900000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 7
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 18000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 190000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 170000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_18",
+    "name": "Kalmar",
+    "column": 12,
+    "required": [
+      "he_16"
+    ],
+    "scout": {
+      "coins": 1900000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 7
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 250000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 175000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_19",
+    "name": "Visby",
+    "column": 13,
+    "required": [
+      "he_17",
+      "he_18"
+    ],
+    "scout": {
+      "coins": 1900000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 300
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 230000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 220000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_20",
+    "name": "Gotland",
+    "column": 14,
+    "required": [
+      "he_19"
+    ],
+    "scout": {
+      "coins": 1900000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 8
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 170000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 350000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      },
+      {
+        "type": [
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_21",
+    "name": "Bornholm",
+    "column": 14,
+    "required": [
+      "he_19"
+    ],
+    "scout": {
+      "coins": 2000000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 8
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 280000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 125000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_22",
+    "name": "Öland",
+    "column": 15,
+    "required": [
+      "he_20"
+    ],
+    "scout": {
+      "coins": 2000000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital_harbor",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 10
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 190000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 20000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 330000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_23",
+    "name": "Rügen",
+    "column": 15,
+    "required": [
+      "he_21"
+    ],
+    "scout": {
+      "coins": 2000000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "research_points",
+        "amount": 10
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 200000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 132000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 22000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 24000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_24",
+    "name": "Heligoland",
+    "column": 16,
+    "required": [
+      "he_22",
+      "he_23"
+    ],
+    "scout": {
+      "coins": 2000000,
+      "duration": 16200
+    },
+    "regionRewards": [
+      {
+        "resource": "expansion_capital",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 300
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 25000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "food",
+            "amount": 140000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 30000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "coins",
+            "amount": 280000
+          }
+        ]
+      },
+      {
+        "type": [
+          "combat_waves",
+          "negotiation"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
+            "amount": 30000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he_25",
+    "name": "Hamburg",
+    "column": 17,
+    "required": [
+      "he_24"
+    ],
+    "scout": {
+      "coins": 2000000,
+      "duration": 43200
+    },
+    "regionRewards": [
+      {
+        "resource": "trading_culture_balticnations",
+        "amount": 1
+      },
+      {
+        "resource": "gears",
+        "amount": 400
+      },
+      {
+        "resource": "wonder_orb",
+        "amount": 1
+      }
+    ],
+    "parts": [
+      {
+        "type": [
+          "combat"
+        ],
+        "rewards": [
+          {
+            "resource": "lubeck_mark",
             "amount": 100000
           }
         ]

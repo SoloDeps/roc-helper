@@ -14,8 +14,8 @@ import type {
 /** Extraction complète et fidèle du domaine Wonders. */
 export const WONDER_EXTRACT: WonderExtractBundle = {
   "generatedFrom": {
-    "gameDesignChecksum": "COBbNqqf1EfB_c3f7a67c84112e8d27c89ebccd70b9e9",
-    "locaChecksum": "tToywP9NYVG6",
+    "gameDesignChecksum": "y6Mo6GiIAb0a_9a80521f60c74b2a1cadda69547c40a5",
+    "locaChecksum": "VFFIGH+h86NZ",
     "locale": "en_DK"
   },
   "constants": {

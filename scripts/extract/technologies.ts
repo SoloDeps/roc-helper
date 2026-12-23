@@ -106,6 +106,7 @@ const AGES: { age: string; abbr: string; eraId: string }[] = [
   { age: "HighMiddleAges", abbr: "hm", eraId: "high_middle_ages" },
   { age: "EarlyGothicEra", abbr: "eg", eraId: "early_gothic_era" },
   { age: "LateGothicEra", abbr: "lg", eraId: "late_gothic_era" },
+  { age: "HanseaticEra", abbr: "he", eraId: "hanseatic_era" },
 ];
 
 const AGE_INDEX = new Map(AGES.map((a, i) => [a.age, i]));
@@ -130,8 +131,9 @@ const CITY_ALLIED_SLUG: Record<string, string> = {
   City_Mayas: "maya",
   City_Vikings: "vikings",
   City_Arabia: "arabia",
-  // Pas une cité : la culture commerçante qui porte la branche commerce/maritime.
+  // Pas des cités : les cultures commerçantes qui portent la branche commerce/maritime.
   "trading_culture.OttomanEmpire": TRADE_BRANCH_SLUG,
+  "trading_culture.BalticNations": "baltic",
 };
 
 /**

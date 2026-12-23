@@ -133,6 +133,7 @@ const AGES: { age: string; abbr: string }[] = [
   { age: "HighMiddleAges", abbr: "HM" },
   { age: "EarlyGothicEra", abbr: "EG" },
   { age: "LateGothicEra", abbr: "LG" },
+  { age: "HanseaticEra", abbr: "HE" },
 ];
 
 const AGE_INDEX = new Map(AGES.map((a, i) => [a.age, i]));
@@ -221,6 +222,7 @@ const COST_SCALAR_KEY: Record<string, ScalarCostKey> = {
   cocoa: "cocoa",
   pennies: "pennies",
   dirham: "dirham",
+  lubeck_mark: "lubeck_mark",
 };
 
 /**
@@ -245,6 +247,9 @@ const OUT_OF_SCOPE_BY_GROUP: Record<string, BuildingScope> = {
   harborConnection: "harborInfrastructure",
   harbormaster: "harborInfrastructure",
   market: "harborInfrastructure",
+  // Plaçable et payant, contrairement aux trois autres, mais l'app ne le propose
+  // pas encore : ses niveaux et ses coûts restent lisibles dans l'extraction.
+  kontor: "harborInfrastructure",
   noriaIrrigation: "presetIrrigation",
   oasisIrrigation: "presetIrrigation",
 };
@@ -305,7 +310,8 @@ const PROJECT_PRESENTATION: Record<string, Presentation> = {
   "City_Capital|normalShipyard": { registryKey: "harbor_shipyard", id: "capital-ships-shipyards", category: "capital", subcategory: "ships", imageName: "Shipyard_Lv" },
   "City_Capital|normalWarehouse": { registryKey: "harbor_common_warehouse", id: "capital-warehouses-common-warehouse", category: "capital", subcategory: "warehouses", imageName: "Common_Warehouse_Lv" },
   "City_Capital|premiumWarehouse": { registryKey: "harbor_large_warehouse", id: "capital-warehouses-large-warehouse", category: "capital", subcategory: "warehouses", imageName: "Large_Warehouse_Lv" },
-  "City_Capital|cultureShip": { registryKey: "ottoman_empire_ship", id: "ottoman-ship", category: "ottoman", subcategory: "ships", imageName: "Ottoman_Empire_Ship_Lv" },
+  "City_Capital|cultureShip|OttomanEmpire": { registryKey: "ottoman_empire_ship", id: "ottoman-ship", category: "ottoman", subcategory: "ships", imageName: "Ottoman_Empire_Ship_Lv" },
+  "City_Capital|cultureShip|BalticNations": { registryKey: "baltic_nations_ship", id: "baltic-ship", category: "baltic", subcategory: "ships", imageName: "Baltic_Nations_Ship_Lv" },
   "City_Egypt|smallHome": { registryKey: "egypt_small_home", id: "egypt-homes-small-home", category: "egypt", subcategory: "homes", imageName: "Egypt_Small_Home_Lv" },
   "City_Egypt|averageHome": { registryKey: "egypt_average_home", id: "egypt-homes-average-home", category: "egypt", subcategory: "homes", imageName: "Egypt_Average_Home_Lv" },
   "City_Egypt|premiumHome": { registryKey: "egypt_luxurious_home", id: "egypt-homes-luxurious-home", category: "egypt", subcategory: "homes", imageName: "Egypt_Luxurious_Home_Lv" },
@@ -528,6 +534,7 @@ const ALLIED_CURRENCIES = new Set([
   "cocoa",
   "pennies",
   "dirham",
+  "lubeck_mark",
 ]);
 
 // ─── Index du game design ─────────────────────────────────────────────────────
@@ -2403,17 +2410,82 @@ function resolveDynamicAmount(definitionId: string, ctx: CostContext): number | 
 }
 
 /**
+ * `TCResourceCostDTO.tcResource` → ligne de coût en ressource de culture
+ * commerçante (`amber`, `medical_tea`…).
+ *
+ * La ressource est désignée par `resourceType`, `number` et `offset` (décalage
+ * d'âge). Aucun champ ne dit quelle partie de culture couvre quel âge, mais les
+ * biens exotiques d'une partie portent, eux, leur `age` : c'est ce qui rattache
+ * la partie 1 ottomane à EG, la 2 à LG, la partie 1 balte à HE.
+ *
+ *  - `good` n° N : N-ième bien exotique de la partie. Recoupé sur la Shipyard :
+ *    n° 1 et 2 de LG valent 3 000, comme le thé et le brocart écrits en clair
+ *    dans la montée 2 → 3.
+ *  - `soft_currency` n° 1 : la monnaie principale de la culture (`asper`,
+ *    `lubeck_mark`), commune à ses parties ; n° 2 et 3 : les deux monnaies de
+ *    la partie. ⚠️ Pour une partie 2, qui ne liste que deux monnaies, cette
+ *    numérotation est une déduction : le Warehouse coûte les n° 2 et 3 de LG.
+ */
+function extractTradingCultureCost(tcResource: JsonObject, ctx: CostContext): BuildingCostLine | null {
+  const type = asString(tcResource.resourceType);
+  const number = asNumber(tcResource.number);
+  const amount = asNumber(tcResource.amount);
+  const offset = asNumber(tcResource.offset) ?? 0;
+  const age = ctx.ageIndex === null ? undefined : AGES[ctx.ageIndex + offset]?.age;
+  const part = age === undefined ? undefined : tradingCultureParts(ctx.src).get(age);
+  const definitionId =
+    number === null || part === undefined
+      ? undefined
+      : type === "good"
+        ? part.goods[number - 1]
+        : type === "soft_currency"
+          ? part.currencies[number - 1]
+          : undefined;
+  if (definitionId === undefined || amount === null) {
+    ctx.warnings.push(
+      `Coût de \`costs[]\` non traité (${ctx.what}) : TCResourceCostDTO ${type} n° ${number}, décalage ${offset}`,
+    );
+    return null;
+  }
+  return { definitionId, amount };
+}
+
+/** Âge → monnaies et biens de la partie de culture commerçante qu'il ouvre. */
+function tradingCultureParts(
+  src: SourceIndex,
+): Map<string, { currencies: string[]; goods: string[] }> {
+  const parts = new Map<string, { currencies: string[]; goods: string[] }>();
+  const ids = (value: Json | undefined): string[] =>
+    asArray(value).map(asString).filter((id): id is string => id !== null);
+  for (const culture of src.byType.get("TradingCultureDefinitionDTO") ?? []) {
+    const main = ids(culture.resourceDefinitionIds)[0];
+    if (main === undefined) continue;
+    for (const raw of asArray(culture.components)) {
+      if (shortType(raw) !== "TradingCulturePartComponentDTO") continue;
+      const part = asObject(raw);
+      const goods = ids(part.exoticGoodDefinitionIds);
+      const age = goods.length === 0 ? null : asString(asObject(src.byId.get(goods[0])).age);
+      if (age === null || !AGE_INDEX.has(age)) continue;
+      const own = ids(part.softCurrencyDefinitionIds).filter((id) => id !== main);
+      parts.set(age, { currencies: [main, ...own], goods });
+    }
+  }
+  return parts;
+}
+
+/**
  * `start.costs[]` → lignes de coût en biens.
  *
  * Champ FRÈRE de `resourceChanges[]`, pas imbriqué dedans. Les 4 définitions
  * `Building_DynamicAge_{Home_Small,Home_Average,Farm_Rural,Farm_Domestic}_1`
  * y écrivent leurs 3 biens de construction au lieu de les mettre dans
  * `resourceChanges[]` comme le fait le reste du domaine — 12 `GoodCostDTO`
- * littéraux, seule occurrence de ce type sur un `start` de bâtiment.
+ * littéraux. Les bâtiments dynamiques HE (casernes, port) font de même et y
+ * ajoutent des `TCResourceCostDTO`, cf. `extractTradingCultureCost`.
  *
  * Le bien n'est pas nommé, il est DÉSIGNÉ : `number` donne le rang (1 primary,
  * 2 secondary, 3 tertiary) et `offset` le décalage d'âge relatif à l'âge de la
- * définition porteuse (`-1` sur les 12, soit l'ère précédente). On reconstruit
+ * définition porteuse (`-1` : l'ère précédente ; absent : la même). On reconstruit
  * l'identifiant `DYN|<Age>_Good<N>` que le reste du domaine écrit en clair,
  * plutôt que d'ouvrir un second chemin de résolution : `toProjectResourceKey`
  * fait le reste.
@@ -2432,15 +2504,22 @@ function extractGoodCosts(start: JsonObject, ctx: CostContext): BuildingCostLine
   const lines: BuildingCostLine[] = [];
   for (const raw of asArray(start.costs)) {
     const cost = asObject(raw);
+    if (shortType(cost) === "TCResourceCostDTO") {
+      const line = extractTradingCultureCost(asObject(cost.tcResource), ctx);
+      if (line !== null) lines.push(line);
+      continue;
+    }
     if (shortType(cost) !== "GoodCostDTO") {
       ctx.warnings.push(`Coût de \`costs[]\` non traité (${ctx.what}) : ${shortType(cost)}`);
       continue;
     }
 
     const amount = asNumber(cost.amount);
-    const offset = asNumber(cost.offset);
+    // Un `offset` absent vaut 0 (valeur par défaut omise par la sérialisation) :
+    // les casernes HE se construisent en biens de leur propre ère.
+    const offset = asNumber(cost.offset) ?? 0;
     const number = asNumber(cost.number);
-    if (amount === null || offset === null || number === null) {
+    if (amount === null || number === null) {
       ctx.warnings.push(
         `Coût en bien écrit en formule (${ctx.what}) : rang ${cost.number} — variante dynamique, non résolue`,
       );
@@ -2583,6 +2662,22 @@ function orderChain(members: JsonObject[], warnings: string[]): JsonObject[] {
   return ordered;
 }
 
+/**
+ * Clé de chaîne : `cité|groupe`, plus la culture commerçante quand la définition
+ * en porte une (`TradingCultureSwitchComponentDTO`).
+ *
+ * Les bateaux OttomanEmpire et BalticNations partagent le groupe `cultureShip`
+ * alors que ce sont deux chaînes d'upgrade distinctes : sans la culture dans la
+ * clé, elles fusionnent en une seule, à deux racines.
+ */
+function chainKeyOf(city: string, group: string, definition: JsonObject): string {
+  const tradingCulture = findComponent(definition, "TradingCultureSwitchComponentDTO");
+  const cultureId =
+    tradingCulture === null ? null : asString(tradingCulture.tradingCultureDefinitionId);
+  const base = `${city}|${group}`;
+  return cultureId === null ? base : `${base}|${cultureId.replace(/^trading_culture\./, "")}`;
+}
+
 function classifyScope(buildingType: string, group: string, hasPresentation: boolean): BuildingScope {
   if (hasPresentation) return "app";
   return OUT_OF_SCOPE_BY_GROUP[group] ?? OUT_OF_SCOPE_BY_TYPE[buildingType] ?? "undeclared";
@@ -2615,7 +2710,7 @@ export function extractBuildings(root: string): BuildingExtractBundle {
     if (cities.length > 1) {
       globalWarnings.push(`Bâtiment multi-cités (§2 dit que ça n'arrive pas) : ${id} — ${cities.join(", ")}`);
     }
-    const key = `${cities[0]}|${group}`;
+    const key = chainKeyOf(cities[0], group, definition);
     const bucket = chains.get(key);
     if (bucket) bucket.push(definition);
     else chains.set(key, [definition]);
@@ -2625,7 +2720,8 @@ export function extractBuildings(root: string): BuildingExtractBundle {
 
   for (const [chainKey, members] of [...chains.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     const warnings: string[] = [];
-    const [city, group] = chainKey.split("|");
+    const [city, group, tradingCulture] = chainKey.split("|");
+    const hasTradingCulture = tradingCulture !== undefined;
     const ordered = orderChain(members, warnings);
     const rootDefinition = ordered[0];
     const rootId = require0(asString(rootDefinition.id), "BuildingDefinition.id");
@@ -2684,7 +2780,8 @@ export function extractBuildings(root: string): BuildingExtractBundle {
       levelUp.upgradeCost = cost;
     }
 
-    const limitRow = limits.get(chainKey) ?? null;
+    // Les limites sont accordées par groupe, sans distinction de culture commerçante.
+    const limitRow = limits.get(`${city}|${group}`) ?? null;
 
     const levels: BuildingLevelExtract[] = [];
     ordered.forEach((definition, chainIndex) => {
@@ -2709,8 +2806,11 @@ export function extractBuildings(root: string): BuildingExtractBundle {
       }
 
       const ageIndex = age === null ? undefined : AGE_INDEX.get(age);
+      // Un cumul nul veut dire « aucune limite accordée jusqu'à cet âge », donc
+      // aucun plafond déclaré — pas « 0 bâtiment autorisé » : les bâtiments premium
+      // du port existent dès EG mais ne reçoivent leur première limite qu'en HE.
       const maxQty =
-        limitRow !== null && ageIndex !== undefined ? (limitRow[ageIndex] ?? null) : null;
+        limitRow !== null && ageIndex !== undefined ? limitRow[ageIndex] || null : null;
 
       const construction = findComponent(definition, "ConstructionComponentDTO");
       const previous = chainIndex === 0 ? null : ordered[chainIndex - 1];
@@ -2783,7 +2883,9 @@ export function extractBuildings(root: string): BuildingExtractBundle {
       city,
       group,
       buildingType,
-      name: groupName || rootName,
+      // Le libellé de groupe est commun aux cultures commerçantes (« Ottoman Empire
+      // Ship » pour `cultureShip`) : seul celui du maillon racine les distingue.
+      name: hasTradingCulture ? rootName || groupName : groupName || rootName,
       rootName,
       scope,
       registryKey: chainPresentation?.registryKey ?? null,

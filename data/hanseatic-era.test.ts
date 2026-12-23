@@ -1,6 +1,5 @@
 // L'ère hanséatique (HE) entre dans l'application sans drapeau : ce que le game
-// design déclare déjà (formules Lua des bâtiments dynamiques) est calculé, le
-// reste (biens d'ateliers HE, coûts de transition statiques) reste absent.
+// design déclare (1.154.4) est repris tel quel, le reste est absent.
 import { describe, expect, it } from "vitest";
 import { ERA_ORDER, ERA_GOODS, getEraForLevel } from "@/data/config";
 import { smallHome } from "@/data/capital/homes/small_home";
@@ -65,20 +64,24 @@ describe("sites culturels — niveau 15", () => {
 
 describe("casernes — `Lua_Building_City_*Barracks_*`", () => {
   const casernes = [
-    [infantryBarracks, 2, [72_000_000, 40_000_000], [11_900_000, 6_600_000], 6_800],
-    [rangedBarracks, 1, [84_000_000, 52_000_000], [15_400_000, 7_400_000], 7_400],
-    [cavalryBarracks, 1, [95_000_000, 56_000_000], [16_400_000, 9_500_000], 8_800],
-    [heavyInfantryBarracks, 1, [118_000_000, 67_000_000], [20_100_000, 13_800_000], 10_000],
-    [siegeBarracks, 1, [148_000_000, 92_000_000], [24_000_000, 15_200_000], 12_400],
+    [infantryBarracks, 2, [72_000_000, 40_000_000], [11_900_000, 6_600_000], 6_800, 8_500],
+    [rangedBarracks, 1, [84_000_000, 52_000_000], [15_400_000, 7_400_000], 7_400, 9_250],
+    [cavalryBarracks, 1, [95_000_000, 56_000_000], [16_400_000, 9_500_000], 8_800, 11_000],
+    [heavyInfantryBarracks, 1, [118_000_000, 67_000_000], [20_100_000, 13_800_000], 10_000, 12_500],
+    [siegeBarracks, 1, [148_000_000, 92_000_000], [24_000_000, 15_200_000], 12_400, 15_500],
   ] as const;
 
-  for (const [caserne, maxQty, [cCoins, cFood], [uCoins, uFood], biens] of casernes) {
-    it(`${caserne.name} : niveau 15 en HE, biens LG estimés`, () => {
+  for (const [caserne, maxQty, [cCoins, cFood], [uCoins, uFood], biens, biensHE] of casernes) {
+    it(`${caserne.name} : niveau 15 en HE, construit en biens HE, monté en biens LG`, () => {
       expect(niveau(caserne, 15)).toEqual({
         level: 15,
         era: "HE",
         max_qty: maxQty,
-        construction: { coins: cCoins, food: cFood },
+        construction: {
+          coins: cCoins,
+          food: cFood,
+          goods: ["primary_he", "secondary_he", "tertiary_he"].map((resource) => ({ amount: biensHE, resource })),
+        },
         upgrade: {
           coins: uCoins,
           food: uFood,
@@ -89,22 +92,22 @@ describe("casernes — `Lua_Building_City_*Barracks_*`", () => {
   }
 });
 
-describe("ateliers — niveau 3 HE estimé", () => {
+describe("ateliers — niveau 3 HE", () => {
   it("HE rejoint le groupe Jeweler / Alchemist / Glassblower", () => {
     expect(workshopGroupIndex("HE")).toBe(workshopGroupIndex("LG"));
     expect([0, 1, 2].map((i) => workshopMaxQty("HE", i))).toEqual([4, 1, 1]);
   });
 
   for (const atelier of [jewelerWorkshop, alchemistWorkshop, glassblowerWorkshop]) {
-    it(`${atelier.name} : niveau 3 en HE, biens LG estimés`, () => {
+    it(`${atelier.name} : niveau 3 en HE, biens LG`, () => {
       const lg = (amount: number) =>
         ["primary_lg", "secondary_lg", "tertiary_lg"].map((resource) => ({ amount, resource }));
       expect(niveau(atelier, 3)).toEqual({
         level: 3,
         era: "HE",
         max_qty: 3,
-        construction: { coins: 60_000_000, food: 40_000_000, goods: lg(5_500) },
-        upgrade: { coins: 13_000_000, food: 8_000_000, goods: lg(3_000) },
+        construction: { coins: 55_000_000, food: 35_000_000, goods: lg(5_500) },
+        upgrade: { coins: 12_000_000, food: 7_000_000, goods: lg(3_000) },
       });
     });
   }

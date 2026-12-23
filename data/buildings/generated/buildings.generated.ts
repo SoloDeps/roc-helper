@@ -14,8 +14,8 @@ import type {
 /** Extraction complète et fidèle du domaine Bâtiments. */
 export const BUILDING_EXTRACT: BuildingExtractBundle = {
   "generatedFrom": {
-    "gameDesignChecksum": "COBbNqqf1EfB_c3f7a67c84112e8d27c89ebccd70b9e9",
-    "locaChecksum": "tToywP9NYVG6",
+    "gameDesignChecksum": "y6Mo6GiIAb0a_9a80521f60c74b2a1cadda69547c40a5",
+    "locaChecksum": "VFFIGH+h86NZ",
     "locale": "en_DK"
   },
   "buildings": [
@@ -2543,6 +2543,65 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
               "isChestExpectation": false
             }
           ],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_HanseaticEra_Workshop_Alchemist_1",
+          "level": 3,
+          "chainIndex": 2,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": null,
+          "width": 4,
+          "height": 3,
+          "freeProductionSlots": 3,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 55000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 35000000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 5500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 5500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 5500
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 12000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 7000000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 3000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 3000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 3000
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Workshop_Alchemist_1",
+          "unlockedBy": [],
+          "bonuses": [],
           "warnings": []
         }
       ],
@@ -7344,6 +7403,67 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
           "upgradeFromId": "Building_EarlyGothicEra_Barracks_Cavalry_1",
           "unlockedBy": [
             "Technology_LateGothicEra_LanceRestHarness"
+          ],
+          "bonuses": [],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicAge_Barracks_Cavalry_1",
+          "level": 15,
+          "chainIndex": 13,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 1,
+          "width": 4,
+          "height": 5,
+          "freeProductionSlots": 2,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 95000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 56000000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 11000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 11000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 11000
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 16400000
+            },
+            {
+              "definitionId": "food",
+              "amount": 9500000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 8800
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 8800
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 8800
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Barracks_Cavalry_1",
+          "unlockedBy": [
+            "Technology_HanseaticEra_Cavalry"
           ],
           "bonuses": [],
           "warnings": []
@@ -15447,7 +15567,86 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
       "warnings": []
     },
     {
-      "chainKey": "City_Capital|cultureShip",
+      "chainKey": "City_Capital|cultureShip|BalticNations",
+      "city": "City_Capital",
+      "group": "cultureShip",
+      "buildingType": "harbor",
+      "name": "Baltic Nations Ship",
+      "rootName": "Baltic Nations Ship",
+      "scope": "app",
+      "registryKey": "baltic_nations_ship",
+      "id": "baltic-ship",
+      "category": "baltic",
+      "subcategory": "ships",
+      "imageName": "Baltic_Nations_Ship_Lv",
+      "levelUp": null,
+      "levels": [
+        {
+          "gameDesignId": "Building_Harbor_Ship_BalticNations_1",
+          "level": 1,
+          "chainIndex": 0,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": null,
+          "width": 8,
+          "height": 4,
+          "freeProductionSlots": null,
+          "construction": null,
+          "upgrade": null,
+          "upgradeFromId": null,
+          "unlockedBy": [],
+          "bonuses": [],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_Harbor_Ship_BalticNations_2",
+          "level": 2,
+          "chainIndex": 1,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": null,
+          "width": 8,
+          "height": 4,
+          "freeProductionSlots": null,
+          "construction": null,
+          "upgrade": [
+            {
+              "definitionId": "lubeck_mark",
+              "amount": 30000
+            },
+            {
+              "definitionId": "amber",
+              "amount": 10000
+            },
+            {
+              "definitionId": "pelt",
+              "amount": 10000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 1500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 1200
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 750
+            }
+          ],
+          "upgradeFromId": "Building_Harbor_Ship_BalticNations_1",
+          "unlockedBy": [
+            "Technology_HanseaticEra_BalticSandbarMapping"
+          ],
+          "bonuses": [],
+          "warnings": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "chainKey": "City_Capital|cultureShip|OttomanEmpire",
       "city": "City_Capital",
       "group": "cultureShip",
       "buildingType": "harbor",
@@ -21884,6 +22083,153 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                         1274
                       ]
                     }
+                  },
+                  {
+                    "age": "HanseaticEra",
+                    "appliesTo": [
+                      "HanseaticEra"
+                    ],
+                    "resources": [
+                      "secondary_he"
+                    ],
+                    "curve": {
+                      "indexedBy": "buildingLevel",
+                      "definitionId": "Dac_Building_EventGreek_Evolving_AncientLibrary_1_SecondaryGoods_LateGothicEraAndLater",
+                      "modifier": null,
+                      "table": [
+                        {
+                          "when": 2,
+                          "value": 240
+                        }
+                      ],
+                      "formula": "(#level * 18) + 194",
+                      "valueLimit": 60,
+                      "luaScript": null,
+                      "resolved": [
+                        null,
+                        230,
+                        248,
+                        266,
+                        284,
+                        302,
+                        320,
+                        338,
+                        356,
+                        374,
+                        392,
+                        410,
+                        428,
+                        446,
+                        464,
+                        482,
+                        500,
+                        518,
+                        536,
+                        554,
+                        572,
+                        590,
+                        608,
+                        626,
+                        644,
+                        662,
+                        680,
+                        698,
+                        716,
+                        734,
+                        752,
+                        770,
+                        788,
+                        806,
+                        824,
+                        842,
+                        860,
+                        878,
+                        896,
+                        914,
+                        932,
+                        950,
+                        968,
+                        986,
+                        1004,
+                        1022,
+                        1040,
+                        1058,
+                        1076,
+                        1094,
+                        1112,
+                        1130,
+                        1148,
+                        1166,
+                        1184,
+                        1202,
+                        1220,
+                        1238,
+                        1256,
+                        1274
+                      ],
+                      "effective": [
+                        null,
+                        230,
+                        248,
+                        266,
+                        284,
+                        302,
+                        320,
+                        338,
+                        356,
+                        374,
+                        392,
+                        410,
+                        428,
+                        446,
+                        464,
+                        482,
+                        500,
+                        518,
+                        536,
+                        554,
+                        572,
+                        590,
+                        608,
+                        626,
+                        644,
+                        662,
+                        680,
+                        698,
+                        716,
+                        734,
+                        752,
+                        770,
+                        788,
+                        806,
+                        824,
+                        842,
+                        860,
+                        878,
+                        896,
+                        914,
+                        932,
+                        950,
+                        968,
+                        986,
+                        1004,
+                        1022,
+                        1040,
+                        1058,
+                        1076,
+                        1094,
+                        1112,
+                        1130,
+                        1148,
+                        1166,
+                        1184,
+                        1202,
+                        1220,
+                        1238,
+                        1256,
+                        1274
+                      ]
+                    }
                   }
                 ]
               },
@@ -24252,7 +24598,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -25328,7 +25675,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -27749,7 +28097,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -28077,128 +28426,128 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                 "valueLimit": null,
                 "luaScript": "return math.floor(400 * playerAgeOrder * entityLevel + 5500 * playerAgeOrder)",
                 "resolved": [
-                  88500,
-                  94500,
-                  100500,
-                  106500,
-                  112500,
-                  118500,
-                  124500,
-                  130500,
-                  136500,
-                  142500,
-                  148500,
-                  154500,
-                  160500,
-                  166500,
-                  172500,
-                  178500,
-                  184500,
-                  190500,
-                  196500,
-                  202500,
-                  208500,
-                  214500,
-                  220500,
-                  226500,
-                  232500,
-                  238500,
-                  244500,
-                  250500,
-                  256500,
-                  262500,
-                  268500,
-                  274500,
-                  280500,
-                  286500,
-                  292500,
-                  298500,
-                  304500,
-                  310500,
-                  316500,
-                  322500,
-                  328500,
-                  334500,
-                  340500,
-                  346500,
-                  352500,
-                  358500,
-                  364500,
-                  370500,
-                  376500,
-                  382500,
-                  388500,
-                  394500,
-                  400500,
-                  406500,
-                  412500,
-                  418500,
-                  424500,
-                  430500,
-                  436500,
-                  442500
+                  94400,
+                  100800,
+                  107200,
+                  113600,
+                  120000,
+                  126400,
+                  132800,
+                  139200,
+                  145600,
+                  152000,
+                  158400,
+                  164800,
+                  171200,
+                  177600,
+                  184000,
+                  190400,
+                  196800,
+                  203200,
+                  209600,
+                  216000,
+                  222400,
+                  228800,
+                  235200,
+                  241600,
+                  248000,
+                  254400,
+                  260800,
+                  267200,
+                  273600,
+                  280000,
+                  286400,
+                  292800,
+                  299200,
+                  305600,
+                  312000,
+                  318400,
+                  324800,
+                  331200,
+                  337600,
+                  344000,
+                  350400,
+                  356800,
+                  363200,
+                  369600,
+                  376000,
+                  382400,
+                  388800,
+                  395200,
+                  401600,
+                  408000,
+                  414400,
+                  420800,
+                  427200,
+                  433600,
+                  440000,
+                  446400,
+                  452800,
+                  459200,
+                  465600,
+                  472000
                 ],
                 "effective": [
-                  88500,
-                  94500,
-                  100500,
-                  106500,
-                  112500,
-                  118500,
-                  124500,
-                  130500,
-                  136500,
-                  142500,
-                  148500,
-                  154500,
-                  160500,
-                  166500,
-                  172500,
-                  178500,
-                  184500,
-                  190500,
-                  196500,
-                  202500,
-                  208500,
-                  214500,
-                  220500,
-                  226500,
-                  232500,
-                  238500,
-                  244500,
-                  250500,
-                  256500,
-                  262500,
-                  268500,
-                  274500,
-                  280500,
-                  286500,
-                  292500,
-                  298500,
-                  304500,
-                  310500,
-                  316500,
-                  322500,
-                  328500,
-                  334500,
-                  340500,
-                  346500,
-                  352500,
-                  358500,
-                  364500,
-                  370500,
-                  376500,
-                  382500,
-                  388500,
-                  394500,
-                  400500,
-                  406500,
-                  412500,
-                  418500,
-                  424500,
-                  430500,
-                  436500,
-                  442500
+                  94400,
+                  100800,
+                  107200,
+                  113600,
+                  120000,
+                  126400,
+                  132800,
+                  139200,
+                  145600,
+                  152000,
+                  158400,
+                  164800,
+                  171200,
+                  177600,
+                  184000,
+                  190400,
+                  196800,
+                  203200,
+                  209600,
+                  216000,
+                  222400,
+                  228800,
+                  235200,
+                  241600,
+                  248000,
+                  254400,
+                  260800,
+                  267200,
+                  273600,
+                  280000,
+                  286400,
+                  292800,
+                  299200,
+                  305600,
+                  312000,
+                  318400,
+                  324800,
+                  331200,
+                  337600,
+                  344000,
+                  350400,
+                  356800,
+                  363200,
+                  369600,
+                  376000,
+                  382400,
+                  388800,
+                  395200,
+                  401600,
+                  408000,
+                  414400,
+                  420800,
+                  427200,
+                  433600,
+                  440000,
+                  446400,
+                  452800,
+                  459200,
+                  465600,
+                  472000
                 ]
               },
               "ageCurve": null,
@@ -28208,7 +28557,7 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
             }
           ],
           "warnings": [
-            "Script Lua lisant playerAgeOrder : dynamic_lua_long.Lua_Building_Event_Evolving_Generic_Food_1 — évalué à LateGothicEra (15), l'ère courante du joueur n'étant pas connue"
+            "Script Lua lisant playerAgeOrder : dynamic_lua_long.Lua_Building_Event_Evolving_Generic_Food_1 — évalué à HanseaticEra (16), l'ère courante du joueur n'étant pas connue"
           ]
         }
       ],
@@ -30573,7 +30922,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -32170,7 +32520,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -35614,7 +35965,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -36919,7 +37271,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary"
@@ -40153,7 +40506,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -41233,7 +41587,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -42909,7 +43264,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "secondary"
@@ -45506,7 +45862,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -47583,7 +47940,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -50472,7 +50830,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -54323,7 +54682,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -55653,7 +56013,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary"
@@ -57294,7 +57655,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -58609,7 +58971,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -59866,7 +60229,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -62681,7 +63045,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "coins"
@@ -66101,7 +66466,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -67463,7 +67829,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "secondary"
@@ -70156,7 +70523,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -73335,7 +73703,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -75494,7 +75863,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -78775,7 +79145,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -82603,7 +82974,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -84591,7 +84963,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "secondary"
@@ -88597,7 +88970,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -90835,7 +91209,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "coins"
@@ -92651,7 +93026,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "tertiary"
@@ -94115,7 +94491,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -97142,7 +97519,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -99821,7 +100199,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -100901,7 +101280,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -103636,7 +104016,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -106897,7 +107278,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -108345,7 +108727,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -111260,7 +111643,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "coins"
@@ -112746,7 +113130,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "secondary"
@@ -114050,7 +114435,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -116079,7 +116465,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -118748,7 +119135,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -121602,6 +121990,153 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                         {
                           "when": 1,
                           "value": 201
+                        }
+                      ],
+                      "formula": "(#level * 19) + 182",
+                      "valueLimit": 60,
+                      "luaScript": null,
+                      "resolved": [
+                        201,
+                        220,
+                        239,
+                        258,
+                        277,
+                        296,
+                        315,
+                        334,
+                        353,
+                        372,
+                        391,
+                        410,
+                        429,
+                        448,
+                        467,
+                        486,
+                        505,
+                        524,
+                        543,
+                        562,
+                        581,
+                        600,
+                        619,
+                        638,
+                        657,
+                        676,
+                        695,
+                        714,
+                        733,
+                        752,
+                        771,
+                        790,
+                        809,
+                        828,
+                        847,
+                        866,
+                        885,
+                        904,
+                        923,
+                        942,
+                        961,
+                        980,
+                        999,
+                        1018,
+                        1037,
+                        1056,
+                        1075,
+                        1094,
+                        1113,
+                        1132,
+                        1151,
+                        1170,
+                        1189,
+                        1208,
+                        1227,
+                        1246,
+                        1265,
+                        1284,
+                        1303,
+                        1322
+                      ],
+                      "effective": [
+                        201,
+                        220,
+                        239,
+                        258,
+                        277,
+                        296,
+                        315,
+                        334,
+                        353,
+                        372,
+                        391,
+                        410,
+                        429,
+                        448,
+                        467,
+                        486,
+                        505,
+                        524,
+                        543,
+                        562,
+                        581,
+                        600,
+                        619,
+                        638,
+                        657,
+                        676,
+                        695,
+                        714,
+                        733,
+                        752,
+                        771,
+                        790,
+                        809,
+                        828,
+                        847,
+                        866,
+                        885,
+                        904,
+                        923,
+                        942,
+                        961,
+                        980,
+                        999,
+                        1018,
+                        1037,
+                        1056,
+                        1075,
+                        1094,
+                        1113,
+                        1132,
+                        1151,
+                        1170,
+                        1189,
+                        1208,
+                        1227,
+                        1246,
+                        1265,
+                        1284,
+                        1303,
+                        1322
+                      ]
+                    }
+                  },
+                  {
+                    "age": "HanseaticEra",
+                    "appliesTo": [
+                      "HanseaticEra"
+                    ],
+                    "resources": [
+                      "tertiary_he"
+                    ],
+                    "curve": {
+                      "indexedBy": "buildingLevel",
+                      "definitionId": "Dac_Building_EventWorldFair_Evolving_NaturalHistoryMuseum_1_TertiaryGoods_LateGothicEraAndLater",
+                      "modifier": null,
+                      "table": [
+                        {
+                          "when": 1,
+                          "value": 210
                         }
                       ],
                       "formula": "(#level * 19) + 182",
@@ -124945,7 +125480,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -126220,7 +126756,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -129630,7 +130167,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -132517,7 +133055,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -135304,7 +135843,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -136668,7 +137208,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -139207,7 +139748,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "coins"
@@ -142239,7 +142781,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -143410,7 +143953,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -144615,7 +145159,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary@-1",
@@ -146844,7 +147389,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary"
@@ -149739,7 +150285,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "coins"
@@ -151345,7 +151892,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary"
@@ -154370,7 +154918,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "food"
@@ -155874,7 +156423,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -159184,7 +159734,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                   {
                     "age": "LateGothicEra",
                     "appliesTo": [
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [],
                     "curve": {
@@ -160456,7 +161007,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "primary",
@@ -162487,7 +163039,8 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
                       "KingdomOfSicily",
                       "HighMiddleAges",
                       "EarlyGothicEra",
-                      "LateGothicEra"
+                      "LateGothicEra",
+                      "HanseaticEra"
                     ],
                     "resources": [
                       "tertiary"
@@ -162893,6 +163446,65 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
               "isChestExpectation": false
             }
           ],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_HanseaticEra_Workshop_Glassblower_1",
+          "level": 3,
+          "chainIndex": 2,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": null,
+          "width": 4,
+          "height": 3,
+          "freeProductionSlots": 3,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 55000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 35000000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 5500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 5500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 5500
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 12000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 7000000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 3000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 3000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 3000
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Workshop_Glassblower_1",
+          "unlockedBy": [],
+          "bonuses": [],
           "warnings": []
         }
       ],
@@ -163631,6 +164243,67 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
           "upgradeFromId": "Building_EarlyGothicEra_Barracks_HeavyInfantry_1",
           "unlockedBy": [
             "Technology_LateGothicEra_CoatOfPlates"
+          ],
+          "bonuses": [],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicAge_Barracks_HeavyInfantry_1",
+          "level": 15,
+          "chainIndex": 11,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 1,
+          "width": 5,
+          "height": 5,
+          "freeProductionSlots": 2,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 118000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 67000000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 12500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 12500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 12500
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 20100000
+            },
+            {
+              "definitionId": "food",
+              "amount": 13800000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 10000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 10000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 10000
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Barracks_HeavyInfantry_1",
+          "unlockedBy": [
+            "Technology_HanseaticEra_HeavyInfantry"
           ],
           "bonuses": [],
           "warnings": []
@@ -165346,6 +166019,67 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
           ],
           "bonuses": [],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicAge_Barracks_Infantry_1",
+          "level": 15,
+          "chainIndex": 14,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 2,
+          "width": 4,
+          "height": 4,
+          "freeProductionSlots": 2,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 72000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 40000000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 8500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 8500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 8500
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 11900000
+            },
+            {
+              "definitionId": "food",
+              "amount": 6600000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 6800
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 6800
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 6800
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Barracks_Infantry_1",
+          "unlockedBy": [
+            "Technology_HanseaticEra_Infantry"
+          ],
+          "bonuses": [],
+          "warnings": []
         }
       ],
       "warnings": []
@@ -165505,9 +166239,182 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
             }
           ],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_HanseaticEra_Workshop_Jeweler_1",
+          "level": 3,
+          "chainIndex": 2,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": null,
+          "width": 4,
+          "height": 3,
+          "freeProductionSlots": 3,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 55000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 35000000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 5500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 5500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 5500
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 12000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 7000000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 3000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 3000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 3000
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Workshop_Jeweler_1",
+          "unlockedBy": [],
+          "bonuses": [],
+          "warnings": []
         }
       ],
       "warnings": []
+    },
+    {
+      "chainKey": "City_Capital|kontor",
+      "city": "City_Capital",
+      "group": "kontor",
+      "buildingType": "harborBoost",
+      "name": "Kontor",
+      "rootName": "Kontor",
+      "scope": "harborInfrastructure",
+      "registryKey": null,
+      "id": null,
+      "category": null,
+      "subcategory": null,
+      "imageName": null,
+      "levelUp": {
+        "componentId": "LevelUp_Building_DynamicHarbor_Kontor_1",
+        "maxLevel": null,
+        "starLevels": null,
+        "upgradeCostSchemeId": "Dac_Building_DynamicHarbor_Kontor_LevelUpCosts",
+        "upgradeCost": {
+          "indexedBy": "buildingLevel",
+          "definitionId": "Dac_Building_DynamicHarbor_Kontor_LevelUpCosts",
+          "modifier": -1,
+          "table": [
+            {
+              "when": 1,
+              "value": null
+            }
+          ],
+          "formula": null,
+          "valueLimit": null,
+          "luaScript": null,
+          "resolved": [
+            null
+          ],
+          "effective": [
+            null
+          ]
+        }
+      },
+      "levels": [
+        {
+          "gameDesignId": "Building_DynamicHarbor_Kontor_1",
+          "level": 1,
+          "chainIndex": 0,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 1,
+          "width": 4,
+          "height": 3,
+          "freeProductionSlots": null,
+          "construction": [
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 5000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 4200
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 4200
+            },
+            {
+              "definitionId": "medical_tea",
+              "amount": 10000
+            },
+            {
+              "definitionId": "brocade",
+              "amount": 10000
+            }
+          ],
+          "upgrade": null,
+          "upgradeFromId": null,
+          "unlockedBy": [],
+          "bonuses": [
+            {
+              "type": "culture_points",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "Culture_Building_DynamicHarbor_Kontor_1",
+              "componentType": "CultureComponentDTO",
+              "value": null,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
+              "isChestExpectation": false
+            },
+            {
+              "type": "culture_range",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "Culture_Building_DynamicHarbor_Kontor_1",
+              "componentType": "CultureComponentDTO",
+              "value": 2,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
+              "isChestExpectation": false
+            }
+          ],
+          "warnings": [
+            "Points de culture définis en Lua : dynamic_lua_long.Lua_Building_DynamicHarbor_Kontor_CulturePoints_1 — non résolu"
+          ]
+        }
+      ],
+      "warnings": [
+        "`LevelUpComponentDTO` sans `maxLevel` ni plafond déclaré (point ouvert B1)"
+      ]
     },
     {
       "chainKey": "City_Capital|largeCulture",
@@ -166325,6 +167232,75 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
             }
           ],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicHarbor_Lighthouse_2",
+          "level": 2,
+          "chainIndex": 1,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 5,
+          "width": 3,
+          "height": 2,
+          "freeProductionSlots": null,
+          "construction": [
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 2300
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 2300
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 2300
+            },
+            {
+              "definitionId": "lubeck_mark",
+              "amount": 75000
+            },
+            {
+              "definitionId": "draperies",
+              "amount": 5000
+            }
+          ],
+          "upgrade": [],
+          "upgradeFromId": "Building_Harbor_Lighthouse_1",
+          "unlockedBy": [],
+          "bonuses": [
+            {
+              "type": "culture_points",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "Culture_Building_DynamicHarbor_Lighthouse_2",
+              "componentType": "CultureComponentDTO",
+              "value": null,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
+              "isChestExpectation": false
+            },
+            {
+              "type": "culture_range",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "Culture_Building_DynamicHarbor_Lighthouse_2",
+              "componentType": "CultureComponentDTO",
+              "value": 2,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
+              "isChestExpectation": false
+            }
+          ],
+          "warnings": [
+            "Points de culture définis en Lua : dynamic_lua_long.Lua_Building_DynamicHarbor_Lighthouse_CulturePoints_1 — non résolu"
+          ]
         }
       ],
       "warnings": []
@@ -168287,6 +169263,69 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
           ],
           "bonuses": [],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicHarbor_Shipyard_3",
+          "level": 3,
+          "chainIndex": 2,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 22,
+          "width": 5,
+          "height": 3,
+          "freeProductionSlots": 1,
+          "construction": [
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 3800
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 3200
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 3200
+            },
+            {
+              "definitionId": "medical_tea",
+              "amount": 3000
+            },
+            {
+              "definitionId": "brocade",
+              "amount": 3000
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "asper",
+              "amount": 120000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 1500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 1500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 1500
+            },
+            {
+              "definitionId": "medical_tea",
+              "amount": 3000
+            },
+            {
+              "definitionId": "brocade",
+              "amount": 3000
+            }
+          ],
+          "upgradeFromId": "Building_Harbor_Shipyard_2",
+          "unlockedBy": [],
+          "bonuses": [],
+          "warnings": []
         }
       ],
       "warnings": []
@@ -168721,6 +169760,61 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
             }
           ],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicHarbor_Warehouse_4",
+          "level": 4,
+          "chainIndex": 3,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 20,
+          "width": 3,
+          "height": 3,
+          "freeProductionSlots": null,
+          "construction": [
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 1500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 1500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 1500
+            },
+            {
+              "definitionId": "apricot",
+              "amount": 5000
+            },
+            {
+              "definitionId": "mohair",
+              "amount": 5000
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "asper",
+              "amount": 90000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 1500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 1000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 1000
+            }
+          ],
+          "upgradeFromId": "Building_Harbor_Warehouse_3",
+          "unlockedBy": [],
+          "bonuses": [],
+          "warnings": []
         }
       ],
       "warnings": []
@@ -168832,6 +169926,75 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
             }
           ],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicHarbor_Pier_2",
+          "level": 2,
+          "chainIndex": 1,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 5,
+          "width": 3,
+          "height": 1,
+          "freeProductionSlots": null,
+          "construction": [
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 1800
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 1800
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 1800
+            },
+            {
+              "definitionId": "lubeck_mark",
+              "amount": 50000
+            },
+            {
+              "definitionId": "baltic_oil",
+              "amount": 5000
+            }
+          ],
+          "upgrade": [],
+          "upgradeFromId": "Building_Harbor_Pier_1",
+          "unlockedBy": [],
+          "bonuses": [
+            {
+              "type": "culture_points",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "Culture_Building_DynamicHarbor_Pier_2",
+              "componentType": "CultureComponentDTO",
+              "value": null,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
+              "isChestExpectation": false
+            },
+            {
+              "type": "culture_range",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "Culture_Building_DynamicHarbor_Pier_2",
+              "componentType": "CultureComponentDTO",
+              "value": 1,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
+              "isChestExpectation": false
+            }
+          ],
+          "warnings": [
+            "Points de culture définis en Lua : dynamic_lua_long.Lua_Building_DynamicHarbor_Pier_CulturePoints_1 — non résolu"
+          ]
         }
       ],
       "warnings": []
@@ -171551,6 +172714,48 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
             }
           ],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicHarbor_PremiumHome_3",
+          "level": 5,
+          "chainIndex": 2,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 1,
+          "width": 2,
+          "height": 2,
+          "freeProductionSlots": null,
+          "construction": [
+            {
+              "definitionId": "premium",
+              "amount": 2210
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "premium",
+              "amount": 710
+            }
+          ],
+          "upgradeFromId": "Building_Harbor_PremiumHome_2",
+          "unlockedBy": [],
+          "bonuses": [
+            {
+              "type": "seafarer_slots",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "GrantWorker1_Building_DynamicHarbor_PremiumHome_3",
+              "componentType": "GrantWorkerComponentDTO",
+              "value": null,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
+              "isChestExpectation": false
+            }
+          ],
+          "warnings": []
         }
       ],
       "warnings": []
@@ -171791,6 +172996,33 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
               "isChestExpectation": false
             }
           ],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicHarbor_PremiumWarehouse_3",
+          "level": 5,
+          "chainIndex": 2,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 1,
+          "width": 3,
+          "height": 2,
+          "freeProductionSlots": null,
+          "construction": [
+            {
+              "definitionId": "premium",
+              "amount": 1810
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "premium",
+              "amount": 610
+            }
+          ],
+          "upgradeFromId": "Building_Harbor_PremiumWarehouse_2",
+          "unlockedBy": [],
+          "bonuses": [],
           "warnings": []
         }
       ],
@@ -172604,6 +173836,67 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
           "upgradeFromId": "Building_EarlyGothicEra_Barracks_Ranged_1",
           "unlockedBy": [
             "Technology_LateGothicEra_CranequinCrossbows"
+          ],
+          "bonuses": [],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicAge_Barracks_Ranged_1",
+          "level": 15,
+          "chainIndex": 14,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 1,
+          "width": 3,
+          "height": 5,
+          "freeProductionSlots": 2,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 84000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 52000000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 9250
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 9250
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 9250
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 15400000
+            },
+            {
+              "definitionId": "food",
+              "amount": 7400000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 7400
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 7400
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 7400
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Barracks_Ranged_1",
+          "unlockedBy": [
+            "Technology_HanseaticEra_Ranged"
           ],
           "bonuses": [],
           "warnings": []
@@ -177359,6 +178652,67 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
           ],
           "bonuses": [],
           "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicAge_Barracks_Siege_1",
+          "level": 15,
+          "chainIndex": 9,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 1,
+          "width": 6,
+          "height": 5,
+          "freeProductionSlots": 1,
+          "construction": [
+            {
+              "definitionId": "coins",
+              "amount": 148000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 92000000
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good1",
+              "amount": 15500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good2",
+              "amount": 15500
+            },
+            {
+              "definitionId": "DYN|HanseaticEra_Good3",
+              "amount": 15500
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "coins",
+              "amount": 24000000
+            },
+            {
+              "definitionId": "food",
+              "amount": 15200000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 12400
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 12400
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 12400
+            }
+          ],
+          "upgradeFromId": "Building_LateGothicEra_Barracks_Siege_1",
+          "unlockedBy": [
+            "Technology_HanseaticEra_Siege"
+          ],
+          "bonuses": [],
+          "warnings": []
         }
       ],
       "warnings": []
@@ -180721,6 +182075,64 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
               "ageCurve": null,
               "periodSeconds": 21600,
               "resource": "aspers",
+              "isChestExpectation": false
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "gameDesignId": "Building_DynamicHarbor_Home_5",
+          "level": 5,
+          "chainIndex": 4,
+          "age": "HanseaticEra",
+          "eraAbbr": "HE",
+          "maxQty": 32,
+          "width": 2,
+          "height": 2,
+          "freeProductionSlots": null,
+          "construction": [
+            {
+              "definitionId": "DYN|LateGothicEra_Good1",
+              "amount": 3000
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good2",
+              "amount": 2500
+            },
+            {
+              "definitionId": "DYN|LateGothicEra_Good3",
+              "amount": 2500
+            },
+            {
+              "definitionId": "medical_tea",
+              "amount": 2000
+            },
+            {
+              "definitionId": "brocade",
+              "amount": 2000
+            }
+          ],
+          "upgrade": [
+            {
+              "definitionId": "food",
+              "amount": 200000
+            }
+          ],
+          "upgradeFromId": "Building_Harbor_Home_4",
+          "unlockedBy": [],
+          "bonuses": [
+            {
+              "type": "seafarer_slots",
+              "format": "integer",
+              "scope": null,
+              "instance": 1,
+              "componentId": "GrantWorker1_Building_DynamicHarbor_Home_5",
+              "componentType": "GrantWorkerComponentDTO",
+              "value": null,
+              "curve": null,
+              "ageCurve": null,
+              "periodSeconds": null,
+              "resource": null,
               "isChestExpectation": false
             }
           ],
@@ -194071,6 +195483,16 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
       "occurrences": 8
     },
     {
+      "chainKey": "City_Capital|premiumSailorHome",
+      "gameDesignId": "Building_Harbor_PremiumHome_1",
+      "componentType": "GrantWorkerComponentDTO",
+      "descriptor": "type=WorkerType_SEAFARER city=City_Capital",
+      "reason": "ouvrier spécialisé sans clé existante — `worker_slots` / `trade_worker_slots` / `arabia_worker_slots` ne le couvrent pas",
+      "proposedType": "seafarer_slots",
+      "proposedFormat": "integer",
+      "occurrences": 8
+    },
+    {
       "chainKey": "City_Vikings|premiumHome",
       "gameDesignId": "Building_Vikings_Home_Premium_1",
       "componentType": "GrantWorkerComponentDTO",
@@ -194079,16 +195501,6 @@ export const BUILDING_EXTRACT: BuildingExtractBundle = {
       "proposedType": "vikings_sailor_slots",
       "proposedFormat": "integer",
       "occurrences": 8
-    },
-    {
-      "chainKey": "City_Capital|premiumSailorHome",
-      "gameDesignId": "Building_Harbor_PremiumHome_1",
-      "componentType": "GrantWorkerComponentDTO",
-      "descriptor": "type=WorkerType_SEAFARER city=City_Capital",
-      "reason": "ouvrier spécialisé sans clé existante — `worker_slots` / `trade_worker_slots` / `arabia_worker_slots` ne le couvrent pas",
-      "proposedType": "seafarer_slots",
-      "proposedFormat": "integer",
-      "occurrences": 6
     }
   ],
   "regeneratingResources": [
@@ -194900,6 +196312,46 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             {
               "amount": 3000,
               "resource": "tertiary_eg"
+            }
+          ]
+        }
+      },
+      {
+        "level": 3,
+        "era": "HE",
+        "construction": {
+          "coins": 55000000,
+          "food": 35000000,
+          "goods": [
+            {
+              "amount": 5500,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 5500,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 5500,
+              "resource": "tertiary_lg"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 12000000,
+          "food": 7000000,
+          "goods": [
+            {
+              "amount": 3000,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 3000,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 3000,
+              "resource": "tertiary_lg"
             }
           ]
         }
@@ -196967,6 +198419,47 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             }
           ]
         }
+      },
+      {
+        "level": 15,
+        "era": "HE",
+        "max_qty": 1,
+        "construction": {
+          "coins": 95000000,
+          "food": 56000000,
+          "goods": [
+            {
+              "amount": 11000,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 11000,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 11000,
+              "resource": "tertiary_he"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 16400000,
+          "food": 9500000,
+          "goods": [
+            {
+              "amount": 8800,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 8800,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 8800,
+              "resource": "tertiary_lg"
+            }
+          ]
+        }
       }
     ]
   },
@@ -197157,6 +198650,52 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
         "upgrade": {
           "coins": 1240000,
           "food": 680000
+        }
+      }
+    ]
+  },
+  {
+    "key": "baltic_nations_ship",
+    "id": "baltic-ship",
+    "name": "Baltic Nations Ship",
+    "category": "baltic",
+    "subcategory": "ships",
+    "imageName": "Baltic_Nations_Ship_Lv",
+    "buildingType": "harbor",
+    "width": 8,
+    "height": 4,
+    "levels": [
+      {
+        "level": 1,
+        "era": "HE"
+      },
+      {
+        "level": 2,
+        "era": "HE",
+        "upgrade": {
+          "lubeck_mark": 30000,
+          "goods": [
+            {
+              "amount": 10000,
+              "resource": "amber"
+            },
+            {
+              "amount": 10000,
+              "resource": "pelt"
+            },
+            {
+              "amount": 1500,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 1200,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 750,
+              "resource": "tertiary_he"
+            }
+          ]
         }
       }
     ]
@@ -199078,6 +200617,46 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             }
           ]
         }
+      },
+      {
+        "level": 3,
+        "era": "HE",
+        "construction": {
+          "coins": 55000000,
+          "food": 35000000,
+          "goods": [
+            {
+              "amount": 5500,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 5500,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 5500,
+              "resource": "tertiary_lg"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 12000000,
+          "food": 7000000,
+          "goods": [
+            {
+              "amount": 3000,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 3000,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 3000,
+              "resource": "tertiary_lg"
+            }
+          ]
+        }
       }
     ]
   },
@@ -199521,6 +201100,47 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             {
               "amount": 9870,
               "resource": "tertiary_eg"
+            }
+          ]
+        }
+      },
+      {
+        "level": 15,
+        "era": "HE",
+        "max_qty": 1,
+        "construction": {
+          "coins": 118000000,
+          "food": 67000000,
+          "goods": [
+            {
+              "amount": 12500,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 12500,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 12500,
+              "resource": "tertiary_he"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 20100000,
+          "food": 13800000,
+          "goods": [
+            {
+              "amount": 10000,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 10000,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 10000,
+              "resource": "tertiary_lg"
             }
           ]
         }
@@ -200051,6 +201671,47 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             }
           ]
         }
+      },
+      {
+        "level": 15,
+        "era": "HE",
+        "max_qty": 2,
+        "construction": {
+          "coins": 72000000,
+          "food": 40000000,
+          "goods": [
+            {
+              "amount": 8500,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 8500,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 8500,
+              "resource": "tertiary_he"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 11900000,
+          "food": 6600000,
+          "goods": [
+            {
+              "amount": 6800,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 6800,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 6800,
+              "resource": "tertiary_lg"
+            }
+          ]
+        }
       }
     ]
   },
@@ -200123,6 +201784,46 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             {
               "amount": 3000,
               "resource": "tertiary_eg"
+            }
+          ]
+        }
+      },
+      {
+        "level": 3,
+        "era": "HE",
+        "construction": {
+          "coins": 55000000,
+          "food": 35000000,
+          "goods": [
+            {
+              "amount": 5500,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 5500,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 5500,
+              "resource": "tertiary_lg"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 12000000,
+          "food": 7000000,
+          "goods": [
+            {
+              "amount": 3000,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 3000,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 3000,
+              "resource": "tertiary_lg"
             }
           ]
         }
@@ -200310,6 +202011,32 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             {
               "amount": 2300,
               "resource": "tertiary_eg"
+            }
+          ]
+        }
+      },
+      {
+        "level": 2,
+        "era": "HE",
+        "max_qty": 5,
+        "construction": {
+          "lubeck_mark": 75000,
+          "goods": [
+            {
+              "amount": 2300,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 2300,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 2300,
+              "resource": "tertiary_lg"
+            },
+            {
+              "amount": 5000,
+              "resource": "draperies"
             }
           ]
         }
@@ -200772,6 +202499,60 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             }
           ]
         }
+      },
+      {
+        "level": 3,
+        "era": "HE",
+        "max_qty": 22,
+        "construction": {
+          "goods": [
+            {
+              "amount": 3800,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 3200,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 3200,
+              "resource": "tertiary_lg"
+            },
+            {
+              "amount": 3000,
+              "resource": "tea"
+            },
+            {
+              "amount": 3000,
+              "resource": "brocade"
+            }
+          ]
+        },
+        "upgrade": {
+          "aspers": 120000,
+          "goods": [
+            {
+              "amount": 1500,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 1500,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 1500,
+              "resource": "tertiary_he"
+            },
+            {
+              "amount": 3000,
+              "resource": "tea"
+            },
+            {
+              "amount": 3000,
+              "resource": "brocade"
+            }
+          ]
+        }
       }
     ]
   },
@@ -200870,6 +202651,52 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             }
           ]
         }
+      },
+      {
+        "level": 4,
+        "era": "HE",
+        "max_qty": 20,
+        "construction": {
+          "goods": [
+            {
+              "amount": 1500,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 1500,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 1500,
+              "resource": "tertiary_lg"
+            },
+            {
+              "amount": 5000,
+              "resource": "apricot"
+            },
+            {
+              "amount": 5000,
+              "resource": "mohair"
+            }
+          ]
+        },
+        "upgrade": {
+          "aspers": 90000,
+          "goods": [
+            {
+              "amount": 1500,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 1000,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 1000,
+              "resource": "tertiary_he"
+            }
+          ]
+        }
       }
     ]
   },
@@ -200902,6 +202729,32 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             {
               "amount": 1800,
               "resource": "tertiary_eg"
+            }
+          ]
+        }
+      },
+      {
+        "level": 2,
+        "era": "HE",
+        "max_qty": 5,
+        "construction": {
+          "lubeck_mark": 50000,
+          "goods": [
+            {
+              "amount": 1800,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 1800,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 1800,
+              "resource": "tertiary_lg"
+            },
+            {
+              "amount": 5000,
+              "resource": "baltic_oil"
             }
           ]
         }
@@ -201427,6 +203280,17 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
         "upgrade": {
           "gems": 710
         }
+      },
+      {
+        "level": 5,
+        "era": "HE",
+        "max_qty": 1,
+        "construction": {
+          "gems": 2210
+        },
+        "upgrade": {
+          "gems": 710
+        }
       }
     ]
   },
@@ -201453,6 +203317,17 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
         "era": "LG",
         "construction": {
           "gems": 1200
+        },
+        "upgrade": {
+          "gems": 610
+        }
+      },
+      {
+        "level": 5,
+        "era": "HE",
+        "max_qty": 1,
+        "construction": {
+          "gems": 1810
         },
         "upgrade": {
           "gems": 610
@@ -201981,6 +203856,47 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             {
               "amount": 7115,
               "resource": "tertiary_eg"
+            }
+          ]
+        }
+      },
+      {
+        "level": 15,
+        "era": "HE",
+        "max_qty": 1,
+        "construction": {
+          "coins": 84000000,
+          "food": 52000000,
+          "goods": [
+            {
+              "amount": 9250,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 9250,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 9250,
+              "resource": "tertiary_he"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 15400000,
+          "food": 7400000,
+          "goods": [
+            {
+              "amount": 7400,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 7400,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 7400,
+              "resource": "tertiary_lg"
             }
           ]
         }
@@ -203750,6 +205666,47 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
             }
           ]
         }
+      },
+      {
+        "level": 15,
+        "era": "HE",
+        "max_qty": 1,
+        "construction": {
+          "coins": 148000000,
+          "food": 92000000,
+          "goods": [
+            {
+              "amount": 15500,
+              "resource": "primary_he"
+            },
+            {
+              "amount": 15500,
+              "resource": "secondary_he"
+            },
+            {
+              "amount": 15500,
+              "resource": "tertiary_he"
+            }
+          ]
+        },
+        "upgrade": {
+          "coins": 24000000,
+          "food": 15200000,
+          "goods": [
+            {
+              "amount": 12400,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 12400,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 12400,
+              "resource": "tertiary_lg"
+            }
+          ]
+        }
       }
     ]
   },
@@ -205047,6 +207004,38 @@ export const BUILDING_RAW_DATA: BuildingRawEntry[] = [
               "resource": "mohair"
             }
           ]
+        }
+      },
+      {
+        "level": 5,
+        "era": "HE",
+        "max_qty": 32,
+        "construction": {
+          "goods": [
+            {
+              "amount": 3000,
+              "resource": "primary_lg"
+            },
+            {
+              "amount": 2500,
+              "resource": "secondary_lg"
+            },
+            {
+              "amount": 2500,
+              "resource": "tertiary_lg"
+            },
+            {
+              "amount": 2000,
+              "resource": "tea"
+            },
+            {
+              "amount": 2000,
+              "resource": "brocade"
+            }
+          ]
+        },
+        "upgrade": {
+          "food": 200000
         }
       }
     ]

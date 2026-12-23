@@ -97,6 +97,7 @@ export const imagesUrl = {
   egypt: "/images/city_crest/icon_city_crest_egypt.webp",
   maya: "/images/city_crest/icon_city_crest_maya.webp",
   ottoman: "/images/city_crest/icon_city_crest_ottoman.webp",
+  baltic: "/images/city_crest/icon_city_crest_baltic.webp",
   vikings: "/images/city_crest/icon_city_crest_vikings.webp",
   // default
   good: "/images/goods/default.webp",

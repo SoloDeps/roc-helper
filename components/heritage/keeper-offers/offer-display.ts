@@ -83,7 +83,7 @@ function alliedGoodName(key: string): string {
  * l'ordre du JEU, celui dans lequel les villes alliées apparaissent au fil
  * de la progression (même ordre que `goodsByCivilization`, `lib/constants.ts`,
  * qui reflète l'ordre brut d'extraction du jeu) : Égypte, Chine, Maya,
- * Vikings, Arabie, Ottomans — pas l'ordre alphabétique ni l'ordre de demande
+ * Vikings, Arabie, Ottomans, Baltes — pas l'ordre alphabétique ni l'ordre de demande
  * initiale.
  *
  * Clés de `goodsByCivilization` (`lib/constants.ts`) — le même regroupement
@@ -96,6 +96,7 @@ export const ALLIED_CIVILIZATION_ORDER = [
   "VIKING KINGDOM",
   "ARABIA",
   "OTTOMAN EMPIRE",
+  "BALTIC NATIONS",
 ] as const;
 
 const ALLIED_CIVILIZATION_LABELS: Record<(typeof ALLIED_CIVILIZATION_ORDER)[number], string> = {
@@ -105,6 +106,7 @@ const ALLIED_CIVILIZATION_LABELS: Record<(typeof ALLIED_CIVILIZATION_ORDER)[numb
   "VIKING KINGDOM": "Vikings",
   ARABIA: "Arabia",
   "OTTOMAN EMPIRE": "Ottoman",
+  "BALTIC NATIONS": "Baltic",
 };
 
 /**

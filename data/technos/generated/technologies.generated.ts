@@ -14,8 +14,8 @@ import type {
 /** Extraction complète et fidèle du domaine Technologies. */
 export const TECHNOLOGY_EXTRACT: TechnologyExtractBundle = {
   "generatedFrom": {
-    "gameDesignChecksum": "COBbNqqf1EfB_c3f7a67c84112e8d27c89ebccd70b9e9",
-    "locaChecksum": "tToywP9NYVG6",
+    "gameDesignChecksum": "y6Mo6GiIAb0a_9a80521f60c74b2a1cadda69547c40a5",
+    "locaChecksum": "VFFIGH+h86NZ",
     "locale": "en_DK"
   },
   "ages": [
@@ -115,6 +115,13 @@ export const TECHNOLOGY_EXTRACT: TechnologyExtractBundle = {
       "eraId": "late_gothic_era",
       "eraAbbr": "lg",
       "index": 14,
+      "technologyCount": 44
+    },
+    {
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "index": 15,
       "technologyCount": 44
     }
   ],
@@ -44268,6 +44275,3881 @@ export const TECHNOLOGY_EXTRACT: TechnologyExtractBundle = {
       "bonuses": [],
       "finishRequirements": [],
       "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_TradeGuildStatutes",
+      "code": "he_0",
+      "name": "Trade Guild Statutes",
+      "rawName": "Trade Guild Statutes",
+      "description": "Formal regulations governing merchant conduct, quality standards, and market practices within guild organizations. These statutes controlled business hours, enforced weights and measures, and set terms of sale to protect both buyers and traders from fraud or defective goods.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 1,
+      "uiColumn": 0,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 139
+        },
+        {
+          "definitionId": "coins",
+          "amount": 370000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5000000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 18300
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 7990
+        }
+      ],
+      "requires": [
+        "Technology_LateGothicEra_OttomanEmpireConsensus"
+      ],
+      "requiresCodes": [
+        "lg_43"
+      ],
+      "crossAgeRequiresCodes": [
+        "lg_43"
+      ],
+      "rewards": [
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicHarbor_Warehouse_4",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        },
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicHarbor_Shipyard_3",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        },
+        {
+          "type": "UnlockTradingCultureRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "tradingCultureDefinitionId": "trading_culture.BalticNations"
+          }
+        },
+        {
+          "type": "InstantUpgradeRewardDTO",
+          "targetId": null,
+          "ownId": "Technology_HanseaticEra_TradeGuildStatutes_TransitionReward_1",
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "target": "Building_DynamicAge_City_CityHall_1",
+            "duration": "0s",
+            "start": {},
+            "complete": {},
+            "sourceGroup": "cityHall"
+          }
+        },
+        {
+          "type": "UnlockAgeRewardDTO",
+          "targetId": "HanseaticEra",
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {}
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {
+            "group": "premiumHome",
+            "newMaxLevel": 45
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {
+            "group": "premiumFarm",
+            "newMaxLevel": 45
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {
+            "group": "premiumCulture",
+            "newMaxLevel": 15
+          }
+        },
+        {
+          "type": "PlaceConstructedBuildingRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {
+            "buildingDefinitionId": "Building_Harbor_Ship_BalticNations_1",
+            "x": 58,
+            "y": -15,
+            "cityDefinitionId": "City_Capital"
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "premiumSailorHome",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "premiumWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "UnlockQuestlineRewardDTO",
+          "targetId": "Questline_HanseaticEra_CityQuest1",
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {}
+        },
+        {
+          "type": "UnlockQuestlineRewardDTO",
+          "targetId": "Questline_HanseaticEra_BalticNations1",
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {}
+        },
+        {
+          "type": "UnlockQuestlineRewardDTO",
+          "targetId": "Questline_HanseaticEra_MapQuest1",
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {}
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "smallHome",
+            "newMaxLevel": 43
+          }
+        },
+        {
+          "type": "IncreaseExpansionRightRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [],
+          "payload": {
+            "city": "City_Capital",
+            "premium": 2,
+            "subType": "ExpansionSubType_HARBOR"
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": [
+        "Récompense hors périmètre, portée verbatim : UnlockQuestlineRewardDTO",
+        "Récompense hors périmètre, portée verbatim : UnlockQuestlineRewardDTO",
+        "Récompense hors périmètre, portée verbatim : UnlockQuestlineRewardDTO"
+      ]
+    },
+    {
+      "id": "Technology_HanseaticEra_ClockmakersGuild",
+      "code": "he_1",
+      "name": "Clockmakers Guild",
+      "rawName": "Clockmakers Guild",
+      "description": "Early craftsmen organizing to standardize timepiece production and train apprentices in mechanical design. Though formal guilds emerged later, by 1350 talented clockmakers were gaining recognition as specialized artisans, their intricate work commanding premium prices.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 2,
+      "uiColumn": 1,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 151
+        },
+        {
+          "definitionId": "coins",
+          "amount": 760000
+        },
+        {
+          "definitionId": "food",
+          "amount": 4600000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 17700
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 7510
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 4510
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_TradeGuildStatutes"
+      ],
+      "requiresCodes": [
+        "he_0"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "compactCulture",
+            "newMaxLevel": 15
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "ruralFarm",
+            "newMaxLevel": 43
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HanseaticCog",
+      "code": "he_2",
+      "name": "Hanseatic Cog",
+      "rawName": "Hanseatic Cog",
+      "description": "A single-masted cargo vessel with a stern-mounted rudder and flat bottom, ideally suited for shallow harbors. The cog's revolutionary design revolutionized Baltic commerce, carrying cloth, wine, and spices westward while transporting grain, timber, and fish from northern ports.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 2,
+      "uiColumn": 1,
+      "order": 2,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 37
+        },
+        {
+          "definitionId": "coins",
+          "amount": 760000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5700000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 14200
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 5980
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good1",
+          "amount": 5980
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_TradeGuildStatutes"
+      ],
+      "requiresCodes": [
+        "he_0"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "lubeck_mark",
+            "amount": 10000
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicHarbor_PremiumHome_3",
+          "ownId": null,
+          "hidden": true,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        },
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicHarbor_PremiumWarehouse_3",
+          "ownId": null,
+          "hidden": true,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good1",
+      "code": "he_3",
+      "name": "Primary Good",
+      "rawName": "HanseaticEra_Good1",
+      "description": "",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 3,
+      "uiColumn": 2,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 191
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1300000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5600000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 20100
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good2",
+          "amount": 14800
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_ClockmakersGuild"
+      ],
+      "requiresCodes": [
+        "he_1"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockGoodRewardDTO",
+          "targetId": "DYN|HanseaticEra_Good1",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "age": "HanseaticEra"
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "resource": "DYN|HanseaticEra_Good1",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_Infantry",
+      "code": "he_4",
+      "name": "Burgher Militia",
+      "rawName": "Burgher Militia",
+      "description": "Burgher militias brought together merchants and craftsmen as armed defenders of Hanseatic towns. These citizen soldiers stood ready to protect city walls, escort merchant convoys at sea, and repel pirates.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 3,
+      "uiColumn": 2,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 94
+        },
+        {
+          "definitionId": "coins",
+          "amount": 410000
+        },
+        {
+          "definitionId": "food",
+          "amount": 4500000
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good1",
+          "amount": 26600
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 4610
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 16800
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_ClockmakersGuild"
+      ],
+      "requiresCodes": [
+        "he_1"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicAge_Barracks_Infantry_1",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_BalticSeaMaps",
+      "code": "he_5",
+      "name": "Baltic Sea Maps",
+      "rawName": "Baltic Sea Maps",
+      "description": "Navigational charts depicting coastlines, harbors, and hazards of the Baltic region. These maps helped merchants avoid sandbars, track seasonal routes, and locate safe anchorages during their journeys across treacherous northern waters.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 3,
+      "uiColumn": 2,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 209
+        },
+        {
+          "definitionId": "coins",
+          "amount": 430000
+        },
+        {
+          "definitionId": "food",
+          "amount": 10000000
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 17200
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 5320
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 2140
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseaticCog"
+      ],
+      "requiresCodes": [
+        "he_2"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "UnlockBuildingRewardDTO",
+          "targetId": "Building_DynamicHarbor_Lighthouse_2",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_MaritimeInsurance",
+      "code": "he_6",
+      "name": "Maritime Insurance",
+      "rawName": "Maritime Insurance",
+      "description": "Financial protection against sea losses, evolving from earlier sea-loan contracts into specialized policies. By 1350, merchants and ship owners began paying premiums to cover cargo losses, ship damage, and other maritime perils.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 3,
+      "uiColumn": 2,
+      "order": 4,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 116
+        },
+        {
+          "definitionId": "coins",
+          "amount": 800000
+        },
+        {
+          "definitionId": "food",
+          "amount": 7100000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 8450
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 5270
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 4200
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseaticCog"
+      ],
+      "requiresCodes": [
+        "he_2"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HanseaticKontors",
+      "code": "he_7",
+      "name": "Hanseatic Kontors",
+      "rawName": "Hanseatic Kontors",
+      "description": "Fortified trading posts operated by the Hansa in distant ports like London, Bruges, Bergen, and Novgorod. Each kontor functioned as a self-governing merchant enclave with its own treasury, courts, and elected leadership to protect Hanseatic interests.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 4,
+      "uiColumn": 3,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 180
+        },
+        {
+          "definitionId": "coins",
+          "amount": 890000
+        },
+        {
+          "definitionId": "food",
+          "amount": 9400000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 15400
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 8630
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 2600
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good1",
+        "Technology_HanseaticEra_Infantry"
+      ],
+      "requiresCodes": [
+        "he_3",
+        "he_4"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicHarbor_Home_5",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "averageHome",
+            "newMaxLevel": 43
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "moderateCulture",
+            "newMaxLevel": 15
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_TeutonOrderRelations",
+      "code": "he_8",
+      "name": "Teuton Order Relations",
+      "rawName": "Teuton Order Relations",
+      "description": "Diplomatic and commercial ties between Hanseatic cities and the Teutonic Knights, who controlled Baltic amber, grain, and maritime routes. Though often cooperative, tensions arose over trade monopolies and territorial ambitions.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 4,
+      "uiColumn": 3,
+      "order": 2,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 255
+        },
+        {
+          "definitionId": "coins",
+          "amount": 310000
+        },
+        {
+          "definitionId": "food",
+          "amount": 3200000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 10600
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 4430
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good2",
+          "amount": 6620
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_BalticSeaMaps",
+        "Technology_HanseaticEra_Infantry",
+        "Technology_HanseaticEra_MaritimeInsurance"
+      ],
+      "requiresCodes": [
+        "he_5",
+        "he_4",
+        "he_6"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_silver",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "maxIncrease": "10000"
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": [
+        "`IncreaseLimitRewardDTO` sans `type` : limite cible inconnue (T5)"
+      ]
+    },
+    {
+      "id": "Technology_HanseaticEra_BalticGrainExports",
+      "code": "he_9",
+      "name": "Baltic Grain Exports",
+      "rawName": "Baltic Grain Exports",
+      "description": "Rye, barley, and wheat shipped westward from Polish and Russian ports, feeding growing populations in Flanders and England. Control of grain shipments gave the Hanseatic League enormous leverage in European trade and politics.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 4,
+      "uiColumn": 3,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 209
+        },
+        {
+          "definitionId": "coins",
+          "amount": 390000
+        },
+        {
+          "definitionId": "food",
+          "amount": 2600000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 11500
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 7150
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 5730
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_BalticSeaMaps",
+        "Technology_HanseaticEra_MaritimeInsurance"
+      ],
+      "requiresCodes": [
+        "he_5",
+        "he_6"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_silver",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_NavalConvoySystem",
+      "code": "he_10",
+      "name": "Naval Convoy System",
+      "rawName": "Naval Convoy System",
+      "description": "Armed merchant fleets sailing together under military escort for protection against pirates and privateers. Hanseatic and other northern powers organized regular convoys, sharing defensive costs to ensure valuable cargoes reached their destinations safely.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 4,
+      "uiColumn": 3,
+      "order": 4,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 157
+        },
+        {
+          "definitionId": "coins",
+          "amount": 710000
+        },
+        {
+          "definitionId": "food",
+          "amount": 4900000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 17200
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 9390
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 2850
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_MaritimeInsurance"
+      ],
+      "requiresCodes": [
+        "he_6"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_silver",
+            "amount": 3
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HanseaticSeaLaw",
+      "code": "he_11",
+      "name": "Hanseatic Sea Law",
+      "rawName": "Hanseatic Sea Law",
+      "description": "Maritime regulations governing ship conduct, crew responsibilities, and dispute resolution. Rather than a unified code, Hanseatic sea law developed piecemeal through city ordinances and assemblies, with each town incorporating regulations into local statutes.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 5,
+      "uiColumn": 4,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 151
+        },
+        {
+          "definitionId": "coins",
+          "amount": 930000
+        },
+        {
+          "definitionId": "food",
+          "amount": 4600000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 9880
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 6160
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 4910
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseaticKontors"
+      ],
+      "requiresCodes": [
+        "he_7"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallHome",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "smallHome",
+            "newMaxLevel": 44
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_Ranged",
+      "code": "he_12",
+      "name": "Guild Crossbowmen",
+      "rawName": "Guild Crossbowmen",
+      "description": "Guild-based crossbowmen elevated Hanseatic city defense from militia to semi-professional forces. Formally organized with officers and hierarchies, these units brought discipline and training. Crossbow-maker guilds in Lübeck and other cities supplied weapons, ensuring guild-brothers defended their towns with precision.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 5,
+      "uiColumn": 4,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 209
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1100000
+        },
+        {
+          "definitionId": "food",
+          "amount": 10000000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 11100
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 9210
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 2770
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseaticKontors",
+        "Technology_HanseaticEra_TeutonOrderRelations"
+      ],
+      "requiresCodes": [
+        "he_7",
+        "he_8"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicAge_Barracks_Ranged_1",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_SaltImportRoutes",
+      "code": "he_13",
+      "name": "Salt Import Routes",
+      "rawName": "Salt Import Routes",
+      "description": "Trade networks bringing precious salt from Lüneburg and French brine ponds to Baltic ports. Salt was essential for preserving fish and meat, making these routes as vital as grain shipments to the region's economy.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 5,
+      "uiColumn": 4,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 168
+        },
+        {
+          "definitionId": "coins",
+          "amount": 920000
+        },
+        {
+          "definitionId": "food",
+          "amount": 11000000
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 37900
+        },
+        {
+          "definitionId": "pelt",
+          "amount": 8990
+        },
+        {
+          "definitionId": "amber",
+          "amount": 8990
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_TeutonOrderRelations",
+        "Technology_HanseaticEra_BalticGrainExports"
+      ],
+      "requiresCodes": [
+        "he_8",
+        "he_9"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_KontorEstablishment",
+      "code": "he_14",
+      "name": "Kontor Establishment",
+      "rawName": "Kontor Establishment",
+      "description": "The process of founding new Hanseatic trading posts in foreign cities through negotiation with local rulers. Establishing a kontor required securing legal privileges, organizing the merchant community, and building the administrative structures for independent governance.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 5,
+      "uiColumn": 4,
+      "order": 4,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 174
+        },
+        {
+          "definitionId": "coins",
+          "amount": 390000
+        },
+        {
+          "definitionId": "food",
+          "amount": 10000000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 14800
+        },
+        {
+          "definitionId": "amber",
+          "amount": 13500
+        },
+        {
+          "definitionId": "pelt",
+          "amount": 8990
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_NavalConvoySystem",
+        "Technology_HanseaticEra_BalticGrainExports"
+      ],
+      "requiresCodes": [
+        "he_10",
+        "he_9"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_gold",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "UnlockBuildingRewardDTO",
+          "targetId": "Building_DynamicHarbor_Kontor_1",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_MarketSquares",
+      "code": "he_15",
+      "name": "Market Squares",
+      "rawName": "Market Squares",
+      "description": "Open centers of medieval towns where merchants displayed goods, buyers gathered, and guilds enforced quality standards. Paved squares often featured wells, pavilions, or covered halls, transforming trade into a community ritual and civic showcase.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 6,
+      "uiColumn": 5,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 122
+        },
+        {
+          "definitionId": "coins",
+          "amount": 310000
+        },
+        {
+          "definitionId": "food",
+          "amount": 3700000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 9110
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 5680
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 2240
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseaticSeaLaw"
+      ],
+      "requiresCodes": [
+        "he_11"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "littleCulture",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "resource": "DYN|HanseaticEra_Good1",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "littleCulture",
+            "newMaxLevel": 15
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_SeaDikes",
+      "code": "he_16",
+      "name": "Sea Dikes",
+      "rawName": "Sea Dikes",
+      "description": "Earthen embankments built along coasts to hold back storm surge and prevent flooding of settlements and farmland. Medieval builders developed sophisticated dike systems, using seaweed-faced slopes and mobile barriers that could be repositioned as sediment accumulated.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 6,
+      "uiColumn": 5,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 128
+        },
+        {
+          "definitionId": "coins",
+          "amount": 970000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5900000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 9930
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 6210
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 4960
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseaticSeaLaw",
+        "Technology_HanseaticEra_Ranged",
+        "Technology_HanseaticEra_SaltImportRoutes"
+      ],
+      "requiresCodes": [
+        "he_11",
+        "he_12",
+        "he_13"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "ruralFarm",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "ruralFarm",
+            "newMaxLevel": 44
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_WinterHarborTechniques",
+      "code": "he_17",
+      "name": "Winter Harbor Techniques",
+      "rawName": "Winter Harbor Techniques",
+      "description": "Methods for keeping harbors navigable during winter months, including ice-breaking and maintenance procedures. Cities like Bruges invested in ice-breakers and hand-clearing crews to maintain trade routes through the coldest season.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 6,
+      "uiColumn": 5,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 151
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1100000
+        },
+        {
+          "definitionId": "food",
+          "amount": 6700000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 18900
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 10700
+        },
+        {
+          "definitionId": "pelt",
+          "amount": 16200
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_SaltImportRoutes",
+        "Technology_HanseaticEra_Ranged"
+      ],
+      "requiresCodes": [
+        "he_13",
+        "he_12"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_silver",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 2
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_TidalFlatsNavigation",
+      "code": "he_18",
+      "name": "Tidal Flats Navigation",
+      "rawName": "Tidal Flats Navigation",
+      "description": "Sailing techniques for crossing shallow, muddy areas exposed at low tide. Baltic sailors developed knowledge of tidal cycles and channelways to navigate through tidal flats, reaching ports otherwise cut off when waters receded.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 6,
+      "uiColumn": 5,
+      "order": 4,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 145
+        },
+        {
+          "definitionId": "coins",
+          "amount": 470000
+        },
+        {
+          "definitionId": "food",
+          "amount": 9300000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 10200
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 6340
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 5090
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_KontorEstablishment"
+      ],
+      "requiresCodes": [
+        "he_14"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_silver",
+            "amount": 3
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_MasonryFacades",
+      "code": "he_19",
+      "name": "Masonry Facades",
+      "rawName": "Masonry Facades",
+      "description": "Decorative brickwork adorning town halls, churches, and guild houses, particularly in the Brick Gothic style dominant across the Baltic region. Glazed and patterned bricks transformed functional walls into displays of civic pride and merchant wealth.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 7,
+      "uiColumn": 6,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 151
+        },
+        {
+          "definitionId": "coins",
+          "amount": 970000
+        },
+        {
+          "definitionId": "food",
+          "amount": 3900000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 13000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 3610
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 2140
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_MarketSquares"
+      ],
+      "requiresCodes": [
+        "he_15"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "domesticFarm",
+            "newMaxLevel": 43
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good2",
+      "code": "he_20",
+      "name": "Secondary Good",
+      "rawName": "HanseaticEra_Good2",
+      "description": "",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 7,
+      "uiColumn": 6,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 255
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1100000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5800000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 9930
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 8270
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 2490
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_MarketSquares",
+        "Technology_HanseaticEra_SeaDikes"
+      ],
+      "requiresCodes": [
+        "he_15",
+        "he_16"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockGoodRewardDTO",
+          "targetId": "DYN|HanseaticEra_Good2",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "age": "HanseaticEra"
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "resource": "DYN|HanseaticEra_Good2",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_BalticSandbarMapping",
+      "code": "he_21",
+      "name": "Baltic Sandbar Mapping",
+      "rawName": "Baltic Sandbar Mapping",
+      "description": "Charting the shifting sandbars and shallow channels that made Baltic navigation hazardous. Detailed knowledge of seasonal changes and safe passages through these barriers was guarded as valuable commercial intelligence.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 7,
+      "uiColumn": 6,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 162
+        },
+        {
+          "definitionId": "coins",
+          "amount": 660000
+        },
+        {
+          "definitionId": "food",
+          "amount": 3600000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 10500
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 6570
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 5270
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_WinterHarborTechniques",
+        "Technology_HanseaticEra_TidalFlatsNavigation"
+      ],
+      "requiresCodes": [
+        "he_17",
+        "he_18"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_silver",
+            "amount": 2
+          }
+        },
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_Harbor_Ship_BalticNations_2",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_Cavalry",
+      "code": "he_22",
+      "name": "Pomeranian Horsemen",
+      "rawName": "Pomeranian Horsemen",
+      "description": "Swift mounted warriors from the Baltic lands, Pomeranian horsemen drew from the feudal tradition of the Griffin dukes. These seasoned cavalry gained renown through victorious campaigns in the 1350s, expanding their realm across contested territories.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 8,
+      "uiColumn": 7,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 157
+        },
+        {
+          "definitionId": "coins",
+          "amount": 960000
+        },
+        {
+          "definitionId": "food",
+          "amount": 6200000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 10900
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good1",
+          "amount": 11700
+        },
+        {
+          "definitionId": "amber",
+          "amount": 21600
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good2",
+        "Technology_HanseaticEra_MasonryFacades"
+      ],
+      "requiresCodes": [
+        "he_20",
+        "he_19"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicAge_Barracks_Cavalry_1",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_MercantileEmbassies",
+      "code": "he_23",
+      "name": "Mercantile Embassies",
+      "rawName": "Mercantile Embassies",
+      "description": "Permanent merchant representatives stationed in foreign cities to negotiate trade disputes and secure commercial privileges. These envoys blended diplomatic and business roles, working to advance their cities' commercial interests abroad.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 8,
+      "uiColumn": 7,
+      "order": 2,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 244
+        },
+        {
+          "definitionId": "coins",
+          "amount": 420000
+        },
+        {
+          "definitionId": "food",
+          "amount": 9400000
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good2",
+          "amount": 33100
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 8530
+        },
+        {
+          "definitionId": "pelt",
+          "amount": 21600
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good2",
+        "Technology_HanseaticEra_BalticSandbarMapping"
+      ],
+      "requiresCodes": [
+        "he_20",
+        "he_21"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_gold",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "smallSailorHome",
+            "newMaxLevel": 6
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_LettresDeChange",
+      "code": "he_24",
+      "name": "Lettres De Change",
+      "rawName": "Lettres De Change",
+      "description": "Bills of exchange allowing merchants to transfer funds across distances without physically moving coins or precious metals. These financial instruments reduced robbery risks and facilitated large-scale trade transactions across the Hanseatic network.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 8,
+      "uiColumn": 7,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 191
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1000000
+        },
+        {
+          "definitionId": "food",
+          "amount": 9000000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 10800
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 6800
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 5450
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_BalticSandbarMapping"
+      ],
+      "requiresCodes": [
+        "he_21"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_gold",
+            "amount": 3
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "kontor",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HanseaticDiet",
+      "code": "he_25",
+      "name": "Hanseatic Diet",
+      "rawName": "Hanseatic Diet",
+      "description": "Formal assemblies of League representatives that met periodically to coordinate policy, settle disputes, and enforce regulations. The first recorded Diet met in Lübeck in 1356, establishing procedures that would govern the League for centuries.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 9,
+      "uiColumn": 8,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 197
+        },
+        {
+          "definitionId": "coins",
+          "amount": 690000
+        },
+        {
+          "definitionId": "food",
+          "amount": 8000000
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 18900
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good3",
+          "amount": 10000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 2420
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_Cavalry"
+      ],
+      "requiresCodes": [
+        "he_22"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "domesticFarm",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "domesticFarm",
+            "newMaxLevel": 44
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_CivicCouncilReforms",
+      "code": "he_26",
+      "name": "Civic Council Reforms",
+      "rawName": "Civic Council Reforms",
+      "description": "Charter-driven changes restructuring how towns governed themselves, often narrowing the franchise to wealthier merchants and guild leaders. These reforms centralized municipal power and allowed cities to negotiate independently with rulers and foreign powers.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 9,
+      "uiColumn": 8,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 249
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1100000
+        },
+        {
+          "definitionId": "food",
+          "amount": 7600000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 9340
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 5850
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 4680
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_Cavalry"
+      ],
+      "requiresCodes": [
+        "he_22"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "resource": "DYN|HanseaticEra_Good1",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "ruralFarm",
+            "newMaxLevel": 45
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_NorthernMysticism",
+      "code": "he_27",
+      "name": "Northern Mysticism",
+      "rawName": "Northern Mysticism",
+      "description": "Spiritual traditions blending Baltic paganism with Christian beliefs, centered on sacred groves and natural sites. As Christianity spread, folk practices and saints' cults absorbed older rituals, creating a unique religious synthesis in the northern lands.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 9,
+      "uiColumn": 8,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 191
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1000000
+        },
+        {
+          "definitionId": "food",
+          "amount": 3100000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 9520
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 7990
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 2370
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_MercantileEmbassies"
+      ],
+      "requiresCodes": [
+        "he_23"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_gold",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "type": "UnlockBuildingRewardDTO",
+          "targetId": "Building_DynamicHarbor_Pier_2",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_AmberWorkshops",
+      "code": "he_28",
+      "name": "Amber Workshops",
+      "rawName": "Amber Workshops",
+      "description": "Specialized centers in Gdańsk, Lübeck, Königsberg, and other Baltic cities where craftsmen carved and polished amber into jewelry and decorative objects. The Teutonic Order's monopoly ensured steady supplies for these thriving workshops.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 9,
+      "uiColumn": 8,
+      "order": 4,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 168
+        },
+        {
+          "definitionId": "coins",
+          "amount": 380000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5300000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 12400
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 5040
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good3",
+          "amount": 7560
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_MercantileEmbassies",
+        "Technology_HanseaticEra_LettresDeChange"
+      ],
+      "requiresCodes": [
+        "he_23",
+        "he_24"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_platinum",
+            "amount": 3
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_CityChronicles",
+      "code": "he_29",
+      "name": "City Chronicles",
+      "rawName": "City Chronicles",
+      "description": "Written records documenting towns' history, significant events, and civic achievements. City chronicles grew from practical record-keeping into full historical narratives, preserving both administrative details and colorful accounts of local life.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 10,
+      "uiColumn": 9,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 139
+        },
+        {
+          "definitionId": "coins",
+          "amount": 600000
+        },
+        {
+          "definitionId": "food",
+          "amount": 7800000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 18300
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 10600
+        },
+        {
+          "definitionId": "baltic_oil",
+          "amount": 8990
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseaticDiet"
+      ],
+      "requiresCodes": [
+        "he_25"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "averageHome",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "averageHome",
+            "newMaxLevel": 44
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HeavyInfantry",
+      "code": "he_30",
+      "name": "Teutonic Knights",
+      "rawName": "Teutonic Knights",
+      "description": "White-cloaked warrior-monks bearing the black cross, the Teutonic Knights dominated the Baltic through military campaigns and crusades. This disciplined military order enforced religious conversion while controlling valuable trade routes and territories across Prussia and Lithuania.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 10,
+      "uiColumn": 9,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 197
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1100000
+        },
+        {
+          "definitionId": "food",
+          "amount": 4800000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 12400
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 7740
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 3080
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_NorthernMysticism",
+        "Technology_HanseaticEra_CivicCouncilReforms"
+      ],
+      "requiresCodes": [
+        "he_27",
+        "he_26"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicAge_Barracks_HeavyInfantry_1",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HulkShipConstruction",
+      "code": "he_31",
+      "name": "Hulk Ship Construction",
+      "rawName": "Hulk Ship Construction",
+      "description": "Building three-masted merchant vessels with elevated castles at bow and stern, capable of carrying 300 to 500 tons of cargo. Hulks represented a major advance over earlier designs, offering better weather protection and larger cargo holds.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 10,
+      "uiColumn": 9,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 174
+        },
+        {
+          "definitionId": "coins",
+          "amount": 480000
+        },
+        {
+          "definitionId": "food",
+          "amount": 7000000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 12400
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 10300
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 3080
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_NorthernMysticism"
+      ],
+      "requiresCodes": [
+        "he_27"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_gold",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HerringFairs",
+      "code": "he_32",
+      "name": "Herring Fairs",
+      "rawName": "Herring Fairs",
+      "description": "Autumn markets at Scania where dried herring was traded alongside grain, furs, and handicrafts from across Europe. These bustling seasonal fairs transformed the region into a commercial hub, with merchants from England, Scotland, and France competing for prime goods.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 10,
+      "uiColumn": 9,
+      "order": 4,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 151
+        },
+        {
+          "definitionId": "coins",
+          "amount": 300000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5500000
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good3",
+          "amount": 28400
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 7200
+        },
+        {
+          "definitionId": "draperies",
+          "amount": 13500
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_AmberWorkshops"
+      ],
+      "requiresCodes": [
+        "he_28"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_gold",
+            "amount": 3
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_platinum",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 2
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_LubeckConventions",
+      "code": "he_33",
+      "name": "Lübeck Conventions",
+      "rawName": "Lübeck Conventions",
+      "description": "Agreements and protocols established by the League's leading city to standardize commercial practices across member towns. These conventions covered everything from weights and measures to dispute resolution, binding the League together through shared standards.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 11,
+      "uiColumn": 10,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 261
+        },
+        {
+          "definitionId": "coins",
+          "amount": 490000
+        },
+        {
+          "definitionId": "food",
+          "amount": 6100000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 10200
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good1",
+          "amount": 10600
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 2550
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_CityChronicles"
+      ],
+      "requiresCodes": [
+        "he_29"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "moderateCulture",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "domesticFarm",
+            "newMaxLevel": 45
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_HanseBoycotts",
+      "code": "he_34",
+      "name": "Hanse Boycotts",
+      "rawName": "Hanse Boycotts",
+      "description": "Economic sanctions imposed by the League against cities or rulers who violated trade agreements or seized Hanseatic property. These coordinated embargoes proved devastatingly effective, cutting off trade routes and threatening entire economies dependent on Hanseatic commerce.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 11,
+      "uiColumn": 10,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 145
+        },
+        {
+          "definitionId": "coins",
+          "amount": 970000
+        },
+        {
+          "definitionId": "food",
+          "amount": 6700000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 12400
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 10200
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 6160
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_CityChronicles",
+        "Technology_HanseaticEra_HeavyInfantry"
+      ],
+      "requiresCodes": [
+        "he_29",
+        "he_30"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "smallHome",
+            "newMaxLevel": 45
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_StormProtocols",
+      "code": "he_35",
+      "name": "Storm Protocols",
+      "rawName": "Storm Protocols",
+      "description": "Tactical responses for handling severe weather at sea - sailors would turn their stern to waves and run before the wind, dropping anchor when possible to realign the bow. These survival techniques, refined through generations of maritime experience, kept merchant fleets afloat.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 11,
+      "uiColumn": 10,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 151
+        },
+        {
+          "definitionId": "coins",
+          "amount": 820000
+        },
+        {
+          "definitionId": "food",
+          "amount": 3000000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 14800
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 6080
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 2420
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HulkShipConstruction",
+        "Technology_HanseaticEra_HerringFairs"
+      ],
+      "requiresCodes": [
+        "he_31",
+        "he_32"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_platinum",
+            "amount": 3
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_platinum",
+            "amount": 2
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_Siege",
+      "code": "he_36",
+      "name": "Faule Mette",
+      "rawName": "Faule Mette",
+      "description": "This colossal bronze cannon, cast in Brunswick in 1411, earned its name 'Lazy Mette' by rarely seeing action. Weighing over eight tons and hurling 409-kilogram projectiles, it was so difficult to move and load that it was deployed only a handful of times in its entire history.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 12,
+      "uiColumn": 11,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 145
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1000000
+        },
+        {
+          "definitionId": "food",
+          "amount": 8600000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 13600
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 11700
+        },
+        {
+          "definitionId": "draperies",
+          "amount": 16200
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseBoycotts",
+        "Technology_HanseaticEra_StormProtocols",
+        "Technology_HanseaticEra_LubeckConventions"
+      ],
+      "requiresCodes": [
+        "he_34",
+        "he_35",
+        "he_33"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockBuildingUpgradeRewardDTO",
+          "targetId": "Building_DynamicAge_Barracks_Siege_1",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {}
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_FalconryTrade",
+      "code": "he_37",
+      "name": "Falconry Trade",
+      "rawName": "Falconry Trade",
+      "description": "Commerce in trained hunting falcons, particularly prized birds from northern regions. These expensive birds were exchanged as diplomatic gifts, sold to nobility, and sometimes used as ransom payments, making falconry a lucrative if specialized business.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 12,
+      "uiColumn": 11,
+      "order": 2,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 180
+        },
+        {
+          "definitionId": "coins",
+          "amount": 400000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5600000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 9340
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 5800
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 2320
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_HanseBoycotts",
+        "Technology_HanseaticEra_StormProtocols"
+      ],
+      "requiresCodes": [
+        "he_34",
+        "he_35"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_diamond",
+            "amount": 3
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 2
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_FjordHarbors",
+      "code": "he_38",
+      "name": "Fjord Harbors",
+      "rawName": "Fjord Harbors",
+      "description": "Natural deep-water ports carved by glaciers into Scandinavian coastlines, offering superior protection from storms. These harbors provided safe anchorage and defensible positions for merchants and raiders alike, shaping settlement patterns across the Nordic seas.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 12,
+      "uiColumn": 11,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 191
+        },
+        {
+          "definitionId": "coins",
+          "amount": 480000
+        },
+        {
+          "definitionId": "food",
+          "amount": 5600000
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 20700
+        },
+        {
+          "definitionId": "DYN|HighMiddleAges_Good3",
+          "amount": 14800
+        },
+        {
+          "definitionId": "baltic_oil",
+          "amount": 16200
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_StormProtocols"
+      ],
+      "requiresCodes": [
+        "he_35"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_diamond",
+            "amount": 2
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_platinum",
+            "amount": 4
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_SaltRefiningTechniques",
+      "code": "he_39",
+      "name": "Salt Refining Techniques",
+      "rawName": "Salt Refining Techniques",
+      "description": "Methods for producing pure white salt by evaporating seawater or brine in lead pans over heat. Medieval salt refiners created graded evaporation pans to control brine concentration, producing the high-quality salt essential for preserving fish and meat.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 13,
+      "uiColumn": 12,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 145
+        },
+        {
+          "definitionId": "coins",
+          "amount": 400000
+        },
+        {
+          "definitionId": "food",
+          "amount": 8600000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good2",
+          "amount": 11100
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 4610
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 5550
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_Siege"
+      ],
+      "requiresCodes": [
+        "he_36"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "averageHome",
+            "newMaxLevel": 45
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good3",
+      "code": "he_40",
+      "name": "Tertiary Good",
+      "rawName": "HanseaticEra_Good3",
+      "description": "",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 13,
+      "uiColumn": 12,
+      "order": 2,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 174
+        },
+        {
+          "definitionId": "coins",
+          "amount": 570000
+        },
+        {
+          "definitionId": "food",
+          "amount": 4000000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 10600
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good3",
+          "amount": 6620
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 3970
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_Siege",
+        "Technology_HanseaticEra_FalconryTrade"
+      ],
+      "requiresCodes": [
+        "he_36",
+        "he_37"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "UnlockGoodRewardDTO",
+          "targetId": "DYN|HanseaticEra_Good3",
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "age": "HanseaticEra"
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": true,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "resource": "DYN|HanseaticEra_Good3",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_KalmarUnionTreaties",
+      "code": "he_41",
+      "name": "Kalmar Union Treaties",
+      "rawName": "Kalmar Union Treaties",
+      "description": "Political agreements uniting Denmark, Norway, and Sweden under a single monarch starting in 1397. These treaties were designed partly to counter Hanseatic dominance and provide Scandinavian kingdoms with a unified voice in Baltic affairs.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 13,
+      "uiColumn": 12,
+      "order": 3,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 186
+        },
+        {
+          "definitionId": "coins",
+          "amount": 490000
+        },
+        {
+          "definitionId": "food",
+          "amount": 7400000
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good1",
+          "amount": 23100
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 4790
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good3",
+          "amount": 5730
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_FjordHarbors",
+        "Technology_HanseaticEra_FalconryTrade"
+      ],
+      "requiresCodes": [
+        "he_38",
+        "he_37"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_diamond",
+            "amount": 4
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalWarehouse",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "smallSailorHome",
+                "amount": 2
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_FortifiedGatehouses",
+      "code": "he_42",
+      "name": "Fortified Gatehouses",
+      "rawName": "Fortified Gatehouses",
+      "description": "Twin-tower structures with multiple stories, portcullises, and firing positions guarding urban entrances. These imposing gatehouses served as the first line of defense, allowing cities to control who entered and to tax merchants passing through.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 14,
+      "uiColumn": 13,
+      "order": 1,
+      "cities": [
+        "City_Capital"
+      ],
+      "allied": null,
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 157
+        },
+        {
+          "definitionId": "coins",
+          "amount": 1300000
+        },
+        {
+          "definitionId": "food",
+          "amount": 9100000
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 10400
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good1",
+          "amount": 4330
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good1",
+          "amount": 3890
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_SaltRefiningTechniques",
+        "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good3"
+      ],
+      "requiresCodes": [
+        "he_39",
+        "he_40"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "IncreaseBuildingMaxLevelRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "group": "largeCulture",
+            "newMaxLevel": 15
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
+    },
+    {
+      "id": "Technology_HanseaticEra_BalticDominance",
+      "code": "he_43",
+      "name": "Baltic Dominance",
+      "rawName": "Baltic Dominance",
+      "description": "Hanseatic League's control of Baltic commerce through monopolies on salt, amber, and grain. This dominance, sealed by the Peace of Stralsund in 1370, made the League the supreme economic power in northern Europe.",
+      "age": "HanseaticEra",
+      "eraId": "hanseatic_era",
+      "eraAbbr": "he",
+      "column": 14,
+      "uiColumn": 13,
+      "order": 2,
+      "cities": [
+        "trading_culture.BalticNations"
+      ],
+      "allied": "baltic",
+      "costs": [
+        {
+          "definitionId": "research_points",
+          "amount": 203
+        },
+        {
+          "definitionId": "coins",
+          "amount": 890000
+        },
+        {
+          "definitionId": "food",
+          "amount": 9600000
+        },
+        {
+          "definitionId": "DYN|EarlyGothicEra_Good2",
+          "amount": 23600
+        },
+        {
+          "definitionId": "DYN|LateGothicEra_Good2",
+          "amount": 7460
+        },
+        {
+          "definitionId": "DYN|HanseaticEra_Good3",
+          "amount": 2950
+        }
+      ],
+      "requires": [
+        "Technology_HanseaticEra_KalmarUnionTreaties",
+        "Technology_HanseaticEra_GOOD|DYN|HanseaticEra_Good3"
+      ],
+      "requiresCodes": [
+        "he_41",
+        "he_40"
+      ],
+      "crossAgeRequiresCodes": [],
+      "rewards": [
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_city_diamond",
+            "amount": 2
+          }
+        },
+        {
+          "type": "ResourceRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [],
+          "payload": {
+            "resource": "trading_upgrade_BalticNations_village_diamond",
+            "amount": 3
+          }
+        },
+        {
+          "type": "IncreaseBuildingLimitRewardDTO",
+          "targetId": null,
+          "ownId": null,
+          "hidden": false,
+          "cities": [
+            "City_Capital"
+          ],
+          "payload": {
+            "limitsByGroup": [
+              {
+                "group": "normalShipyard",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "bonuses": [],
+      "finishRequirements": [],
+      "warnings": []
     }
   ]
 };
@@ -57627,5 +61509,1230 @@ export const TECHNOLOGY_RAW_DATA: TechnoRawEntry[] = [
       "lg_42"
     ],
     "allied": "ottoman"
+  },
+  {
+    "id": "he_0",
+    "name": "Trade Guild Statutes",
+    "column": 0,
+    "costs": {
+      "research_points": 139,
+      "coins": 370000,
+      "food": 5000000,
+      "goods": [
+        {
+          "amount": 18300,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 7990,
+          "resource": "primary_lg"
+        }
+      ]
+    },
+    "required": []
+  },
+  {
+    "id": "he_1",
+    "name": "Clockmakers Guild",
+    "column": 1,
+    "costs": {
+      "research_points": 151,
+      "coins": 760000,
+      "food": 4600000,
+      "goods": [
+        {
+          "amount": 17700,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 7510,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 4510,
+          "resource": "primary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_0"
+    ]
+  },
+  {
+    "id": "he_2",
+    "name": "Hanseatic Cog",
+    "column": 1,
+    "costs": {
+      "research_points": 37,
+      "coins": 760000,
+      "food": 5700000,
+      "goods": [
+        {
+          "amount": 14200,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 5980,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 5980,
+          "resource": "primary_hm"
+        }
+      ]
+    },
+    "required": [
+      "he_0"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_3",
+    "name": "Primary Good",
+    "column": 2,
+    "costs": {
+      "research_points": 191,
+      "coins": 1300000,
+      "food": 5600000,
+      "goods": [
+        {
+          "amount": 20100,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 14800,
+          "resource": "secondary_hm"
+        }
+      ]
+    },
+    "required": [
+      "he_1"
+    ]
+  },
+  {
+    "id": "he_4",
+    "name": "Burgher Militia",
+    "column": 2,
+    "costs": {
+      "research_points": 94,
+      "coins": 410000,
+      "food": 4500000,
+      "goods": [
+        {
+          "amount": 26600,
+          "resource": "primary_hm"
+        },
+        {
+          "amount": 4610,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 16800,
+          "resource": "primary_lg"
+        }
+      ]
+    },
+    "required": [
+      "he_1"
+    ]
+  },
+  {
+    "id": "he_5",
+    "name": "Baltic Sea Maps",
+    "column": 2,
+    "costs": {
+      "research_points": 209,
+      "coins": 430000,
+      "food": 10000000,
+      "goods": [
+        {
+          "amount": 17200,
+          "resource": "primary_eg"
+        },
+        {
+          "amount": 5320,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 2140,
+          "resource": "primary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_2"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_6",
+    "name": "Maritime Insurance",
+    "column": 2,
+    "costs": {
+      "research_points": 116,
+      "coins": 800000,
+      "food": 7100000,
+      "goods": [
+        {
+          "amount": 8450,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 5270,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 4200,
+          "resource": "secondary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_2"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_7",
+    "name": "Hanseatic Kontors",
+    "column": 3,
+    "costs": {
+      "research_points": 180,
+      "coins": 890000,
+      "food": 9400000,
+      "goods": [
+        {
+          "amount": 15400,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 8630,
+          "resource": "primary_eg"
+        },
+        {
+          "amount": 2600,
+          "resource": "secondary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_3",
+      "he_4"
+    ]
+  },
+  {
+    "id": "he_8",
+    "name": "Teuton Order Relations",
+    "column": 3,
+    "costs": {
+      "research_points": 255,
+      "coins": 310000,
+      "food": 3200000,
+      "goods": [
+        {
+          "amount": 10600,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 4430,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 6620,
+          "resource": "secondary_hm"
+        }
+      ]
+    },
+    "required": [
+      "he_5",
+      "he_4",
+      "he_6"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_9",
+    "name": "Baltic Grain Exports",
+    "column": 3,
+    "costs": {
+      "research_points": 209,
+      "coins": 390000,
+      "food": 2600000,
+      "goods": [
+        {
+          "amount": 11500,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 7150,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 5730,
+          "resource": "tertiary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_5",
+      "he_6"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_10",
+    "name": "Naval Convoy System",
+    "column": 3,
+    "costs": {
+      "research_points": 157,
+      "coins": 710000,
+      "food": 4900000,
+      "goods": [
+        {
+          "amount": 17200,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 9390,
+          "resource": "tertiary_eg"
+        },
+        {
+          "amount": 2850,
+          "resource": "secondary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_6"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_11",
+    "name": "Hanseatic Sea Law",
+    "column": 4,
+    "costs": {
+      "research_points": 151,
+      "coins": 930000,
+      "food": 4600000,
+      "goods": [
+        {
+          "amount": 9880,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 6160,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 4910,
+          "resource": "primary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_7"
+    ]
+  },
+  {
+    "id": "he_12",
+    "name": "Guild Crossbowmen",
+    "column": 4,
+    "costs": {
+      "research_points": 209,
+      "coins": 1100000,
+      "food": 10000000,
+      "goods": [
+        {
+          "amount": 11100,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 9210,
+          "resource": "primary_eg"
+        },
+        {
+          "amount": 2770,
+          "resource": "primary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_7",
+      "he_8"
+    ]
+  },
+  {
+    "id": "he_13",
+    "name": "Salt Import Routes",
+    "column": 4,
+    "costs": {
+      "research_points": 168,
+      "coins": 920000,
+      "food": 11000000,
+      "goods": [
+        {
+          "amount": 37900,
+          "resource": "tertiary_eg"
+        },
+        {
+          "amount": 8990,
+          "resource": "pelt"
+        },
+        {
+          "amount": 8990,
+          "resource": "amber"
+        }
+      ]
+    },
+    "required": [
+      "he_8",
+      "he_9"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_14",
+    "name": "Kontor Establishment",
+    "column": 4,
+    "costs": {
+      "research_points": 174,
+      "coins": 390000,
+      "food": 10000000,
+      "goods": [
+        {
+          "amount": 14800,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 13500,
+          "resource": "amber"
+        },
+        {
+          "amount": 8990,
+          "resource": "pelt"
+        }
+      ]
+    },
+    "required": [
+      "he_10",
+      "he_9"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_15",
+    "name": "Market Squares",
+    "column": 5,
+    "costs": {
+      "research_points": 122,
+      "coins": 310000,
+      "food": 3700000,
+      "goods": [
+        {
+          "amount": 9110,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 5680,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 2240,
+          "resource": "primary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_11"
+    ]
+  },
+  {
+    "id": "he_16",
+    "name": "Sea Dikes",
+    "column": 5,
+    "costs": {
+      "research_points": 128,
+      "coins": 970000,
+      "food": 5900000,
+      "goods": [
+        {
+          "amount": 9930,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 6210,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 4960,
+          "resource": "secondary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_11",
+      "he_12",
+      "he_13"
+    ]
+  },
+  {
+    "id": "he_17",
+    "name": "Winter Harbor Techniques",
+    "column": 5,
+    "costs": {
+      "research_points": 151,
+      "coins": 1100000,
+      "food": 6700000,
+      "goods": [
+        {
+          "amount": 18900,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 10700,
+          "resource": "secondary_eg"
+        },
+        {
+          "amount": 16200,
+          "resource": "pelt"
+        }
+      ]
+    },
+    "required": [
+      "he_13",
+      "he_12"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_18",
+    "name": "Tidal Flats Navigation",
+    "column": 5,
+    "costs": {
+      "research_points": 145,
+      "coins": 470000,
+      "food": 9300000,
+      "goods": [
+        {
+          "amount": 10200,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 6340,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 5090,
+          "resource": "tertiary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_14"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_19",
+    "name": "Masonry Facades",
+    "column": 6,
+    "costs": {
+      "research_points": 151,
+      "coins": 970000,
+      "food": 3900000,
+      "goods": [
+        {
+          "amount": 13000,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 3610,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 2140,
+          "resource": "tertiary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_15"
+    ]
+  },
+  {
+    "id": "he_20",
+    "name": "Secondary Good",
+    "column": 6,
+    "costs": {
+      "research_points": 255,
+      "coins": 1100000,
+      "food": 5800000,
+      "goods": [
+        {
+          "amount": 9930,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 8270,
+          "resource": "primary_eg"
+        },
+        {
+          "amount": 2490,
+          "resource": "secondary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_15",
+      "he_16"
+    ]
+  },
+  {
+    "id": "he_21",
+    "name": "Baltic Sandbar Mapping",
+    "column": 6,
+    "costs": {
+      "research_points": 162,
+      "coins": 660000,
+      "food": 3600000,
+      "goods": [
+        {
+          "amount": 10500,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 6570,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 5270,
+          "resource": "tertiary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_17",
+      "he_18"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_22",
+    "name": "Pomeranian Horsemen",
+    "column": 7,
+    "costs": {
+      "research_points": 157,
+      "coins": 960000,
+      "food": 6200000,
+      "goods": [
+        {
+          "amount": 10900,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 11700,
+          "resource": "primary_hm"
+        },
+        {
+          "amount": 21600,
+          "resource": "amber"
+        }
+      ]
+    },
+    "required": [
+      "he_20",
+      "he_19"
+    ]
+  },
+  {
+    "id": "he_23",
+    "name": "Mercantile Embassies",
+    "column": 7,
+    "costs": {
+      "research_points": 244,
+      "coins": 420000,
+      "food": 9400000,
+      "goods": [
+        {
+          "amount": 33100,
+          "resource": "secondary_hm"
+        },
+        {
+          "amount": 8530,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 21600,
+          "resource": "pelt"
+        }
+      ]
+    },
+    "required": [
+      "he_20",
+      "he_21"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_24",
+    "name": "Lettres De Change",
+    "column": 7,
+    "costs": {
+      "research_points": 191,
+      "coins": 1000000,
+      "food": 9000000,
+      "goods": [
+        {
+          "amount": 10800,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 6800,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 5450,
+          "resource": "primary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_21"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_25",
+    "name": "Hanseatic Diet",
+    "column": 8,
+    "costs": {
+      "research_points": 197,
+      "coins": 690000,
+      "food": 8000000,
+      "goods": [
+        {
+          "amount": 18900,
+          "resource": "secondary_eg"
+        },
+        {
+          "amount": 10000,
+          "resource": "tertiary_hm"
+        },
+        {
+          "amount": 2420,
+          "resource": "tertiary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_22"
+    ]
+  },
+  {
+    "id": "he_26",
+    "name": "Civic Council Reforms",
+    "column": 8,
+    "costs": {
+      "research_points": 249,
+      "coins": 1100000,
+      "food": 7600000,
+      "goods": [
+        {
+          "amount": 9340,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 5850,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 4680,
+          "resource": "tertiary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_22"
+    ]
+  },
+  {
+    "id": "he_27",
+    "name": "Northern Mysticism",
+    "column": 8,
+    "costs": {
+      "research_points": 191,
+      "coins": 1000000,
+      "food": 3100000,
+      "goods": [
+        {
+          "amount": 9520,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 7990,
+          "resource": "secondary_eg"
+        },
+        {
+          "amount": 2370,
+          "resource": "primary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_23"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_28",
+    "name": "Amber Workshops",
+    "column": 8,
+    "costs": {
+      "research_points": 168,
+      "coins": 380000,
+      "food": 5300000,
+      "goods": [
+        {
+          "amount": 12400,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 5040,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 7560,
+          "resource": "tertiary_hm"
+        }
+      ]
+    },
+    "required": [
+      "he_23",
+      "he_24"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_29",
+    "name": "City Chronicles",
+    "column": 9,
+    "costs": {
+      "research_points": 139,
+      "coins": 600000,
+      "food": 7800000,
+      "goods": [
+        {
+          "amount": 18300,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 10600,
+          "resource": "secondary_eg"
+        },
+        {
+          "amount": 8990,
+          "resource": "baltic_oil"
+        }
+      ]
+    },
+    "required": [
+      "he_25"
+    ]
+  },
+  {
+    "id": "he_30",
+    "name": "Teutonic Knights",
+    "column": 9,
+    "costs": {
+      "research_points": 197,
+      "coins": 1100000,
+      "food": 4800000,
+      "goods": [
+        {
+          "amount": 12400,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 7740,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 3080,
+          "resource": "primary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_27",
+      "he_26"
+    ]
+  },
+  {
+    "id": "he_31",
+    "name": "Hulk Ship Construction",
+    "column": 9,
+    "costs": {
+      "research_points": 174,
+      "coins": 480000,
+      "food": 7000000,
+      "goods": [
+        {
+          "amount": 12400,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 10300,
+          "resource": "tertiary_eg"
+        },
+        {
+          "amount": 3080,
+          "resource": "secondary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_27"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_32",
+    "name": "Herring Fairs",
+    "column": 9,
+    "costs": {
+      "research_points": 151,
+      "coins": 300000,
+      "food": 5500000,
+      "goods": [
+        {
+          "amount": 28400,
+          "resource": "tertiary_hm"
+        },
+        {
+          "amount": 7200,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 13500,
+          "resource": "draperies"
+        }
+      ]
+    },
+    "required": [
+      "he_28"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_33",
+    "name": "Lübeck Conventions",
+    "column": 10,
+    "costs": {
+      "research_points": 261,
+      "coins": 490000,
+      "food": 6100000,
+      "goods": [
+        {
+          "amount": 10200,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 10600,
+          "resource": "primary_hm"
+        },
+        {
+          "amount": 2550,
+          "resource": "tertiary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_29"
+    ]
+  },
+  {
+    "id": "he_34",
+    "name": "Hanse Boycotts",
+    "column": 10,
+    "costs": {
+      "research_points": 145,
+      "coins": 970000,
+      "food": 6700000,
+      "goods": [
+        {
+          "amount": 12400,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 10200,
+          "resource": "secondary_eg"
+        },
+        {
+          "amount": 6160,
+          "resource": "primary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_29",
+      "he_30"
+    ]
+  },
+  {
+    "id": "he_35",
+    "name": "Storm Protocols",
+    "column": 10,
+    "costs": {
+      "research_points": 151,
+      "coins": 820000,
+      "food": 3000000,
+      "goods": [
+        {
+          "amount": 14800,
+          "resource": "primary_lg"
+        },
+        {
+          "amount": 6080,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 2420,
+          "resource": "primary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_31",
+      "he_32"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_36",
+    "name": "Faule Mette",
+    "column": 11,
+    "costs": {
+      "research_points": 145,
+      "coins": 1000000,
+      "food": 8600000,
+      "goods": [
+        {
+          "amount": 13600,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 11700,
+          "resource": "tertiary_eg"
+        },
+        {
+          "amount": 16200,
+          "resource": "draperies"
+        }
+      ]
+    },
+    "required": [
+      "he_34",
+      "he_35",
+      "he_33"
+    ]
+  },
+  {
+    "id": "he_37",
+    "name": "Falconry Trade",
+    "column": 11,
+    "costs": {
+      "research_points": 180,
+      "coins": 400000,
+      "food": 5600000,
+      "goods": [
+        {
+          "amount": 9340,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 5800,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 2320,
+          "resource": "secondary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_34",
+      "he_35"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_38",
+    "name": "Fjord Harbors",
+    "column": 11,
+    "costs": {
+      "research_points": 191,
+      "coins": 480000,
+      "food": 5600000,
+      "goods": [
+        {
+          "amount": 20700,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 14800,
+          "resource": "tertiary_hm"
+        },
+        {
+          "amount": 16200,
+          "resource": "baltic_oil"
+        }
+      ]
+    },
+    "required": [
+      "he_35"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_39",
+    "name": "Salt Refining Techniques",
+    "column": 12,
+    "costs": {
+      "research_points": 145,
+      "coins": 400000,
+      "food": 8600000,
+      "goods": [
+        {
+          "amount": 11100,
+          "resource": "secondary_he"
+        },
+        {
+          "amount": 4610,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 5550,
+          "resource": "secondary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_36"
+    ]
+  },
+  {
+    "id": "he_40",
+    "name": "Tertiary Good",
+    "column": 12,
+    "costs": {
+      "research_points": 174,
+      "coins": 570000,
+      "food": 4000000,
+      "goods": [
+        {
+          "amount": 10600,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 6620,
+          "resource": "tertiary_lg"
+        },
+        {
+          "amount": 3970,
+          "resource": "secondary_lg"
+        }
+      ]
+    },
+    "required": [
+      "he_36",
+      "he_37"
+    ]
+  },
+  {
+    "id": "he_41",
+    "name": "Kalmar Union Treaties",
+    "column": 12,
+    "costs": {
+      "research_points": 186,
+      "coins": 490000,
+      "food": 7400000,
+      "goods": [
+        {
+          "amount": 23100,
+          "resource": "primary_eg"
+        },
+        {
+          "amount": 4790,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 5730,
+          "resource": "tertiary_eg"
+        }
+      ]
+    },
+    "required": [
+      "he_38",
+      "he_37"
+    ],
+    "allied": "baltic"
+  },
+  {
+    "id": "he_42",
+    "name": "Fortified Gatehouses",
+    "column": 13,
+    "costs": {
+      "research_points": 157,
+      "coins": 1300000,
+      "food": 9100000,
+      "goods": [
+        {
+          "amount": 10400,
+          "resource": "tertiary_he"
+        },
+        {
+          "amount": 4330,
+          "resource": "primary_he"
+        },
+        {
+          "amount": 3890,
+          "resource": "primary_lg"
+        }
+      ]
+    },
+    "required": [
+      "he_39",
+      "he_40"
+    ]
+  },
+  {
+    "id": "he_43",
+    "name": "Baltic Dominance",
+    "column": 13,
+    "costs": {
+      "research_points": 203,
+      "coins": 890000,
+      "food": 9600000,
+      "goods": [
+        {
+          "amount": 23600,
+          "resource": "secondary_eg"
+        },
+        {
+          "amount": 7460,
+          "resource": "secondary_lg"
+        },
+        {
+          "amount": 2950,
+          "resource": "tertiary_he"
+        }
+      ]
+    },
+    "required": [
+      "he_41",
+      "he_40"
+    ],
+    "allied": "baltic"
   }
 ];

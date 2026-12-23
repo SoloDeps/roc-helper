@@ -216,6 +216,8 @@ export interface CultureLevelConfig {
     coins?: (level: number) => number;
     food?: (level: number) => number;
     gems?: (level: number) => number;
+    /** Montant de chacun des 3 biens, payés en biens de l'ère du niveau. */
+    currentEraGoods?: number;
   };
   upgrade: {
     coins?: (level: number) => number;
@@ -253,6 +255,11 @@ export function generateCultureLevels(
       }),
       ...(config.construction.gems !== undefined && {
         gems: config.construction.gems(level),
+      }),
+      ...(config.construction.currentEraGoods !== undefined && {
+        goods: getGoods(currentEra, config.eraGoodsMap).map(
+          (resource) => ({ amount: config.construction.currentEraGoods!, resource }),
+        ),
       }),
     };
 

@@ -20,10 +20,10 @@ const ERA_GOOD = /^(primary|secondary|tertiary)_([a-z]{2})$/;
 const PROJECT_ID = /^([a-z]{2})_(\d+)$/;
 
 describe("technologies — extraction", () => {
-  it("502 technologies sur 14 âges, un âge = une ère du projet", () => {
-    expect(TECHNOLOGY_EXTRACT.technologies.length).toBe(502);
-    expect(TECHNOLOGY_RAW_DATA.length).toBe(502);
-    expect(TECHNOLOGY_EXTRACT.ages.length).toBe(14);
+  it("546 technologies sur 15 âges, un âge = une ère du projet", () => {
+    expect(TECHNOLOGY_EXTRACT.technologies.length).toBe(546);
+    expect(TECHNOLOGY_RAW_DATA.length).toBe(546);
+    expect(TECHNOLOGY_EXTRACT.ages.length).toBe(15);
     for (const age of TECHNOLOGY_EXTRACT.ages) {
       expect(ERA_ID_TO_ABBR[age.eraId], `ère ${age.eraId}`).toBe(age.eraAbbr);
     }
@@ -86,13 +86,13 @@ describe("technologies — extraction", () => {
     }
   });
 
-  // §2.2 : 745 arêtes, dont 15 franchissent exactement un âge. Ces 15 sont
+  // §2.2 : 814 arêtes, dont 16 franchissent exactement un âge. Ces 16 sont
   // écartées de la projection UI, pas perdues.
   it("les arêtes inter-âges sont isolées, pas supprimées", () => {
     const crossAge = TECHNOLOGY_EXTRACT.technologies.flatMap((t) => t.crossAgeRequiresCodes);
-    expect(crossAge.length).toBe(15);
+    expect(crossAge.length).toBe(16);
     const edges = TECHNOLOGY_EXTRACT.technologies.reduce((n, t) => n + t.requiresCodes.length, 0);
-    expect(edges).toBe(745);
+    expect(edges).toBe(814);
     const uiEdges = TECHNOLOGY_RAW_DATA.reduce((n, e) => n + e.required.length, 0);
     expect(uiEdges).toBe(edges - crossAge.length);
   });

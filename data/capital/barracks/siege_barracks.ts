@@ -3,11 +3,7 @@ import { generateCultureLevels } from "@/data/generateDynamicLevels";
 
 // Niveaux 15+ (HE) : formules `Lua_Building_City_SiegeBarracks_*` du game design, qui
 // redonnent exactement les niveaux 13 et 14 saisis à la main.
-// ⚠️ Biens d'upgrade : ESTIMATION. Le seul montant déclaré (12400 ×3, table
-// `Dac_Building_DynamicAge_*Barracks_LevelUpCosts`) vaut à partir de la montée
-// 15 → 16 ; il est repris pour 14 → 15, en biens de l'ère précédente comme les
-// montées d'ère statiques. À corriger sur relevé en jeu.
-// Biens de construction HE : non déclarés, absents.
+// Biens (1.154.4) : construction en biens HE, montée 14 → 15 en biens LG.
 export const siegeBarracksDynamic = generateCultureLevels(
   {
     buildingId: "siege_barracks",
@@ -15,6 +11,7 @@ export const siegeBarracksDynamic = generateCultureLevels(
     construction: {
       coins: (l) => l * 24000000 - 212000000,
       food: (l) => l * 14000000 - 118000000,
+      currentEraGoods: 15500,
     },
     upgrade: {
       coins: (l) => (l - 1) * 2600000 - 12400000,

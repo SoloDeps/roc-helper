@@ -92,15 +92,30 @@ export const commonWarehouse: BuildingData = {
         ],
       },
     },
-    // HE — formules `Lua_Building_DynamicHarbor_*` (docs/game-schema/ere-hanseatique.md §3).
-    // ⚠️ Niveau 4 : coût de la montée 3 → 4 non déclaré — niveau présent pour
-    // être sélectionnable, sans coût.
+    // HE — coûts déclarés par le game design (1.154.4).
     {
       level: 4,
       era: "HE",
       max_qty: 13,
-      upgrade: {},
+      construction: {
+        goods: [
+          { amount: 1500, resource: "primary_lg" },
+          { amount: 1500, resource: "secondary_lg" },
+          { amount: 1500, resource: "tertiary_lg" },
+          { amount: 5000, resource: "apricot" },
+          { amount: 5000, resource: "mohair" },
+        ],
+      },
+      upgrade: {
+        aspers: 90000,
+        goods: [
+          { amount: 1500, resource: "primary_he" },
+          { amount: 1000, resource: "secondary_he" },
+          { amount: 1000, resource: "tertiary_he" },
+        ],
+      },
     },
+    // Niveau 5 : formules `Lua_Building_DynamicHarbor_*` de la montée 4 → 5.
     {
       level: 5,
       era: "HE",
@@ -110,8 +125,8 @@ export const commonWarehouse: BuildingData = {
           { amount: 1000, resource: "primary_he" },
           { amount: 1000, resource: "secondary_he" },
           { amount: 1000, resource: "tertiary_he" },
-          { amount: 5000, resource: "wheat" },
-          { amount: 5000, resource: "pomegranate" },
+          { amount: 5000, resource: "amber" },
+          { amount: 5000, resource: "pelt" },
         ],
       },
     },
