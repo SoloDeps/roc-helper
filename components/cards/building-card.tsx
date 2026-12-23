@@ -13,6 +13,8 @@ import {
   formatNumber,
   getGoodNameFromPriorityEra,
 } from "@/lib/utils";
+import { imagesUrl } from "@/lib/catalog";
+import { getWikiFallbackIcon } from "@/lib/wiki-fallback-icon";
 import { useBuilding } from "@/hooks/use-database";
 import type { HydratedBuilding } from "@/lib/db/data-hydration";
 import { parseRankGoodKey } from "@/resolvers/goods-keys";
@@ -127,9 +129,11 @@ export function BuildingCard({
           <div className="size-full flex items-center justify-center bg-background-400/50">
             <Image
               src={
-                isUnresolvedWorkshop
-                  ? "/images/game_icons/icon_flat_workshop.webp"
-                  : "/images/game_icons/icon_flat_home.webp"
+                imagesUrl[
+                  isUnresolvedWorkshop
+                    ? "workshop"
+                    : (getWikiFallbackIcon(imageName) ?? "home")
+                ]
               }
               alt={name}
               draggable={false}

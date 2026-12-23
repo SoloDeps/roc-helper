@@ -24,4 +24,8 @@ describe("icône flat de repli des images du wiki", () => {
     expect(getWikiFallbackIcon("Baltic_Nations_Ship_Lv")).toBe("shipyard");
     expect(getWikiFallbackIcon("Inconnu")).toBeNull();
   });
+
+  it("le Kontor est un site culturel", () => {
+    expect(getWikiFallbackIcon("Kontor_Lv")).toBe("cultureSite");
+  });
 });

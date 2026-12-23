@@ -174,7 +174,7 @@ describe("port — niveaux HE", () => {
     expect(getBuildings("harbor", "port_facilities")).toContainEqual({
       id: "kontor",
       name: "Kontor",
-      imgType: "shipyard",
+      imgType: "cultureSite",
     });
     expect(getBuildingData("harbor_kontor")?.levels).toEqual(kontor.levels);
   });

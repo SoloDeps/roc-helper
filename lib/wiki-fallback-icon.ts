@@ -12,7 +12,7 @@ import type { ImageType } from "@/lib/catalog";
  */
 const FALLBACK_ICONS: [RegExp, ImageType][] = [
   [/Barracks/, "barracks"],
-  [/Culture_Site/, "cultureSite"],
+  [/Culture_Site|Kontor/, "cultureSite"],
   [/Seafarer_House/, "sailorHome"],
   [/Home/, "home"],
   [/Rice_Farm/, "riceFarm"],
@@ -21,7 +21,7 @@ const FALLBACK_ICONS: [RegExp, ImageType][] = [
   [/Warehouse/, "warehouse"],
   [/Fishing_Pier/, "fishingPier"],
   [/Expedition_Pier/, "expeditionPier"],
-  [/Shipyard|Ship_|Lighthouse|Pier|Kontor/, "shipyard"],
+  [/Shipyard|Ship_|Lighthouse|Pier/, "shipyard"],
   [/Gold_Mine/, "goldMine"],
   [/Papyrus_Field/, "papyrusField"],
   [/Aviary/, "aviary"],
