@@ -177,6 +177,11 @@ export function getAllTradePosts(
   }));
 }
 
+/** Comptoir premium : ses améliorations se paient uniquement en gemmes. */
+export function isPremiumTradePost(tradePost: TradePostData): boolean {
+  return tradePost.levels[2].every((g) => g.resource === "gems");
+}
+
 export function parseTradePostId(
   id: string,
 ): { culture: TradingCulture; tradePost: TradePostWithId } | null {

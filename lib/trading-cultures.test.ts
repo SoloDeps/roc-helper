@@ -15,10 +15,11 @@ import {
   getTradingSelectionKind,
   hasAreaData,
   isAreaReleased,
+  isPremiumTradePost,
   parseAreaId,
   parseTradePostId,
 } from "@/lib/trading-cultures";
-import type { Good, TradePostData } from "@/types/shared";
+import type { Good } from "@/types/shared";
 
 // ─── Fausse base : juste ce que le code testé appelle sur Dexie ──────────────
 
@@ -108,8 +109,6 @@ describe("identifiants Dexie", () => {
 
 describe("données Baltic Nations", () => {
   const posts = getAllTradePosts("baltic");
-  const isPremium = (tp: TradePostData) =>
-    tp.levels[2].every((g) => g.resource === "gems");
 
   it("19 zones, seules 0 et 11 sont gratuites", () => {
     const areas = getAvailableAreas("baltic");
@@ -148,7 +147,10 @@ describe("données Baltic Nations", () => {
 
   it("32 comptoirs, dont 6 premium et 10 villes, un ou deux par zone", () => {
     expect(posts).toHaveLength(32);
-    expect(posts.filter(isPremium)).toHaveLength(6);
+    expect(posts.filter(isPremiumTradePost)).toHaveLength(6);
+    expect(
+      getAllTradePosts("ottoman").filter(isPremiumTradePost).map((tp) => tp.id),
+    ).toEqual(["otp_4", "otp_6", "otp_10", "otp_14", "otp_20", "otp_22"]);
     expect(posts.filter((tp) => tp.name.endsWith(" City"))).toHaveLength(10);
     expect(new Set(posts.map((tp) => tp.area)).size).toBe(19);
   });

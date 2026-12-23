@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useMemo, useCallback } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Loader2, MapPin, Store } from "lucide-react";
@@ -21,6 +22,7 @@ import {
   getTradingCulture,
   hasAreaData,
   isAreaReleased,
+  isPremiumTradePost,
   type TradingCultureId,
 } from "@/lib/trading-cultures";
 import { useTradingAreas, useTradePosts } from "@/hooks/use-database";
@@ -330,9 +332,12 @@ export const TradePostsSelection = memo<TradePostsSelectionProps>(
                             {tradePost.name}
                           </span>
                           <span className="text-[13px] font-medium text-muted-foreground ml-2">
-                            ({tradePost.resource})
+                            ({tradePost.resource.replace(/_/g, " ")})
                           </span>
                         </div>
+                        {isPremiumTradePost(tradePost) && (
+                          <Badge variant="premium">Premium</Badge>
+                        )}
                       </div>
                     );
                   })}
