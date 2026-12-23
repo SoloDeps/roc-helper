@@ -286,7 +286,7 @@ export const CATALOG: Category[] = [
           {
             id: "kontor",
             name: "Kontor",
-            imgType: "cultureSite",
+            imgType: "shipyard",
           },
         ],
       },

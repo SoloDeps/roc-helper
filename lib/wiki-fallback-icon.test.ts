@@ -25,7 +25,7 @@ describe("icône flat de repli des images du wiki", () => {
     expect(getWikiFallbackIcon("Inconnu")).toBeNull();
   });
 
-  it("le Kontor est un site culturel", () => {
-    expect(getWikiFallbackIcon("Kontor_Lv")).toBe("cultureSite");
+  it("le Kontor partage l’icône du port", () => {
+    expect(getWikiFallbackIcon("Kontor_Lv")).toBe("shipyard");
   });
 });
