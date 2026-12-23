@@ -30,6 +30,10 @@ const FALLBACK_ICONS: [RegExp, ImageType][] = [
   [/Beehive/, "beehive"],
   [/Runestone/, "runestone"],
   [/Tavern/, "tavern"],
+  [
+    /Artisan|Stone_Mason|Tailor|Scribe|Carpenter|Spice_Merchant|Jeweler|Alchemist|Glassblower/,
+    "workshop",
+  ],
   [/Merchant/, "merchant"],
   [/Channel|Well|Noria|Oasis|Fountain|Irrigation|Water_Pump/, "irrigation"],
   [

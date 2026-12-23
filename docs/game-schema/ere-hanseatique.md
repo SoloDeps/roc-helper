@@ -36,7 +36,7 @@
 > | Common Warehouse | 13 | +8 | 21 |
 > | Luxurious Seafarer House, Large Warehouse | 2 | +1 | 3 |
 > | Kontor | — | +1 | 1 |
-> | Ateliers (`DYN\|HanseaticEra_Good1/2/3`) | 4 / 1 / 1 | 3 / 1 / 1 | 3 / 1 / 1 |
+> | Ateliers (primaire / secondaire / tertiaire) | 4 / 1 / 1 | +2 / 0 / 0 | 6 / 1 / 1 |
 >
 > Les autres bâtiments ne reçoivent aucune limite HE et gardent leur valeur LG.
 >
@@ -56,9 +56,12 @@
 > - **Luxurious Seafarer House et Large Warehouse** : le +1 de `TradeGuildStatutes` est
 >   marqué `hidden` et c'est la seule limite que le jeu déclare pour eux. Les 2 d'EG et LG
 >   viennent de la saisie ; si le +1 les remplace au lieu de s'ajouter, HE vaut 1.
-> - **Ateliers** : les limites sont accordées par bien. HE en déclare une série complète
->   (3 / 1 / 1), comme BE et EG qui ouvrent un groupe d'ateliers, alors que ses ateliers
->   prolongent ceux d'EG–LG. Si elles s'ajoutaient à celles d'EG et LG, on aurait 7 / 2 / 2.
+> - **Ateliers** : les limites sont accordées par bien et se cumulent d'une ère à l'autre
+>   (EG 3, puis +1 de `CameGlasswork` = 4 en LG). HE en ajoute 2 visibles, `MarketSquares`
+>   et `CivicCouncilReforms`, soit **6** primaires. Les technologies de biens HE
+>   (`GOOD|DYN|HanseaticEra_Good1/2/3`) portent en plus un +1 `hidden` chacune, comme en EG
+>   où il ouvre le premier atelier. Il est écarté ici, les ateliers existant déjà ; s'il
+>   comptait, on aurait 7 / 2 / 2.
 >
 > **Reste à faire** : les comptoirs et aires baltes.
 

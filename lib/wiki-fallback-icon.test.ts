@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TECHNOLOGY_REGISTRY } from "@/data/technos-registry";
+import { HAND_ELEMENT_DATA } from "@/data/registry-hand";
 import { getWikiFallbackIcon } from "@/lib/wiki-fallback-icon";
 
 describe("icône flat de repli des images du wiki", () => {
@@ -23,6 +24,16 @@ describe("icône flat de repli des images du wiki", () => {
     expect(getWikiFallbackIcon("Viking_Tavern_Runestone")).toBe("runestone");
     expect(getWikiFallbackIcon("Baltic_Nations_Ship_Lv")).toBe("shipyard");
     expect(getWikiFallbackIcon("Inconnu")).toBeNull();
+  });
+
+  it("couvre les ateliers de la capitale", () => {
+    const ateliers = Object.entries(HAND_ELEMENT_DATA).filter(
+      ([cle, b]) => cle.startsWith("capital_") && b.subcategory === "workshops",
+    );
+    expect(ateliers).toHaveLength(9);
+    for (const [cle, b] of ateliers) {
+      expect(getWikiFallbackIcon(b.imageName), cle).toBe("workshop");
+    }
   });
 
   it("le Kontor partage l’icône du port", () => {

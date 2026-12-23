@@ -111,7 +111,7 @@ describe("casernes — `Lua_Building_City_*Barracks_*`", () => {
 describe("ateliers — niveau 3 HE", () => {
   it("HE rejoint le groupe Jeweler / Alchemist / Glassblower", () => {
     expect(workshopGroupIndex("HE")).toBe(workshopGroupIndex("LG"));
-    expect([0, 1, 2].map((i) => workshopMaxQty("HE", i))).toEqual([3, 1, 1]);
+    expect([0, 1, 2].map((i) => workshopMaxQty("HE", i))).toEqual([6, 1, 1]);
   });
 
   for (const atelier of [jewelerWorkshop, alchemistWorkshop, glassblowerWorkshop]) {

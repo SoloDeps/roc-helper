@@ -159,8 +159,8 @@ export const DEFAULT_MAX_QTY = 40;
  * Bâtiments (scripts/extract/buildings.ts) reconstitue `max_qty` en cumulant les
  * `IncreaseBuildingLimitRewardDTO` des technologies PAR GROUPE de bâtiments — or
  * les ateliers de la capitale y sont limités par BIEN (`DYN|<Age>_GoodN`), donc
- * par rang. Les valeurs jusqu'à LG sont relevées à l'écran ; HE est le compte de
- * ces limites (3 / 1 / 1), voir docs/game-schema/ere-hanseatique.md.
+ * par rang. Les valeurs jusqu'à LG sont relevées à l'écran ; HE ajoute à LG les
+ * 2 ateliers primaires de ses technologies, voir docs/game-schema/ere-hanseatique.md.
  *
  * Ce n'est donc pas un écart d'extraction à combler : cette table est la source,
  * et `pnpm diff:buildings` la range sous « max_qty sans source côté game design ».
@@ -191,7 +191,7 @@ export const WORKSHOP_MAX_QTY: Partial<
   // Groupe 2
   EG: [3, 1, 1],
   LG: [4, 1, 1],
-  HE: [3, 1, 1], // limites `DYN|HanseaticEra_Good1/2/3` des technologies HE
+  HE: [6, 1, 1], // LG + 2 : technologies Market Squares et Civic Council Reforms
 } as const;
 
 export interface MaxQtyPerBuilding {
