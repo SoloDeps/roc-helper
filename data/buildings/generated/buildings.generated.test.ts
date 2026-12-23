@@ -24,15 +24,15 @@ const ERA_GOOD = /^(primary|secondary|tertiary)_([a-z]{2})$/;
 const ERA_ABBRS: Set<string> = new Set(ERAS.map((era) => era.abbr));
 
 describe("bâtiments — extraction", () => {
-  it("198 chaînes pour 715 définitions, 149 projetées vers l'app", () => {
+  it("198 chaînes pour 715 définitions, 150 projetées vers l'app", () => {
     expect(BUILDING_EXTRACT.buildings.length).toBe(198);
     const definitions = BUILDING_EXTRACT.buildings.reduce(
       (total, building) => total + building.levels.length,
       0,
     );
     expect(definitions).toBe(715);
-    expect(BUILDING_RAW_DATA.length).toBe(149);
-    expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "app").length).toBe(101);
+    expect(BUILDING_RAW_DATA.length).toBe(150);
+    expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "app").length).toBe(102);
     expect(BUILDING_EXTRACT.buildings.filter((b) => b.scope === "evolving").length).toBe(48);
   });
 
@@ -542,6 +542,7 @@ describe("bâtiments — biens de construction en `costs[]`", () => {
     expect(culture("harbor_shipyard", 3)).toEqual([undefined, "tea:3000", "brocade:3000"]);
     expect(culture("harbor_common_warehouse", 4)).toEqual([undefined, "apricot:5000", "mohair:5000"]);
     expect(culture("harbor_seafarer_house", 5)).toEqual([undefined, "tea:2000", "brocade:2000"]);
+    expect(culture("harbor_kontor", 1)).toEqual([undefined, "tea:10000", "brocade:10000"]);
   });
 
   it("les bateaux ottoman et balte sont deux chaînes distinctes", () => {

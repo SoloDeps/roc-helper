@@ -5,8 +5,11 @@
 > les sections 1 à 5 sont l'historique du 2026-10-26 et leurs estimations sont périmées.
 >
 > - **Coûts** : les niveaux HE des ateliers, des casernes et du port dans `data/capital/**`
->   sont ceux du game design. Seuls Seafarer House 6 et Common Warehouse 5 restent issus
->   des formules `Lua_Building_DynamicHarbor_*`.
+>   sont ceux du game design. Seul Seafarer House 6 reste issu des formules
+>   `Lua_Building_DynamicHarbor_*`. Les écarts volontaires sont listés ci-dessous.
+> - **Casernes niv. 15** : la construction coûte des biens **HE**. Cette ère est déduite :
+>   les `GoodCostDTO` de `start.costs[]` n'ont pas d'`offset`, lu comme 0 (l'ère du
+>   bâtiment), alors que ceux du port écrivent `offset: -1` (LG).
 > - **Pier et Lighthouse** : la montée 1 → 2 est déclarée sans aucun coût.
 > - **`tcResource`** : une partie de culture correspond à l'âge de ses biens exotiques
 >   (EG et LG ottomans, HE balte). `good` n° N = N-ième bien exotique ; `soft_currency`
@@ -17,9 +20,47 @@
 > - **Partie 2 balte** (`beeswax`, `baltic_fish`, `candles`, `salted_herring`) : ses biens
 >   exotiques portent l'âge `ComingSoon`.
 >
-> **Reste à faire** : saisir les technologies HE (`data/technos/`, la page Technologies lit
-> la saisie à la main), les comptoirs et aires baltes, le Kontor (extrait, hors périmètre
-> de l'app) et les `max_qty` HE, encore repris de LG.
+> **Quantités max HE** = valeur LG de l'app + `IncreaseBuildingLimitRewardDTO` des
+> technologies HE :
+>
+> | Bâtiment | LG | Technologies HE | HE |
+> |---|---|---|---|
+> | Small Home | 31 | +1 | 32 |
+> | Average Home | 15 | +1 | 16 |
+> | Rural Farm | 14 | +1 | 15 |
+> | Domestic Farm | 12 | +1 | 13 |
+> | Little Culture Site | 10 | +1 | 11 |
+> | Moderate Culture Site | 7 | +1 | 8 |
+> | Shipyard | 14 | +9 | 23 |
+> | Seafarer House | 20 | +14 | 34 |
+> | Common Warehouse | 13 | +8 | 21 |
+> | Luxurious Seafarer House, Large Warehouse | 2 | +1 | 3 |
+> | Kontor | — | +1 | 1 |
+> | Ateliers (`DYN\|HanseaticEra_Good1/2/3`) | 4 / 1 / 1 | 3 / 1 / 1 | 3 / 1 / 1 |
+>
+> Les autres bâtiments ne reçoivent aucune limite HE et gardent leur valeur LG.
+>
+> **Cas douteux, à vérifier en jeu** (la bêta est buguée côté port) :
+>
+> - **Common Warehouse 3 → 4** : le jeu déclare 90 000 aspers et 1 500 / 1 000 / 1 000
+>   biens HE. L'app laisse l'amélioration **vide**. Le niveau 5, issu des seules formules
+>   Lua, est retiré.
+> - **Kontor 1** : 5 000 / 4 200 / 4 200 biens LG + 10 000 des biens de culture n° 1 et 2,
+>   `offset: -1`. La culture ottomane a deux parties : la 1 (`confections`, `syrup`) porte
+>   l'âge EG, la 2 (`medical_tea`, `brocade`) l'âge LG. HE − 1 = LG, donc **thé et brocart**.
+>   C'est déduit de l'âge des biens, aucun champ ne le dit ; la montée 2 → 3 de la Shipyard,
+>   qui les nomme en clair, va dans le même sens.
+> - **Kontor, déblocage** : `KontorEstablishment` débloque le bâtiment, mais sa limite (+1)
+>   est portée par `LettresDeChange`. Les montées suivantes (formules Lua) ne sont pas
+>   reprises.
+> - **Luxurious Seafarer House et Large Warehouse** : le +1 de `TradeGuildStatutes` est
+>   marqué `hidden` et c'est la seule limite que le jeu déclare pour eux. Les 2 d'EG et LG
+>   viennent de la saisie ; si le +1 les remplace au lieu de s'ajouter, HE vaut 1.
+> - **Ateliers** : les limites sont accordées par bien. HE en déclare une série complète
+>   (3 / 1 / 1), comme BE et EG qui ouvrent un groupe d'ateliers, alors que ses ateliers
+>   prolongent ceux d'EG–LG. Si elles s'ajoutaient à celles d'EG et LG, on aurait 7 / 2 / 2.
+>
+> **Reste à faire** : les comptoirs et aires baltes.
 
 Game design du 2026-10-26 (checksum `vbFbHLBDE+SQ_…`), comparé à celui du 2026-10-25.
 HE est une ère de l'application à part entière (plus de drapeau `released`) : ce que

@@ -247,9 +247,6 @@ const OUT_OF_SCOPE_BY_GROUP: Record<string, BuildingScope> = {
   harborConnection: "harborInfrastructure",
   harbormaster: "harborInfrastructure",
   market: "harborInfrastructure",
-  // Plaçable et payant, contrairement aux trois autres, mais l'app ne le propose
-  // pas encore : ses niveaux et ses coûts restent lisibles dans l'extraction.
-  kontor: "harborInfrastructure",
   noriaIrrigation: "presetIrrigation",
   oasisIrrigation: "presetIrrigation",
 };
@@ -307,6 +304,7 @@ const PROJECT_PRESENTATION: Record<string, Presentation> = {
   "City_Capital|premiumSailorHome": { registryKey: "harbor_luxurious_seafarer_house", id: "capital-homes-luxurious-seafarer-house", category: "capital", subcategory: "homes", imageName: "Luxurious_Seafarer_House_Lv" },
   "City_Capital|pier": { registryKey: "harbor_pier", id: "capital-port-facilities-pier", category: "capital", subcategory: "port_facilities", imageName: "Pier_Lv" },
   "City_Capital|lighthouse": { registryKey: "harbor_lighthouse", id: "capital-port-facilities-lighthouse", category: "capital", subcategory: "port_facilities", imageName: "Lighthouse_Lv" },
+  "City_Capital|kontor": { registryKey: "harbor_kontor", id: "capital-port-facilities-kontor", category: "capital", subcategory: "port_facilities", imageName: "Kontor_Lv" },
   "City_Capital|normalShipyard": { registryKey: "harbor_shipyard", id: "capital-ships-shipyards", category: "capital", subcategory: "ships", imageName: "Shipyard_Lv" },
   "City_Capital|normalWarehouse": { registryKey: "harbor_common_warehouse", id: "capital-warehouses-common-warehouse", category: "capital", subcategory: "warehouses", imageName: "Common_Warehouse_Lv" },
   "City_Capital|premiumWarehouse": { registryKey: "harbor_large_warehouse", id: "capital-warehouses-large-warehouse", category: "capital", subcategory: "warehouses", imageName: "Large_Warehouse_Lv" },
@@ -609,12 +607,13 @@ function translate(src: SourceIndex, key: string): string {
 // entité n'en émet. `CityInitDefinitionDTO` n'y contribue pas non plus — il ne
 // pose que des expansions et des ressources de départ, jamais de bâtiment.
 //
-// ⚠️ DÉCISION ASSUMÉE — 46 niveaux n'ont AUCUNE limite dans le game design :
-// les 9 ateliers de la capitale, `harbor_large_warehouse`,
-// `harbor_luxurious_seafarer_house` et `ottoman_empire_ship`. Ce n'est pas une
-// lacune d'extraction à combler : le jeu ne déclare pas de plafond pour eux.
+// ⚠️ DÉCISION ASSUMÉE — certains niveaux n'ont AUCUNE limite par `group` : les
+// 9 ateliers de la capitale, les bateaux, et `harbor_large_warehouse` /
+// `harbor_luxurious_seafarer_house` avant HE. Les ateliers sont limités par BIEN
+// (`limitsByGroup[].resource` = `DYN|<Age>_GoodN`), donc par rang et non par
+// bâtiment : ces lignes sont ignorées ici, faute de groupe où les rattacher.
 // `WORKSHOP_MAX_QTY` (data/config.ts) reste la SOURCE MANUELLE PARALLÈLE de ces
-// quantités, relevée en jeu. `maxQty` vaut donc `null` ici, et la projection
+// quantités. `maxQty` vaut donc `null` ici, et la projection
 // n'écrit pas de `max_qty` — l'app retombe sur sa résolution habituelle
 // (`WORKSHOP_MAX_QTY`, puis `DEFAULT_MAX_QTY`). Ne pas inventer de valeur.
 

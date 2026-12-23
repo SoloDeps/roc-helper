@@ -55,10 +55,10 @@ function extraire(data: BuildingData, champs: readonly (keyof BuildingData)[]) {
 }
 
 describe("corpus", () => {
-  it("les 101 bâtiments à la main sont tous au registre, plus les 48 `evolving`", () => {
-    expect(CLES_MAIN.length).toBe(101);
+  it("les 102 bâtiments à la main sont tous au registre, plus les 48 `evolving`", () => {
+    expect(CLES_MAIN.length).toBe(102);
     expect(CLES_EVOLVING.length).toBe(48);
-    expect(Object.keys(ELEMENT_DATA_REGISTRY).length).toBe(149);
+    expect(Object.keys(ELEMENT_DATA_REGISTRY).length).toBe(150);
 
     for (const cle of [...CLES_MAIN, ...CLES_EVOLVING]) {
       expect(ELEMENT_DATA_REGISTRY[cle], `clé ${cle}`).toBeDefined();
@@ -71,7 +71,7 @@ describe("corpus", () => {
 });
 
 describe("bascule — les champs déjà comparés par le diff sont inchangés", () => {
-  it("les 101 bâtiments sont identiques sur `name` et `levels`", () => {
+  it("les 102 bâtiments sont identiques sur `name` et `levels`", () => {
     const divergences: string[] = [];
 
     for (const cle of CLES_MAIN) {
@@ -122,7 +122,7 @@ describe("bascule — les champs déjà comparés par le diff sont inchangés", 
   });
 
   for (const champ of [...CHAMPS_PRESENTATION, "name"] as const) {
-    it(`≡ sur \`${champ}\` pour les 101 bâtiments`, () => {
+    it(`≡ sur \`${champ}\` pour les 102 bâtiments`, () => {
       const divergences: string[] = [];
 
       for (const cle of CLES_MAIN) {
@@ -153,7 +153,7 @@ describe("bascule — les champs déjà comparés par le diff sont inchangés", 
 });
 
 describe("bascule — les champs apportés par l'extraction", () => {
-  it("les 149 bâtiments portent un `buildingType` et des dimensions", () => {
+  it("les 150 bâtiments portent un `buildingType` et des dimensions", () => {
     const manquants: string[] = [];
 
     for (const [cle, data] of Object.entries(ELEMENT_DATA_REGISTRY)) {

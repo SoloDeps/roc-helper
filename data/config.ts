@@ -157,10 +157,10 @@ export const DEFAULT_MAX_QTY = 40;
  *
  * ⚠️ SOURCE MANUELLE ASSUMÉE, et elle le reste. L'extraction du domaine
  * Bâtiments (scripts/extract/buildings.ts) reconstitue `max_qty` en cumulant les
- * `IncreaseBuildingLimitRewardDTO` des technologies — mais le game design n'en
- * accorde AUCUN aux ateliers de la capitale (ni à `harbor_large_warehouse`,
- * `harbor_luxurious_seafarer_house`, `ottoman_empire_ship`). Le jeu ne déclare
- * pas leur plafond ; ces valeurs sont relevées à l'écran.
+ * `IncreaseBuildingLimitRewardDTO` des technologies PAR GROUPE de bâtiments — or
+ * les ateliers de la capitale y sont limités par BIEN (`DYN|<Age>_GoodN`), donc
+ * par rang. Les valeurs jusqu'à LG sont relevées à l'écran ; HE est le compte de
+ * ces limites (3 / 1 / 1), voir docs/game-schema/ere-hanseatique.md.
  *
  * Ce n'est donc pas un écart d'extraction à combler : cette table est la source,
  * et `pnpm diff:buildings` la range sous « max_qty sans source côté game design ».
@@ -191,7 +191,7 @@ export const WORKSHOP_MAX_QTY: Partial<
   // Groupe 2
   EG: [3, 1, 1],
   LG: [4, 1, 1],
-  HE: [4, 1, 1], // estimation : reprise de LG, à relever en jeu
+  HE: [3, 1, 1], // limites `DYN|HanseaticEra_Good1/2/3` des technologies HE
 } as const;
 
 export interface MaxQtyPerBuilding {
@@ -240,7 +240,26 @@ export const MAX_QTY_BY_ERA: Partial<Record<PostLGEra, MaxQtyPerBuilding>> = {
     heavy_infantry_barracks: 1,
     siege_barracks: 1,
   },
-  // HE : à renseigner à l'approche de la sortie (aucune valeur dans le game design).
+  // HE : valeur LG + `IncreaseBuildingLimitRewardDTO` des technologies HE (+1 pour
+  // les maisons et fermes non premium, little et moderate ; rien pour les autres).
+  HE: {
+    small_home: 32,
+    average_home: 16,
+    luxurious_home: 12,
+    rural_farm: 15,
+    domestic_farm: 13,
+    luxurious_farm: 8,
+    little_culture_site: 11,
+    compact_culture_site: 9,
+    moderate_culture_site: 8,
+    large_culture_site: 1,
+    luxurious_culture_site: 8,
+    infantry_barracks: 2,
+    ranged_barracks: 1,
+    cavalry_barracks: 1,
+    heavy_infantry_barracks: 1,
+    siege_barracks: 1,
+  },
 };
 
 /**

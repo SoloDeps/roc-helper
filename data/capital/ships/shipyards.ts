@@ -82,7 +82,7 @@ export const shipyards: BuildingData = {
     {
       level: 3,
       era: "HE",
-      max_qty: 14,
+      max_qty: 23,
       construction: {
         goods: [
           { amount: 3800, resource: "primary_lg" },

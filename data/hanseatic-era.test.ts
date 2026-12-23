@@ -12,6 +12,22 @@ import { siegeBarracks } from "@/data/capital/barracks/siege_barracks";
 import { jewelerWorkshop } from "@/data/capital/workshops/jeweler";
 import { alchemistWorkshop } from "@/data/capital/workshops/alchemist";
 import { glassblowerWorkshop } from "@/data/capital/workshops/glassblower";
+import { averageHome } from "@/data/capital/homes/average_home";
+import { luxuriousHome } from "@/data/capital/homes/luxurious_home";
+import { ruralFarm } from "@/data/capital/farms/rural_farm";
+import { domesticFarm } from "@/data/capital/farms/domestic_farm";
+import { moderateCultureSite } from "@/data/capital/cultural_sites/moderate";
+import { compactCultureSite } from "@/data/capital/cultural_sites/compact";
+import { shipyards } from "@/data/capital/ships/shipyards";
+import { seafarerHouse } from "@/data/capital/harbor_houses/seafarer_house";
+import { luxuriousSeafarerHouse } from "@/data/capital/harbor_houses/luxurious_seafarer_house";
+import { commonWarehouse } from "@/data/capital/warehouses/common_warehouse";
+import { largeWarehouse } from "@/data/capital/warehouses/large_warehouse";
+import { pier } from "@/data/capital/port_facilities/pier";
+import { lighthouse } from "@/data/capital/port_facilities/lighthouse";
+import { kontor } from "@/data/capital/port_facilities/kontor";
+import { getBuildings } from "@/lib/catalog";
+import { getBuildingData } from "@/lib/element-data-loader";
 import { workshopGroupIndex, workshopMaxQty } from "@/resolvers/workshops";
 import type { BuildingData } from "@/types/shared";
 
@@ -95,7 +111,7 @@ describe("casernes — `Lua_Building_City_*Barracks_*`", () => {
 describe("ateliers — niveau 3 HE", () => {
   it("HE rejoint le groupe Jeweler / Alchemist / Glassblower", () => {
     expect(workshopGroupIndex("HE")).toBe(workshopGroupIndex("LG"));
-    expect([0, 1, 2].map((i) => workshopMaxQty("HE", i))).toEqual([4, 1, 1]);
+    expect([0, 1, 2].map((i) => workshopMaxQty("HE", i))).toEqual([3, 1, 1]);
   });
 
   for (const atelier of [jewelerWorkshop, alchemistWorkshop, glassblowerWorkshop]) {
@@ -109,6 +125,85 @@ describe("ateliers — niveau 3 HE", () => {
         construction: { coins: 55_000_000, food: 35_000_000, goods: lg(5_500) },
         upgrade: { coins: 12_000_000, food: 7_000_000, goods: lg(3_000) },
       });
+    });
+  }
+});
+
+describe("port — niveaux HE", () => {
+  const he = (amounts: [number, number, number]) =>
+    ["primary_he", "secondary_he", "tertiary_he"].map((resource, i) => ({ amount: amounts[i], resource }));
+
+  it("Shipyard 3 : montée en aspers, biens HE, thé et brocart", () => {
+    expect(niveau(shipyards, 3)?.upgrade).toEqual({
+      aspers: 120_000,
+      goods: [
+        ...he([1_500, 1_500, 1_500]),
+        { amount: 3_000, resource: "tea" },
+        { amount: 3_000, resource: "brocade" },
+      ],
+    });
+  });
+
+  it("Common Warehouse s'arrête au niveau 4, amélioration vide", () => {
+    expect(commonWarehouse.levels.map((l) => l.level)).toEqual([1, 2, 3, 4]);
+    expect(niveau(commonWarehouse, 4)?.upgrade).toEqual({});
+  });
+
+  it("Pier 2 et Lighthouse 2 : amélioration sans coût", () => {
+    expect(niveau(pier, 2)?.upgrade).toEqual({});
+    expect(niveau(lighthouse, 2)?.upgrade).toEqual({});
+  });
+
+  it("Kontor : un seul niveau, au catalogue avec Pier et Lighthouse", () => {
+    expect(kontor.levels).toEqual([
+      {
+        level: 1,
+        era: "HE",
+        max_qty: 1,
+        construction: {
+          goods: [
+            { amount: 5_000, resource: "primary_lg" },
+            { amount: 4_200, resource: "secondary_lg" },
+            { amount: 4_200, resource: "tertiary_lg" },
+            { amount: 10_000, resource: "tea" },
+            { amount: 10_000, resource: "brocade" },
+          ],
+        },
+      },
+    ]);
+    expect(getBuildings("harbor", "port_facilities")).toContainEqual({
+      id: "kontor",
+      name: "Kontor",
+      imgType: "shipyard",
+    });
+    expect(getBuildingData("harbor_kontor")?.levels).toEqual(kontor.levels);
+  });
+});
+
+describe("quantités max HE — valeur LG + déblocages des technologies HE", () => {
+  const cas = [
+    [smallHome, 31, 32],
+    [averageHome, 15, 16],
+    [luxuriousHome, 12, 12],
+    [ruralFarm, 14, 15],
+    [domesticFarm, 12, 13],
+    [littleCultureSite, 10, 11],
+    [compactCultureSite, 9, 9],
+    [moderateCultureSite, 7, 8],
+    [shipyards, 14, 23],
+    [seafarerHouse, 20, 34],
+    [luxuriousSeafarerHouse, 2, 3],
+    [commonWarehouse, 13, 21],
+    [largeWarehouse, 2, 3],
+  ] as const;
+
+  for (const [batiment, lg, he] of cas) {
+    it(`${batiment.name} : ${lg} → ${he}`, () => {
+      const quantites = (era: string) =>
+        batiment.levels.filter((l) => l.era === era).map((l) => l.max_qty);
+      // Domestic Farm niv. 40 porte encore 11 dans la saisie LG : on lit le dernier niveau.
+      expect(quantites("LG").at(-1)).toBe(lg);
+      expect(new Set(quantites("HE"))).toEqual(new Set([he]));
     });
   }
 });

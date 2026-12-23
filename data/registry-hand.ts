@@ -37,6 +37,7 @@ import { luxuriousSeafarerHouse } from "@/data/capital/harbor_houses/luxurious_s
 
 import { pier } from "@/data/capital/port_facilities/pier";
 import { lighthouse } from "@/data/capital/port_facilities/lighthouse";
+import { kontor } from "@/data/capital/port_facilities/kontor";
 
 import { shipyards } from "@/data/capital/ships/shipyards";
 
@@ -215,6 +216,7 @@ export const HAND_ELEMENT_DATA: Record<string, BuildingData> = {
   // harbor - port facilities
   harbor_pier: pier,
   harbor_lighthouse: lighthouse,
+  harbor_kontor: kontor,
   // harbor - ships
   harbor_shipyard: shipyards,
   // harbor - warehouses

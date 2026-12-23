@@ -134,7 +134,7 @@ export const seafarerHouse: BuildingData = {
     {
       level: 5,
       era: "HE",
-      max_qty: 20,
+      max_qty: 34,
       construction: {
         goods: [
           { amount: 3000, resource: "primary_lg" },
@@ -152,7 +152,7 @@ export const seafarerHouse: BuildingData = {
     {
       level: 6,
       era: "HE",
-      max_qty: 20,
+      max_qty: 34,
       upgrade: {
         food: 250000,
         goods: [

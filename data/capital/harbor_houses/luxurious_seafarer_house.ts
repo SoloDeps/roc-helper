@@ -30,7 +30,7 @@ export const luxuriousSeafarerHouse: BuildingData = {
     {
       level: 5,
       era: "HE",
-      max_qty: 2,
+      max_qty: 3,
       construction: {
         gems: 2210,
       },

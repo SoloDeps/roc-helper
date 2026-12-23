@@ -92,11 +92,13 @@ export const commonWarehouse: BuildingData = {
         ],
       },
     },
-    // HE — coûts déclarés par le game design (1.154.4).
+    // HE — construction déclarée par le game design (1.154.4). L'amélioration 3 → 4
+    // y est déclarée aussi mais laissée vide volontairement (bêta du port buguée),
+    // cf. docs/game-schema/ere-hanseatique.md.
     {
       level: 4,
       era: "HE",
-      max_qty: 13,
+      max_qty: 21,
       construction: {
         goods: [
           { amount: 1500, resource: "primary_lg" },
@@ -106,29 +108,7 @@ export const commonWarehouse: BuildingData = {
           { amount: 5000, resource: "mohair" },
         ],
       },
-      upgrade: {
-        aspers: 90000,
-        goods: [
-          { amount: 1500, resource: "primary_he" },
-          { amount: 1000, resource: "secondary_he" },
-          { amount: 1000, resource: "tertiary_he" },
-        ],
-      },
-    },
-    // Niveau 5 : formules `Lua_Building_DynamicHarbor_*` de la montée 4 → 5.
-    {
-      level: 5,
-      era: "HE",
-      max_qty: 13,
-      upgrade: {
-        goods: [
-          { amount: 1000, resource: "primary_he" },
-          { amount: 1000, resource: "secondary_he" },
-          { amount: 1000, resource: "tertiary_he" },
-          { amount: 5000, resource: "amber" },
-          { amount: 5000, resource: "pelt" },
-        ],
-      },
+      upgrade: {},
     },
   ],
 };
