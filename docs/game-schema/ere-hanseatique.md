@@ -64,7 +64,8 @@
 >   comptait, on aurait 7 / 2 / 2.
 >
 > **Zones et comptoirs baltes** : saisis dans `data/allieds/baltic/**`, partie 2 comprise bien
-> que ses comptoirs portent l'âge `ComingSoon`. Les deux cultures commerciales partagent le
+> que ses comptoirs portent l'âge `ComingSoon` : elle appartient à l'ère suivante et n'est
+> pas proposée à l'ajout (`lastReleasedArea`). Les deux cultures commerciales partagent le
 > même code, décrit par `lib/trading-cultures.ts`.
 
 Game design du 2026-10-26 (checksum `vbFbHLBDE+SQ_…`), comparé à celui du 2026-10-25.

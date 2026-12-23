@@ -14,6 +14,7 @@ import {
   getTradingCulture,
   getTradingSelectionKind,
   hasAreaData,
+  isAreaReleased,
   parseAreaId,
   parseTradePostId,
 } from "@/lib/trading-cultures";
@@ -124,6 +125,14 @@ describe("données Baltic Nations", () => {
       { amount: 20000, resource: "beeswax" },
       { amount: 6000, resource: "candles" },
     ]);
+  });
+
+  it("seule la partie 1 balte est sortie, toutes les zones ottomanes le sont", () => {
+    const released = (id: "ottoman" | "baltic") =>
+      getAvailableAreas(id).filter((a) => isAreaReleased(id, a));
+    expect(released("baltic")).toEqual(Array.from({ length: 11 }, (_, i) => i));
+    expect(released("ottoman")).toEqual(getAvailableAreas("ottoman"));
+    expect(posts.filter((tp) => isAreaReleased("baltic", tp.area))).toHaveLength(18);
   });
 
   it("les prérequis restent dans la même partie et précèdent la zone", () => {

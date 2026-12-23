@@ -24,6 +24,11 @@ export interface TradingCulture {
   tradePostPrefix: string;
   areas: OttomanAreaData;
   tradePosts: TradePostData[];
+  /**
+   * Dernière zone sortie en jeu, absent si toutes le sont. Une culture couvre
+   * deux ères ; la partie de l'ère à venir n'est pas proposée à l'ajout.
+   */
+  lastReleasedArea?: number;
   /** Biens de la culture. Le reste (monnaie, gemmes, clés) va dans `resources`. */
   goods: string[];
 }
@@ -56,6 +61,9 @@ export const TRADING_CULTURES: TradingCulture[] = [
     tradePostPrefix: "btp_",
     areas: balticAreas.areas_table,
     tradePosts: balticTradePosts.trade_post_table,
+    // Partie 1 = HE. Zones 11 à 18 : ère suivante (`ComingSoon` dans le jeu).
+    // À retirer quand elle sort.
+    lastReleasedArea: 10,
     goods: [
       "amber",
       "pelt",
@@ -114,6 +122,15 @@ export function hasAreaData(
   areaIndex: number,
 ): boolean {
   return (getAreaData(cultureId, areaIndex)?.length ?? 0) > 0;
+}
+
+/** `false` pour une zone (et ses comptoirs) d'une ère pas encore sortie. */
+export function isAreaReleased(
+  cultureId: TradingCultureId,
+  areaIndex: number,
+): boolean {
+  const { lastReleasedArea } = getTradingCulture(cultureId);
+  return lastReleasedArea === undefined || areaIndex <= lastReleasedArea;
 }
 
 export function getAreaId(

@@ -20,6 +20,7 @@ import {
   getAvailableAreas,
   getTradingCulture,
   hasAreaData,
+  isAreaReleased,
   type TradingCultureId,
 } from "@/lib/trading-cultures";
 import { useTradingAreas, useTradePosts } from "@/hooks/use-database";
@@ -49,7 +50,11 @@ export const TradingAreasSelection = memo<TradingAreasSelectionProps>(
     // Get available areas (filter out already added ones)
     const availableAreas = useMemo(() => {
       return getAvailableAreas(cultureId)
-        .filter((areaIndex) => hasAreaData(cultureId, areaIndex))
+        .filter(
+          (areaIndex) =>
+            hasAreaData(cultureId, areaIndex) &&
+            isAreaReleased(cultureId, areaIndex),
+        )
         .map((areaIndex) => ({ id: getAreaId(cultureId, areaIndex), areaIndex }))
         .filter(({ id }) => !existingAreaIds.has(id));
     }, [cultureId, existingAreaIds]);
@@ -206,7 +211,9 @@ export const TradePostsSelection = memo<TradePostsSelectionProps>(
 
     // Get available trade posts (filter out already added ones)
     const availableTradePosts = useMemo(() => {
-      return getAllTradePosts(cultureId).filter((tp) => !existingIds.has(tp.id));
+      return getAllTradePosts(cultureId).filter(
+        (tp) => !existingIds.has(tp.id) && isAreaReleased(cultureId, tp.area),
+      );
     }, [cultureId, existingIds]);
 
     const selectedCount = availableTradePosts.filter((tp) =>
