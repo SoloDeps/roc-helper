@@ -24,7 +24,7 @@ export function ResourceItem({
   const isNegative = compareMode && (displayAmount ?? 0) < 0;
 
   return (
-    <div className="flex items-center h-[60px] gap-2 px-1 md:px-2 py-1.5">
+    <div className="flex items-center min-h-[60px] gap-2 px-1 md:px-2 py-1.5">
       {icon && (
         <Image
           src={icon}
@@ -37,7 +37,10 @@ export function ResourceItem({
       )}
       <div className="flex flex-col min-w-0">
         {name && (
-          <span className="text-[10px] font-medium leading-tight uppercase">
+          <span
+            title={name}
+            className="text-[10px] font-medium leading-tight uppercase line-clamp-3"
+          >
             {name}
           </span>
         )}

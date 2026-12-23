@@ -334,7 +334,11 @@ function useOtherGoodsByCiv(
       if (itemsList.includes(type)) {
         const item = {
           icon: getItemIconLocal(type),
-          name: type.replace(/_/g, " "),
+          // « baltic_trade_village_gold_upkey » → « baltic village gold key »
+          name: type
+            .replace("trade_", "")
+            .replace("upkey", "key")
+            .replace(/_/g, " "),
           amount,
           difference: amount,
         };
