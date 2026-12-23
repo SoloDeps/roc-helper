@@ -209,3 +209,63 @@ export function layoutGraphVertical(
     position: positions.get(node.id) ?? { x: 0, y: 0 },
   }));
 }
+
+const DETOUR_MARGIN = 20; // gap between a skipped node and the detouring edge
+
+/**
+ * Edges of the vertical layout that skip at least one row, mapped to the X at
+ * which they must run to clear the nodes in between. Drawn straight, such an
+ * edge would cross the skipped node and overlap that node's own edge. They run
+ * on the left: the details panel covers the right side of the tree.
+ */
+export function getDetours(
+  nodes: Node[],
+  edges: Edge[],
+): Map<string, number> {
+  const byId = new Map(nodes.map((n) => [n.id, n.position]));
+  const detours = new Map<string, number>();
+
+  for (const edge of edges) {
+    const source = byId.get(edge.source);
+    const target = byId.get(edge.target);
+    if (!source || !target) continue;
+    const top = Math.min(source.y, target.y);
+    const bottom = Math.max(source.y, target.y);
+    const skipped = nodes.filter(
+      ({ position: { y } }) => y > top && y < bottom,
+    );
+    if (skipped.length === 0) continue;
+    const left = Math.min(...skipped.map((n) => n.position.x));
+    detours.set(edge.id, left - DETOUR_MARGIN);
+  }
+
+  return detours;
+}
+
+/**
+ * Bottom-to-top path running along `detourX`, left of both ends, with rounded
+ * corners. `turn` is the vertical distance from each end to its horizontal
+ * segment: half the row gap, so that it lines up with the regular edges' bends.
+ */
+export function getDetourPath(
+  source: { x: number; y: number },
+  target: { x: number; y: number },
+  detourX: number,
+  turn = 40,
+  radius = 5,
+): string {
+  const lowY = source.y - turn;
+  const highY = target.y + turn;
+  return [
+    `M ${source.x},${source.y}`,
+    `L ${source.x},${lowY + radius}`,
+    `Q ${source.x},${lowY} ${source.x - radius},${lowY}`,
+    `L ${detourX + radius},${lowY}`,
+    `Q ${detourX},${lowY} ${detourX},${lowY - radius}`,
+    `L ${detourX},${highY + radius}`,
+    `Q ${detourX},${highY} ${detourX + radius},${highY}`,
+    `L ${target.x - radius},${highY}`,
+    `Q ${target.x},${highY} ${target.x},${highY - radius}`,
+    `L ${target.x},${target.y}`,
+  ].join(" ");
+}

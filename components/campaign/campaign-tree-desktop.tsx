@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import {
   ReactFlow,
+  BaseEdge,
   Controls,
   useNodesState,
   useEdgesState,
@@ -19,11 +20,14 @@ import {
   ReactFlowProvider,
   Node,
   Edge,
+  type EdgeProps,
   type NodeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import {
   buildGraphData,
+  getDetourPath,
+  getDetours,
   layoutGraph,
   layoutGraphVertical,
 } from "@/lib/layout-graph";
@@ -309,6 +313,33 @@ function CampaignNodeWithContext({
 
 const nodeTypes = { custom: CampaignNodeWithContext };
 
+/** Edge that goes around the region(s) it skips (e.g. he_2 → he_4). */
+function DetourEdge({
+  id,
+  sourceX,
+  sourceY,
+  targetX,
+  targetY,
+  data,
+  style,
+  markerEnd,
+}: EdgeProps<Edge<{ detourX: number }, "detour">>) {
+  return (
+    <BaseEdge
+      id={id}
+      path={getDetourPath(
+        { x: sourceX, y: sourceY },
+        { x: targetX, y: targetY },
+        data?.detourX ?? sourceX,
+      )}
+      style={style}
+      markerEnd={markerEnd}
+    />
+  );
+}
+
+const edgeTypes = { detour: DetourEdge };
+
 // ============================================================
 // External control interface
 // ============================================================
@@ -557,10 +588,16 @@ export function CampaignTreeDesktop({
       seenEdgeIds.add(e.id);
       return true;
     });
+    const laidOutNodes = layoutGraphVertical(graphNodes, uniqueEdges, techNodes);
+    const detours = getDetours(laidOutNodes, uniqueEdges);
     return {
-      baseNodes: layoutGraphVertical(graphNodes, uniqueEdges, techNodes),
+      baseNodes: laidOutNodes,
       baseEdges: uniqueEdges.map((e) => ({
         ...e,
+        ...(detours.has(e.id) && {
+          type: "detour",
+          data: { detourX: detours.get(e.id) },
+        }),
         sourceHandle: "top",
         targetHandle: "bottom",
       })),
@@ -857,6 +894,7 @@ export function CampaignTreeDesktop({
             onNodeClick={onNodeClick}
             onPaneClick={onPaneClick}
             nodeTypes={nodeTypes}
+            edgeTypes={edgeTypes}
             minZoom={0.4}
             maxZoom={2}
             nodesDraggable={false}
