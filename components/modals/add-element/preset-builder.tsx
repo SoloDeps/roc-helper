@@ -89,6 +89,7 @@ const CITY_LABEL: Record<string, string> = {
   maya: "Maya",
   vikings: "Vikings",
   arabia: "Arabia",
+  baltic: "Baltic Nations",
 };
 
 // ============================================================================

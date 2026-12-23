@@ -51,6 +51,7 @@ export const ERA_TO_ALLIED: Partial<Record<EraAbbr, string[]>> = {
   IE: ["vikings"],
   KS: ["arabia"],
   HM: ["arabia"],
+  HE: ["baltic"],
 };
 
 export function getAlliedCitiesForEra(era: EraAbbr): string[] {
@@ -75,6 +76,7 @@ import { sections_KS } from "./11_KS";
 import { sections_HM } from "./12_HM";
 import { sections_EG } from "./13_EG";
 import { sections_LG } from "./14_LG";
+import { sections_HE } from "./15_HE";
 
 export const PRESET_SECTIONS: PresetSection[] = [
   ...sections_SA,
@@ -91,6 +93,7 @@ export const PRESET_SECTIONS: PresetSection[] = [
   ...sections_HM,
   ...sections_EG,
   ...sections_LG,
+  ...sections_HE,
 ];
 
 // ============================================================================

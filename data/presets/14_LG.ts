@@ -7,12 +7,14 @@ export const sections_LG: PresetSection[] = [
     label: "Homes",
     category: "capital",
     entries: [
-      { buildingId: "small_home",   type: "upgrade", era: "LG", level: 40, qty: 30 },
-      { buildingId: "small_home",   type: "upgrade", era: "LG", level: 41, qty: 30 },
-      { buildingId: "small_home",   type: "upgrade", era: "LG", level: 42, qty: 30 },
-      { buildingId: "average_home", type: "upgrade", era: "LG", level: 40, qty: 14 },
-      { buildingId: "average_home", type: "upgrade", era: "LG", level: 41, qty: 14 },
-      { buildingId: "average_home", type: "upgrade", era: "LG", level: 42, qty: 14 },
+      { buildingId: "small_home",   type: "construction", era: "LG", level: 40, qty: 1 },
+      { buildingId: "small_home",   type: "upgrade",      era: "LG", level: 40, qty: 30 },
+      { buildingId: "small_home",   type: "upgrade",      era: "LG", level: 41, qty: 31 },
+      { buildingId: "small_home",   type: "upgrade",      era: "LG", level: 42, qty: 31 },
+      { buildingId: "average_home", type: "construction", era: "LG", level: 40, qty: 1 },
+      { buildingId: "average_home", type: "upgrade",      era: "LG", level: 40, qty: 14 },
+      { buildingId: "average_home", type: "upgrade",      era: "LG", level: 41, qty: 15 },
+      { buildingId: "average_home", type: "upgrade",      era: "LG", level: 42, qty: 15 },
     ],
   },
   {
@@ -20,12 +22,14 @@ export const sections_LG: PresetSection[] = [
     label: "Farms",
     category: "capital",
     entries: [
-      { buildingId: "rural_farm",    type: "upgrade", era: "LG", level: 40, qty: 13 },
-      { buildingId: "rural_farm",    type: "upgrade", era: "LG", level: 41, qty: 13 },
-      { buildingId: "rural_farm",    type: "upgrade", era: "LG", level: 42, qty: 13 },
-      { buildingId: "domestic_farm", type: "upgrade", era: "LG", level: 40, qty: 11 },
-      { buildingId: "domestic_farm", type: "upgrade", era: "LG", level: 41, qty: 11 },
-      { buildingId: "domestic_farm", type: "upgrade", era: "LG", level: 42, qty: 11 },
+      { buildingId: "rural_farm",    type: "construction", era: "LG", level: 40, qty: 1 },
+      { buildingId: "rural_farm",    type: "upgrade",      era: "LG", level: 40, qty: 13 },
+      { buildingId: "rural_farm",    type: "upgrade",      era: "LG", level: 41, qty: 14 },
+      { buildingId: "rural_farm",    type: "upgrade",      era: "LG", level: 42, qty: 14 },
+      { buildingId: "domestic_farm", type: "construction", era: "LG", level: 40, qty: 1 },
+      { buildingId: "domestic_farm", type: "upgrade",      era: "LG", level: 40, qty: 11 },
+      { buildingId: "domestic_farm", type: "upgrade",      era: "LG", level: 41, qty: 12 },
+      { buildingId: "domestic_farm", type: "upgrade",      era: "LG", level: 42, qty: 12 },
     ],
   },
   {
@@ -36,6 +40,7 @@ export const sections_LG: PresetSection[] = [
       { buildingId: "little_culture_site",   type: "construction", era: "LG", level: 14, qty: 1 },
       { buildingId: "little_culture_site",   type: "upgrade",      era: "LG", level: 14, qty: 9 },
       { buildingId: "compact_culture_site",  type: "upgrade",      era: "LG", level: 14, qty: 9 },
+      { buildingId: "moderate_culture_site", type: "construction", era: "LG", level: 14, qty: 1 },
       { buildingId: "moderate_culture_site", type: "upgrade",      era: "LG", level: 14, qty: 6 },
       { buildingId: "large_culture_site",    type: "upgrade",      era: "LG", level: 14, qty: 1 },
     ],
@@ -59,7 +64,8 @@ export const sections_LG: PresetSection[] = [
     entries: [
       { buildingId: "secondary_workshop", type: "upgrade", era: "LG", level: 2, qty: 1 },
       { buildingId: "tertiary_workshop",  type: "upgrade", era: "LG", level: 2, qty: 1 },
-      { buildingId: "primary_workshop",   type: "upgrade", era: "LG", level: 2, qty: 4 },
+      { buildingId: "primary_workshop",   type: "construction", era: "LG", level: 2, qty: 1 },
+      { buildingId: "primary_workshop",   type: "upgrade",      era: "LG", level: 2, qty: 3 },
     ],
   },
   // Harbor
@@ -79,7 +85,7 @@ export const sections_LG: PresetSection[] = [
     category: "harbor",
     entries: [
       { buildingId: "shipyard",         type: "construction", era: "LG", level: 2, qty: 4 },
-      { buildingId: "shipyard",         type: "upgrade",      era: "LG", level: 2, qty: 9 },
+      { buildingId: "shipyard",         type: "upgrade",      era: "LG", level: 2, qty: 10 },
     ],
   },
   {
