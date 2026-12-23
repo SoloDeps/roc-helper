@@ -311,7 +311,8 @@ export default function CampaignPage() {
     selectEra(nextEraId ?? "");
   };
 
-  const eraOptions = availableEras.map((era) => ({
+  // Ère la plus récente en premier.
+  const eraOptions = [...availableEras].reverse().map((era) => ({
     value: era.id,
     label: era.name,
   }));

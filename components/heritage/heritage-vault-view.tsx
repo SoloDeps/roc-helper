@@ -144,14 +144,15 @@ const HERITAGE_VAULT_MIN_ERA_INDEX = HERITAGE_ERAS.findIndex(
   (era) => era.abbr === HERITAGE_VAULT_MIN_ERA,
 );
 
-const ERA_OPTIONS = HERITAGE_ERAS.filter((_, index) => index >= HERITAGE_VAULT_MIN_ERA_INDEX).map(
-  (era) => ({ value: era.abbr, label: era.name }),
-);
+// Ère la plus récente en premier.
+const ERA_OPTIONS = HERITAGE_ERAS.filter((_, index) => index >= HERITAGE_VAULT_MIN_ERA_INDEX)
+  .reverse()
+  .map((era) => ({ value: era.abbr, label: era.name }));
 
 // Dernière ère du jeu par défaut : sans historique sauvegardé, un joueur qui
 // débloque le Heritage Vault (dès Byzantine) est très probablement bien
 // au-delà — remonter à Byzantine à chaque première visite n'a pas de sens.
-const HERITAGE_VAULT_DEFAULT_ERA: EraCode = ERA_OPTIONS[ERA_OPTIONS.length - 1].value;
+const HERITAGE_VAULT_DEFAULT_ERA: EraCode = ERA_OPTIONS[0].value;
 
 // `HERITAGE_KEEPER_MAX_REPUTATION_LEVEL` vit dans `resolvers/heritage.ts` —
 // partagée avec l'onglet Keeper Offers, qui a son propre sélecteur de rang.

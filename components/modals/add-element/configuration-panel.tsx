@@ -44,7 +44,8 @@ const EraSelector = memo<EraSelectorProps>(
     // Don't show selector if only one era available
     if (availableEras.length <= 1) return null;
 
-    const options = availableEras.map((eraAbbr) => {
+    // Ère la plus récente en premier.
+    const options = [...availableEras].reverse().map((eraAbbr) => {
       const era = ERAS.find((e) => e.abbr === eraAbbr);
       return {
         value: eraAbbr,
