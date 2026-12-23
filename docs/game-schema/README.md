@@ -29,6 +29,7 @@ et sert d'entrée en matière. Le point W2 du §5 ci-dessous est résolu en cons
 | [`05-wonders-reliques-heritage.md`](05-wonders-reliques-heritage.md) | Wonders, Reliques, HeritageVault | 6 | 105 | 2,15 Mo |
 | [`06-unites-stats.md`](06-unites-stats.md) | Unités : statistiques et types (hors combat) | 2 | 262 | 0,54 Mo |
 | [`07-commerce.md`](07-commerce.md) | Commerce (Trading Culture) | 6 | 73 | 0,10 Mo |
+| [`ere-hanseatique.md`](ere-hanseatique.md) | Ère hanséatique : formules préparées, état et inconnues | — | — | — |
 | [`heritage-vault-data-reference.md`](heritage-vault-data-reference.md) | **Heritage Vault** — référence de données du domaine extrait | 1 (+6 rattachés) | 13 (+126) | — |
 | [`_references-hors-scope.md`](_references-hors-scope.md) | Audit des références sortant du périmètre | — | — | — |
 | **Total périmètre** | | **34** | **5 829** | **10,33 Mo** |

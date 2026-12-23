@@ -206,7 +206,7 @@ export function generateLuxuryLevels(
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Pattern C — 1 niveau par ère, level = era_index (pas ×3)
-// little/compact/moderate/large/luxurious culture site
+// little/compact/moderate/large/luxurious culture site, casernes
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface CultureLevelConfig {
@@ -221,7 +221,10 @@ export interface CultureLevelConfig {
     coins?: (level: number) => number;
     food?: (level: number) => number;
     gems?: number;
+    /** Montant de chacun des 3 biens, payés en biens de l'ère précédente. */
+    previousEraGoods?: number;
   };
+  eraGoodsMap?: EraGoodsMap;
 }
 
 export function generateCultureLevels(
@@ -261,6 +264,11 @@ export function generateCultureLevels(
         food: config.upgrade.food(level),
       }),
       ...(config.upgrade.gems !== undefined && { gems: config.upgrade.gems }),
+      ...(config.upgrade.previousEraGoods !== undefined && {
+        goods: getGoods(getPrevEra(currentEra), config.eraGoodsMap).map(
+          (resource) => ({ amount: config.upgrade.previousEraGoods!, resource }),
+        ),
+      }),
     };
 
     levels.push({

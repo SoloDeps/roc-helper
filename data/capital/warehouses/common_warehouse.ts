@@ -92,5 +92,28 @@ export const commonWarehouse: BuildingData = {
         ],
       },
     },
+    // HE — formules `Lua_Building_DynamicHarbor_*` (docs/game-schema/ere-hanseatique.md §3).
+    // ⚠️ Niveau 4 : coût de la montée 3 → 4 non déclaré — niveau présent pour
+    // être sélectionnable, sans coût.
+    {
+      level: 4,
+      era: "HE",
+      max_qty: 13,
+      upgrade: {},
+    },
+    {
+      level: 5,
+      era: "HE",
+      max_qty: 13,
+      upgrade: {
+        goods: [
+          { amount: 1000, resource: "primary_he" },
+          { amount: 1000, resource: "secondary_he" },
+          { amount: 1000, resource: "tertiary_he" },
+          { amount: 5000, resource: "wheat" },
+          { amount: 5000, resource: "pomegranate" },
+        ],
+      },
+    },
   ],
 };

@@ -78,5 +78,22 @@ export const shipyards: BuildingData = {
         ],
       },
     },
+    // HE — formules `Lua_Building_DynamicHarbor_*` (docs/game-schema/ere-hanseatique.md §3).
+    // Estimation : formule évaluée en e = 2 (elle redonne l'upgrade 1 → 2 statique
+    // en e = 1), biens de l'ère précédente comme toutes les transitions statiques.
+    // Les biens de culture éventuels de la transition ne sont pas déclarés.
+    {
+      level: 3,
+      era: "HE",
+      max_qty: 14,
+      upgrade: {
+        aspers: 120000,
+        goods: [
+          { amount: 1500, resource: "primary_lg" },
+          { amount: 1500, resource: "secondary_lg" },
+          { amount: 1500, resource: "tertiary_lg" },
+        ],
+      },
+    },
   ],
 };

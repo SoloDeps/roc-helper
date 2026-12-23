@@ -1,0 +1,111 @@
+// L'ère hanséatique (HE) entre dans l'application sans drapeau : ce que le game
+// design déclare déjà (formules Lua des bâtiments dynamiques) est calculé, le
+// reste (biens d'ateliers HE, coûts de transition statiques) reste absent.
+import { describe, expect, it } from "vitest";
+import { ERA_ORDER, ERA_GOODS, getEraForLevel } from "@/data/config";
+import { smallHome } from "@/data/capital/homes/small_home";
+import { littleCultureSite } from "@/data/capital/cultural_sites/little";
+import { infantryBarracks } from "@/data/capital/barracks/infantry_barracks";
+import { rangedBarracks } from "@/data/capital/barracks/ranged_barracks";
+import { cavalryBarracks } from "@/data/capital/barracks/calvary_barracks";
+import { heavyInfantryBarracks } from "@/data/capital/barracks/heavy_infantry_barracks";
+import { siegeBarracks } from "@/data/capital/barracks/siege_barracks";
+import { jewelerWorkshop } from "@/data/capital/workshops/jeweler";
+import { alchemistWorkshop } from "@/data/capital/workshops/alchemist";
+import { glassblowerWorkshop } from "@/data/capital/workshops/glassblower";
+import { workshopGroupIndex, workshopMaxQty } from "@/resolvers/workshops";
+import type { BuildingData } from "@/types/shared";
+
+const niveau = (b: BuildingData, level: number) => b.levels.find((l) => l.level === level);
+
+describe("ère hanséatique", () => {
+  it("suit LG dans l'ordre des ères, avec ses 3 rangs de biens", () => {
+    expect(ERA_ORDER.slice(-2)).toEqual(["LG", "HE"]);
+    expect(ERA_GOODS.HE).toEqual(["primary_he", "secondary_he", "tertiary_he"]);
+    expect([43, 44, 45].map(getEraForLevel)).toEqual(["HE", "HE", "HE"]);
+  });
+});
+
+describe("maisons — `Lua_Building_City_SmallHome_*`", () => {
+  // `LevelUp_GoodCost_1` : `entityLevel % 3` → 1 : 1600, 2 : 600, 0 : 700,
+  // évalué au niveau de départ, dont l'ère donne celle des biens ; `OffsetModulo_1`
+  // la recule d'une ère à `% 3 == 1`. Soit 2 montées en biens de l'ère précédente, puis 1.
+  // Relevé en jeu le 2026-10-26 : niv. 41 = 335 K · 670 K · 1 600 biens EG,
+  // niv. 42 = 350 K · 700 K · 600 biens LG.
+  it("upgrade : biens selon la formule courante, coins/food au niveau de départ", () => {
+    const attendu = [
+      [41, 335_000, 670_000, 1_600, "primary_eg"],
+      [42, 350_000, 700_000, 600, "primary_lg"],
+      [43, 365_000, 730_000, 700, "primary_lg"],
+      [44, 380_000, 760_000, 1_600, "primary_lg"],
+      [45, 395_000, 790_000, 600, "primary_he"],
+    ] as const;
+    for (const [level, coins, food, amount, resource] of attendu) {
+      const upgrade = niveau(smallHome, level)?.upgrade;
+      expect(upgrade?.coins, `niv. ${level}`).toBe(coins);
+      expect(upgrade?.food, `niv. ${level}`).toBe(food);
+      expect(upgrade?.goods?.[0], `niv. ${level}`).toEqual({ amount, resource });
+    }
+  });
+
+  it("construction HE évaluée au niveau construit", () => {
+    expect(niveau(smallHome, 43)?.construction).toMatchObject({ coins: 4_300_000, food: 9_460_000 });
+    expect(niveau(smallHome, 43)?.construction?.goods?.[0]).toEqual({ amount: 2_500, resource: "primary_lg" });
+  });
+});
+
+describe("sites culturels — niveau 15", () => {
+  it("construction en 15, upgrade en 14", () => {
+    const l15 = niveau(littleCultureSite, 15);
+    expect(l15?.era).toBe("HE");
+    expect(l15?.construction).toEqual({ coins: 5_000_000, food: 2_900_000 });
+    expect(l15?.upgrade).toEqual({ coins: 850_000, food: 438_000 });
+  });
+});
+
+describe("casernes — `Lua_Building_City_*Barracks_*`", () => {
+  const casernes = [
+    [infantryBarracks, 2, [72_000_000, 40_000_000], [11_900_000, 6_600_000], 6_800],
+    [rangedBarracks, 1, [84_000_000, 52_000_000], [15_400_000, 7_400_000], 7_400],
+    [cavalryBarracks, 1, [95_000_000, 56_000_000], [16_400_000, 9_500_000], 8_800],
+    [heavyInfantryBarracks, 1, [118_000_000, 67_000_000], [20_100_000, 13_800_000], 10_000],
+    [siegeBarracks, 1, [148_000_000, 92_000_000], [24_000_000, 15_200_000], 12_400],
+  ] as const;
+
+  for (const [caserne, maxQty, [cCoins, cFood], [uCoins, uFood], biens] of casernes) {
+    it(`${caserne.name} : niveau 15 en HE, biens LG estimés`, () => {
+      expect(niveau(caserne, 15)).toEqual({
+        level: 15,
+        era: "HE",
+        max_qty: maxQty,
+        construction: { coins: cCoins, food: cFood },
+        upgrade: {
+          coins: uCoins,
+          food: uFood,
+          goods: ["primary_lg", "secondary_lg", "tertiary_lg"].map((resource) => ({ amount: biens, resource })),
+        },
+      });
+    });
+  }
+});
+
+describe("ateliers — niveau 3 HE estimé", () => {
+  it("HE rejoint le groupe Jeweler / Alchemist / Glassblower", () => {
+    expect(workshopGroupIndex("HE")).toBe(workshopGroupIndex("LG"));
+    expect([0, 1, 2].map((i) => workshopMaxQty("HE", i))).toEqual([4, 1, 1]);
+  });
+
+  for (const atelier of [jewelerWorkshop, alchemistWorkshop, glassblowerWorkshop]) {
+    it(`${atelier.name} : niveau 3 en HE, biens LG estimés`, () => {
+      const lg = (amount: number) =>
+        ["primary_lg", "secondary_lg", "tertiary_lg"].map((resource) => ({ amount, resource }));
+      expect(niveau(atelier, 3)).toEqual({
+        level: 3,
+        era: "HE",
+        max_qty: 3,
+        construction: { coins: 60_000_000, food: 40_000_000, goods: lg(5_500) },
+        upgrade: { coins: 13_000_000, food: 8_000_000, goods: lg(3_000) },
+      });
+    });
+  }
+});

@@ -224,12 +224,14 @@ export function hasCompleteWorkshopRanking(
  *
  * `getItemIconLocal` envoie toute clé vers `/images/goods/<clé>.webp` — juste
  * pour un bien, faux pour ce qui n'en est pas un et vit dans un dossier dédié.
- * Deux cas dans le projet, et aucun ne se devine depuis la clé (ni le dossier,
+ * Trois cas dans le projet, et aucun ne se devine depuis la clé (ni le dossier,
  * ni le préfixe `icon_` que la clé ne porte pas) :
  *  - `chest_puzzlepieces` : un COFFRE, versé par les régions de campagne
  *    (`data/campaigns/*`), rangé avec tous les autres coffres ;
  *  - `negotiation_wildcard` : un objet d'inventaire, versé par le coffre
- *    World Fair du Heritage Vault.
+ *    World Fair du Heritage Vault ;
+ *  - `trading_culture_balticnations` : le jeu verse le même fragment de carte
+ *    maritime (« Sea Map Enlargement ») que pour la culture ottomane.
  *
  * Cette table ne liste QUE ces écarts — jamais une ressource que
  * `/images/goods/` sert déjà correctement.
@@ -237,6 +239,7 @@ export function hasCompleteWorkshopRanking(
 const RESOURCE_ICON_OVERRIDES: Record<string, string> = {
   chest_puzzlepieces: "/images/chests/icon_chest_puzzlepieces.webp",
   negotiation_wildcard: "/images/inventory/icon_negotiation_wildcard.webp",
+  trading_culture_balticnations: "/images/goods/trading_culture_ottomanempire.webp",
 };
 
 export function getItemIconLocal(type: string): string {

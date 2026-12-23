@@ -26,5 +26,19 @@ export const luxuriousSeafarerHouse: BuildingData = {
         gems: 710,
       },
     },
+    // HE — formules `Lua_Building_DynamicHarbor_*` (docs/game-schema/ere-hanseatique.md §3).
+    // Gemmes : `PremiumHome_Construction_PremiumCost_1` en e = 5 (EG = 3, LG = 4),
+    // upgrade = écart avec la construction LG, comme en LG. Estimation.
+    {
+      level: 5,
+      era: "HE",
+      max_qty: 2,
+      construction: {
+        gems: 2210,
+      },
+      upgrade: {
+        gems: 710,
+      },
+    },
   ],
 };

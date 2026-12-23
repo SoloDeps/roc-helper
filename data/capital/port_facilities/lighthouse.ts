@@ -29,5 +29,20 @@ export const lighthouse: BuildingData = {
         ],
       },
     },
+    // HE — formules `Lua_Building_DynamicHarbor_*` (docs/game-schema/ere-hanseatique.md §3).
+    // Estimation : formule évaluée en e = 1, biens de l'ère précédente. Le bien
+    // de culture `offset -1` #2 (10 000) n'est pas identifié, donc absent.
+    {
+      level: 2,
+      era: "HE",
+      max_qty: 5,
+      upgrade: {
+        goods: [
+          { amount: 1000, resource: "primary_lg" },
+          { amount: 1000, resource: "secondary_lg" },
+          { amount: 1000, resource: "tertiary_lg" },
+        ],
+      },
+    },
   ],
 };

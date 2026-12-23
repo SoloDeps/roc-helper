@@ -130,5 +130,31 @@ export const seafarerHouse: BuildingData = {
         ],
       },
     },
+    // HE — formules `Lua_Building_DynamicHarbor_*` (docs/game-schema/ere-hanseatique.md §3).
+    // ⚠️ Niveau 5 : seule la nourriture (`50 000 × 4`) est connue ; les biens de
+    // la montée 4 → 5 et la construction HE ne sont pas encore déclarés.
+    {
+      level: 5,
+      era: "HE",
+      max_qty: 20,
+      upgrade: {
+        food: 200000,
+      },
+    },
+    {
+      level: 6,
+      era: "HE",
+      max_qty: 20,
+      upgrade: {
+        food: 250000,
+        goods: [
+          { amount: 850, resource: "primary_he" },
+          { amount: 850, resource: "secondary_he" },
+          { amount: 850, resource: "tertiary_he" },
+          { amount: 2000, resource: "wheat" },
+          { amount: 2000, resource: "pomegranate" },
+        ],
+      },
+    },
   ],
 };

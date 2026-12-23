@@ -41,15 +41,13 @@ import { buildingsAbbr } from "@/lib/constants";
 const ModalHeader = memo(() => {
   const currentStep = useCurrentStep();
   const path = useNavigationPath();
-  const { closeModal, goBack, directTechnologyMode, presetSelection } =
+  const { closeModal, goBack, directEraMode, presetSelection } =
     useAddElementStore();
 
   const isTechPath = path.categoryId === "technology";
-  const isCampaignPath = path.categoryId === "campaign";
   const showBack =
     currentStep !== "category" &&
-    !(directTechnologyMode && isTechPath && currentStep === "element") &&
-    !(isCampaignPath && currentStep === "element");
+    !(directEraMode && currentStep === "element");
 
   const getHeaderTitle = useCallback(() => {
     if (currentStep === "preset_era") return "Quick Preset";
@@ -68,7 +66,7 @@ const ModalHeader = memo(() => {
       currentItemId = path.elementId;
     }
 
-    if (directTechnologyMode && isTechPath && currentStep === "element") {
+    if (directEraMode && isTechPath && currentStep === "element") {
       return "Add New Era";
     }
 
@@ -82,7 +80,7 @@ const ModalHeader = memo(() => {
     }
 
     return "Add Element";
-  }, [currentStep, path, directTechnologyMode, isTechPath, presetSelection]);
+  }, [currentStep, path, directEraMode, isTechPath, presetSelection]);
 
   const title = useMemo(() => getHeaderTitle(), [getHeaderTitle]);
 

@@ -29,20 +29,17 @@ export interface EraDefinition {
   gameDesignAge: string;
   /** Libellé affiché, ex. "Late Gothic Era" */
   name: string;
-  /**
-   * L'ère est-elle sortie en production ? `true` par défaut.
-   *
-   * ⚠️ MÊME GARDE-FOU QUE LE JEU : le game design déclare une ère avant sa
-   * sortie et la laisse désactivée. On fait pareil — une ère `released: false`
-   * est connue du projet (types, formules, données préparées) mais ABSENTE de
-   * `ERAS` et `ERA_ORDER`, donc de tous les sélecteurs, pages et calculs. La
-   * faire sortir = passer ce drapeau à `true`, rien d'autre.
-   */
-  released?: boolean;
 }
 
-/** Toutes les ères connues, sorties ou non — n'est lu que par `ERAS` et les outils de préparation. */
-export const ALL_ERAS: EraDefinition[] = [
+/**
+ * Les ères de l'application — la source de vérité de tout le projet.
+ *
+ * ⚠️ Pas de drapeau « sortie / pas sortie » : une ère annoncée entre ici et se
+ * remplit au fur et à mesure que le game design la déclare. Les données qu'il
+ * ne déclare pas encore (biens d'ateliers, max_qty, coûts de transition…)
+ * restent absentes plutôt qu'inventées.
+ */
+export const ERAS: EraDefinition[] = [
   {
     abbr: "SA",
     gameDesignAge: "StoneAge",
@@ -132,12 +129,8 @@ export const ALL_ERAS: EraDefinition[] = [
     gameDesignAge: "HanseaticEra",
     id: "hanseatic_era",
     name: "Hanseatic Era",
-    released: false,
   },
 ];
-
-/** Les ères SORTIES — la source de vérité de toute l'application. */
-export const ERAS: EraDefinition[] = ALL_ERAS.filter((era) => era.released !== false);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MAX QTY PAR BÂTIMENT ET PAR ÈRE — SOURCE DE VÉRITÉ UNIQUE
@@ -177,7 +170,7 @@ export const DEFAULT_MAX_QTY = 40;
  *
  * Groupe 0 (BA→RE) : Tailor / Stone Mason / Artisan
  * Groupe 1 (BE→HM) : Scribe / Carpenter / Spice Merchant
- * Groupe 2 (EG→LG) : Jeweler / Alchemist / Glassblower
+ * Groupe 2 (EG→HE) : Jeweler / Alchemist / Glassblower
  */
 export const WORKSHOP_MAX_QTY: Partial<
   Record<EraCode, [number, number, number]>
@@ -198,6 +191,7 @@ export const WORKSHOP_MAX_QTY: Partial<
   // Groupe 2
   EG: [3, 1, 1],
   LG: [4, 1, 1],
+  HE: [4, 1, 1], // estimation : reprise de LG, à relever en jeu
 } as const;
 
 export interface MaxQtyPerBuilding {
@@ -215,6 +209,12 @@ export interface MaxQtyPerBuilding {
   moderate_culture_site: number;
   large_culture_site: number;
   luxurious_culture_site: number;
+  // barracks
+  infantry_barracks: number;
+  ranged_barracks: number;
+  cavalry_barracks: number;
+  heavy_infantry_barracks: number;
+  siege_barracks: number;
   // workshops (à compléter)
   // shipyards  (à compléter)
 }
@@ -234,6 +234,11 @@ export const MAX_QTY_BY_ERA: Partial<Record<PostLGEra, MaxQtyPerBuilding>> = {
     moderate_culture_site: 7,
     large_culture_site: 1,
     luxurious_culture_site: 8,
+    infantry_barracks: 2,
+    ranged_barracks: 1,
+    cavalry_barracks: 1,
+    heavy_infantry_barracks: 1,
+    siege_barracks: 1,
   },
   // HE : à renseigner à l'approche de la sortie (aucune valeur dans le game design).
 };
@@ -292,6 +297,7 @@ export const ERA_GOODS: EraGoodsMap = {
   HM: ["primary_hm", "secondary_hm", "tertiary_hm"],
   EG: ["primary_eg", "secondary_eg", "tertiary_eg"],
   LG: ["primary_lg", "secondary_lg", "tertiary_lg"],
+  HE: ["primary_he", "secondary_he", "tertiary_he"],
   // Ajouter les prochaines ères ici
 };
 

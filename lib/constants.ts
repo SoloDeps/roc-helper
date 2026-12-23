@@ -38,7 +38,7 @@ export const eraColors: Record<EraAbbr, string> = {
   HM: "232, 149, 47",
   EG: "93, 194, 152",
   LG: "90, 152, 189",
-  HE: "104, 109, 196", // pas encore sortie (cf. `released` dans data/config.ts)
+  HE: "104, 109, 196",
 };
 
 export const alliedCityColors: Record<alliedCity, string> = {
@@ -83,9 +83,10 @@ export const buildingsAbbr = [
     abbreviations: ["BE", "AF", "FA", "IE", "KS", "HM"],
   },
   {
-    title: "Early Gothic Era ~ Late Gothic Era",
+    title: "Early Gothic Era ~ Hanseatic Era",
     buildings: ["Jeweler", "Alchemist", "Glassblower"],
-    abbreviations: ["EG", "LG"],
+    // HE : rattachement confirmé par la loca (`Building_HanseaticEra_Workshop_*`).
+    abbreviations: ["EG", "LG", "HE"],
   },
 ];
 
@@ -106,6 +107,7 @@ export const WORKSHOP_ERAS: EraAbbr[] = [
   "HM",
   "EG",
   "LG",
+  "HE",
 ] as const;
 //   default: "/images/thumb/3/36/images/goods.png/32px-Goods.png",
 //   coins: "/images/thumb/Coin.png/32px-Coin.png",
@@ -376,8 +378,25 @@ export const goodsUrlByEra: Record<
       url: "/images/thumb/e/e2/Stained_Glass.png/32px-Stained_Glass.png",
     },
   },
-  // Pas encore sortie : les biens des ateliers se renseigneront à la sortie.
-  HE: {},
+  // Clés et libellés lus dans la loca (1.154.2) ; les biens eux-mêmes ne sont
+  // pas encore déclarés. ⚠️ Icônes PROVISOIRES : copies de `default.webp`.
+  HE: {
+    jeweler: {
+      key: "cloisonne_ornaments",
+      name: "Cloisonné Ornaments",
+      url: "/images/thumb/Cloisonne_Ornaments.png/32px-Cloisonne_Ornaments.png",
+    },
+    alchemist: {
+      key: "black_powder",
+      name: "Black Powder",
+      url: "/images/thumb/Black_Powder.png/32px-Black_Powder.png",
+    },
+    glassblower: {
+      key: "clear_glass",
+      name: "Clear Glass",
+      url: "/images/thumb/Clear_Glass.png/32px-Clear_Glass.png",
+    },
+  },
 } as const;
 
 // ========================================

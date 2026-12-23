@@ -52,7 +52,7 @@ import { EraCode } from "@/types/shared";
 import { CATALOG } from "@/lib/catalog";
 import { getCampaignsByEra } from "@/data/campaigns/campaigns-registry";
 import { ERAS } from "@/lib/catalog";
-import { WORKSHOP_ERAS, type EraAbbr } from "@/lib/constants";
+import { type EraAbbr } from "@/lib/constants";
 // import type { TechnoEntity } from "@/lib/db/schema";
 import type { HydratedTechno } from "@/lib/db/data-hydration";
 
@@ -254,10 +254,11 @@ export function ItemList() {
       groups.get(groupKey)!.push(building);
     });
     groups.forEach((buildings) => {
-      // Trier par ère selon WORKSHOP_ERAS puis par level
+      // Trier par ère selon ERA_ORDER (toutes les ères, y compris celles sans
+      // atelier déclaré comme HE) puis par level
       buildings.sort((a, b) => {
-        const eraA = WORKSHOP_ERAS.indexOf(a.era as EraAbbr);
-        const eraB = WORKSHOP_ERAS.indexOf(b.era as EraAbbr);
+        const eraA = ERA_ORDER.indexOf(a.era as EraAbbr);
+        const eraB = ERA_ORDER.indexOf(b.era as EraAbbr);
         if (eraA !== eraB) return eraA - eraB;
         return a.level - b.level;
       });
@@ -318,11 +319,11 @@ export function ItemList() {
         const subOrderB = SUBCATEGORY_ORDER.get(subKeyB) ?? 999;
         if (subOrderA !== subOrderB) return subOrderA - subOrderB;
 
-        // Trier par la plus petite ère du groupe selon WORKSHOP_ERAS
+        // Trier par la plus petite ère du groupe selon ERA_ORDER
         const minEra = (buildings: typeof filteredBuildings) =>
           Math.min(
             ...buildings
-              .map((b) => WORKSHOP_ERAS.indexOf(b.era as EraAbbr))
+              .map((b) => ERA_ORDER.indexOf(b.era as EraAbbr))
               .filter((i) => i >= 0),
           );
         const eraA = minEra(bA);

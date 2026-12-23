@@ -1,4 +1,29 @@
 import { BuildingData } from "@/types/shared";
+import { generateCultureLevels } from "@/data/generateDynamicLevels";
+
+// Niveaux 15+ (HE) : formules `Lua_Building_City_InfantryBarracks_*` du game design, qui
+// redonnent exactement les niveaux 13 et 14 saisis à la main.
+// ⚠️ Biens d'upgrade : ESTIMATION. Le seul montant déclaré (6800 ×3, table
+// `Dac_Building_DynamicAge_*Barracks_LevelUpCosts`) vaut à partir de la montée
+// 15 → 16 ; il est repris pour 14 → 15, en biens de l'ère précédente comme les
+// montées d'ère statiques. À corriger sur relevé en jeu.
+// Biens de construction HE : non déclarés, absents.
+export const infantryBarracksDynamic = generateCultureLevels(
+  {
+    buildingId: "infantry_barracks",
+    defaultMaxQty: 2,
+    construction: {
+      coins: (l) => l * 11000000 - 93000000,
+      food: (l) => l * 6000000 - 50000000,
+    },
+    upgrade: {
+      coins: (l) => (l - 1) * 1200000 - 4900000,
+      food: (l) => (l - 1) * 700000 - 3200000,
+      previousEraGoods: 6800,
+    },
+  },
+  15,
+);
 
 export const infantryBarracks: BuildingData = {
   id: "capital-infantry-barracks",
@@ -521,5 +546,7 @@ export const infantryBarracks: BuildingData = {
         ],
       },
     },
+
+    ...infantryBarracksDynamic,
   ],
 };

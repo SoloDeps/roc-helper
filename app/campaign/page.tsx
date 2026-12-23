@@ -259,7 +259,8 @@ function CampaignTreeSkeleton({
 export default function CampaignPage() {
   const selectedEraId = useSelectedCampaignEraId();
   const selectEra = useSelectCampaignEra();
-  const { openModal, selectCategory } = useAddElementStore();
+  const { openModal, selectCategory, setDirectEraMode } =
+    useAddElementStore();
   const isMobile = useMediaQuery("(max-width: 767px)");
   const [infoPanelOpen, setInfoPanelOpen] = useState(true);
 
@@ -301,6 +302,7 @@ export default function CampaignPage() {
   }, [campaignsInDB]);
 
   const handleAddNewEra = () => {
+    setDirectEraMode(true);
     selectCategory("campaign");
     openModal();
   };

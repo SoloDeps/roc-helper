@@ -525,7 +525,7 @@ function TechTreeSkeleton({
 export default function TechnologiesPage() {
   const selectedEraId = useSelectedEraId();
   const selectEra = useSelectEra();
-  const { openModal, selectCategory, setDirectTechnologyMode } =
+  const { openModal, selectCategory, setDirectEraMode } =
     useAddElementStore();
   const isMobile = useMediaQuery("(max-width: 767px)");
   const [statsOpen, setStatsOpen] = useState(false);
@@ -574,7 +574,7 @@ export default function TechnologiesPage() {
   }, [selectedEraTechnologies, technosInDB]);
 
   const handleAddNewEra = () => {
-    setDirectTechnologyMode(true);
+    setDirectEraMode(true);
     selectCategory("technology");
     openModal();
   };

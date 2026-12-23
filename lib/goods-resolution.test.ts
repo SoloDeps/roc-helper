@@ -23,6 +23,7 @@ import {
   goodsUrlByEra,
   makePriorityKey,
   PRIORITY_TYPES,
+  WORKSHOP_ERAS,
   type EraAbbr,
   type PriorityType,
 } from "@/lib/constants";
@@ -51,7 +52,9 @@ function selectionsFor(rankIndex: number): string[][] {
 }
 
 const RANKINGS = permutations([0, 1, 2]).map((_, i) => i); // 0..5
-const ERAS_WITH_GOODS = eras.filter((era) => era.abbr !== "SA");
+// Les ères dont le game design déclare les ateliers — ni SA (aucun bien), ni
+// une ère annoncée dont les ateliers ne sont pas encore déclarés (HE).
+const ERAS_WITH_GOODS = eras.filter((era) => WORKSHOP_ERAS.includes(era.abbr));
 
 describe("référentiel goodsUrlByEra", () => {
   // Régression directe du doublon SA/BA.
@@ -98,6 +101,7 @@ describe("référentiel goodsUrlByEra", () => {
       }
     }
     expect(divergent.sort()).toEqual([
+      "cloisonne_ornaments ≠ cloisonn_ornaments",
       "elixier ≠ elixirs",
       "embellishment ≠ embellishments",
       "secretary ≠ secretary_desk",

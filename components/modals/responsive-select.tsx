@@ -169,24 +169,26 @@ export function ResponsiveSelect({
         >
           <SelectTrigger
             className={cn(
-              "w-full font-medium text-sm capitalize",
+              // min-w-0 + chevron non compressible : un libellé long se
+              // tronque (…) au lieu de pousser l'icône hors du bouton.
+              "w-full min-w-0 font-medium text-sm capitalize [&>svg]:shrink-0",
               readOnly && "cursor-default",
               selectClassName,
             )}
             onClick={readOnly ? (e) => e.preventDefault() : undefined}
           >
             {selectedOption ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 {selectedOption.imageUrl && (
                   <Image
                     src={selectedOption.imageUrl}
                     alt={selectedOption.value}
-                    className="size-5 object-contain brightness-110"
+                    className="size-5 shrink-0 object-contain brightness-110"
                     width={20}
                     height={20}
                   />
                 )}
-                <span>{selectedOption.label}</span>
+                <span className="truncate">{selectedOption.label}</span>
               </div>
             ) : (
               <span className="text-muted-foreground">{placeholder}</span>

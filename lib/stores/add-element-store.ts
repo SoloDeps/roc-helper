@@ -67,7 +67,8 @@ export interface ElementConfig {
 interface AddElementState {
   isOpen: boolean;
   currentStep: FlowStep;
-  directTechnologyMode: boolean;
+  /** Modale ouverte directement sur les ères (pages Technologies et Campaign) : pas de retour. */
+  directEraMode: boolean;
   path: NavigationPath;
   config: ElementConfig;
   ottomanSelection: OttomanSelection;
@@ -79,7 +80,7 @@ interface AddElementState {
   openModal: () => void;
   closeModal: () => void;
   resetFlow: () => void;
-  setDirectTechnologyMode: (enabled: boolean) => void;
+  setDirectEraMode: (enabled: boolean) => void;
 
   selectCategory: (categoryId: string) => void;
   selectSubcategory: (subcategoryId: string) => void;
@@ -160,7 +161,7 @@ export const useAddElementStore = create<AddElementState>()(
       (set, get) => ({
         isOpen: false,
         currentStep: "category",
-        directTechnologyMode: false,
+        directEraMode: false,
         path: {},
         config: DEFAULT_CONFIG,
         ottomanSelection: {
@@ -182,7 +183,7 @@ export const useAddElementStore = create<AddElementState>()(
         resetFlow: () => {
           set({
             currentStep: "category",
-            directTechnologyMode: false,
+            directEraMode: false,
             path: {},
             config: DEFAULT_CONFIG,
             ottomanSelection: {
@@ -194,8 +195,8 @@ export const useAddElementStore = create<AddElementState>()(
           });
         },
 
-        setDirectTechnologyMode: (enabled) => {
-          set({ directTechnologyMode: enabled });
+        setDirectEraMode: (enabled) => {
+          set({ directEraMode: enabled });
         },
 
         isTechnologyPath: () => {
