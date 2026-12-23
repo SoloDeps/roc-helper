@@ -350,7 +350,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade Village Silver Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_silver_upkey.webp",
+          path: "/images/goods/baltic_trade_village_silver_upkey.webp",
         },
       },
       {
@@ -399,7 +399,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade Village Silver Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_silver_upkey.webp",
+          path: "/images/goods/baltic_trade_village_silver_upkey.webp",
         },
       },
       {
@@ -440,7 +440,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Silver Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_silver_upkey.webp",
+          path: "/images/goods/baltic_trade_village_silver_upkey.webp",
         },
       },
       {
@@ -592,7 +592,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade Village Gold Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_gold_upkey.webp",
+          path: "/images/goods/baltic_trade_village_gold_upkey.webp",
         },
       },
       {
@@ -721,7 +721,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Silver Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_silver_upkey.webp",
+          path: "/images/goods/baltic_trade_city_silver_upkey.webp",
         },
       },
       {
@@ -762,7 +762,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Silver Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_silver_upkey.webp",
+          path: "/images/goods/baltic_trade_village_silver_upkey.webp",
         },
       },
       {
@@ -872,7 +872,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Silver Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_silver_upkey.webp",
+          path: "/images/goods/baltic_trade_city_silver_upkey.webp",
         },
       },
       {
@@ -949,7 +949,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade Village Gold Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_gold_upkey.webp",
+          path: "/images/goods/baltic_trade_village_gold_upkey.webp",
         },
       },
       {
@@ -995,7 +995,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Gold Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_gold_upkey.webp",
+          path: "/images/goods/baltic_trade_village_gold_upkey.webp",
         },
       },
       {
@@ -1115,7 +1115,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Gold Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_gold_upkey.webp",
+          path: "/images/goods/baltic_trade_city_gold_upkey.webp",
         },
       },
       {
@@ -1161,7 +1161,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Platinum Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_platinum_upkey.webp",
+          path: "/images/goods/baltic_trade_village_platinum_upkey.webp",
         },
       },
       {
@@ -1275,7 +1275,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Gold Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_gold_upkey.webp",
+          path: "/images/goods/baltic_trade_city_gold_upkey.webp",
         },
       },
       {
@@ -1316,7 +1316,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Gold Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_gold_upkey.webp",
+          path: "/images/goods/baltic_trade_village_gold_upkey.webp",
         },
       },
       {
@@ -1324,7 +1324,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Platinum Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_platinum_upkey.webp",
+          path: "/images/goods/baltic_trade_city_platinum_upkey.webp",
         },
       },
       {
@@ -1434,7 +1434,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Platinum Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_platinum_upkey.webp",
+          path: "/images/goods/baltic_trade_village_platinum_upkey.webp",
         },
       },
       {
@@ -1442,7 +1442,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Platinum Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_platinum_upkey.webp",
+          path: "/images/goods/baltic_trade_city_platinum_upkey.webp",
         },
       },
       {
@@ -1519,7 +1519,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Diamond Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_diamond_upkey.webp",
+          path: "/images/goods/baltic_trade_village_diamond_upkey.webp",
         },
       },
       {
@@ -1565,7 +1565,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Diamond Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_diamond_upkey.webp",
+          path: "/images/goods/baltic_trade_city_diamond_upkey.webp",
         },
       },
       {
@@ -1573,7 +1573,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 4 Trade Village Platinum Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_platinum_upkey.webp",
+          path: "/images/goods/baltic_trade_village_platinum_upkey.webp",
         },
       },
       {
@@ -1683,7 +1683,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 4 Trade Village Diamond Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_diamond_upkey.webp",
+          path: "/images/goods/baltic_trade_village_diamond_upkey.webp",
         },
       },
       {
@@ -1765,7 +1765,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 2 Trade City Diamond Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_city_diamond_upkey.webp",
+          path: "/images/goods/baltic_trade_city_diamond_upkey.webp",
         },
       },
       {
@@ -1773,7 +1773,7 @@ export const technos_HE: TechnoData[] = [
         desc: "Gives you 3 Trade Village Diamond Upgrade Keys",
         img: {
           kind: "local",
-          path: "/images/goods/trade_village_diamond_upkey.webp",
+          path: "/images/goods/baltic_trade_village_diamond_upkey.webp",
         },
       },
       {
