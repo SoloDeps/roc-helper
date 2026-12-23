@@ -1222,7 +1222,7 @@ export const technos_CG: TechnoData[] = [
         desc: "Gives you 20 Gems",
         img: {
           kind: "local",
-          path: "/images/goods-large/gem.webp",
+          path: "/images/goods/gems.webp",
         },
       },
     ],

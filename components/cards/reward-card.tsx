@@ -41,7 +41,7 @@ function resolveRewardImage(
     }
     case "catalog": {
       return {
-        src: imagesUrl[img.imgType] ?? "/images/goods-large/default.webp",
+        src: imagesUrl[img.imgType] ?? "/images/goods/default.webp",
         invert: img.invert ?? false,
       };
     }
@@ -57,7 +57,7 @@ function resolveRewardImage(
         getGoodNameFromPriorityEra(img.priority, era, userSelections) ??
         "default";
       return {
-        src: `/images/goods-large/${goodName}.webp`,
+        src: `/images/goods/${goodName}.webp`,
         invert: false,
       };
     }

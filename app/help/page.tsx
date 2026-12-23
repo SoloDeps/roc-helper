@@ -273,6 +273,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/wool.webp"
                       alt="Wool"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -285,6 +286,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/bronze_bracelet.webp"
                       alt="Bronze Bracelet"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -297,6 +299,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/alabaster_idol.webp"
                       alt="Alabaster Idol"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -327,6 +330,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/parchment.webp"
                       alt="Parchment"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -339,6 +343,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/planks.webp"
                       alt="Planks"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -351,6 +356,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/pepper.webp"
                       alt="Pepper"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -367,6 +373,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/lead_glass.webp"
                       alt="Lead Glass"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -379,6 +386,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/ointment.webp"
                       alt="Ointment"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />
@@ -391,6 +399,7 @@ export default function Help() {
                     <Image
                       src="/images/goods/fine_jewelry.webp"
                       alt="Fine Jewelry"
+                      className="size-5 object-contain shrink-0"
                       width={20}
                       height={20}
                     />

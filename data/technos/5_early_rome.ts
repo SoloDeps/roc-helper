@@ -409,7 +409,7 @@ export const technos_ER: TechnoData[] = [
       {
         title: "Silk Threads",
         desc: "Unlocks the good Silk Threads for you, so that you can produce it in China",
-        img: { kind: "local", path: "/images/goods-large/silk_threads.webp" },
+        img: { kind: "local", path: "/images/goods/silk_threads.webp" },
       },
       {
         title: "Small Home",
@@ -535,7 +535,7 @@ export const technos_ER: TechnoData[] = [
       {
         title: "Silk",
         desc: "Unlocks the good Silk for you, so that you can produce it in China",
-        img: { kind: "local", path: "/images/goods-large/silk.webp" },
+        img: { kind: "local", path: "/images/goods/silk.webp" },
       },
       {
         title: "+1 Thread Processor",

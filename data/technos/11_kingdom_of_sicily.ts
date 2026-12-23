@@ -396,7 +396,7 @@ export const technos_KS: TechnoData[] = [
       {
         title: "Coffee",
         desc: "Unlocks the good Coffee for you, so that you can produce it in Arabia",
-        img: { kind: "local", path: "/images/goods-large/coffee.webp" },
+        img: { kind: "local", path: "/images/goods/coffee.webp" },
       },
       {
         title: "Medium Home",
@@ -439,7 +439,7 @@ export const technos_KS: TechnoData[] = [
       {
         title: "Incense",
         desc: "Unlocks the good Incense for you, so that you can produce it in Arabia",
-        img: { kind: "local", path: "/images/goods-large/incense.webp" },
+        img: { kind: "local", path: "/images/goods/incense.webp" },
       },
       {
         title: "Merchant",

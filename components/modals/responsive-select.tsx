@@ -106,7 +106,7 @@ const DrawerSelectContent = React.memo<{
                   <Image
                     src={option.imageUrl}
                     alt={option.value}
-                    className="size-7 brightness-110"
+                    className="size-7 object-contain brightness-110"
                     width={28}
                     height={28}
                   />
@@ -181,7 +181,7 @@ export function ResponsiveSelect({
                   <Image
                     src={selectedOption.imageUrl}
                     alt={selectedOption.value}
-                    className="size-5 brightness-110"
+                    className="size-5 object-contain brightness-110"
                     width={20}
                     height={20}
                   />
@@ -215,7 +215,7 @@ export function ResponsiveSelect({
                       <Image
                         src={option.imageUrl}
                         alt={option.value}
-                        className="size-5 brightness-110"
+                        className="size-5 object-contain brightness-110"
                         width={20}
                         height={20}
                       />
@@ -253,7 +253,7 @@ export function ResponsiveSelect({
                 <Image
                   src={selectedOption.imageUrl}
                   alt={selectedOption.value}
-                  className="size-7 shrink-0 brightness-110"
+                  className="size-7 shrink-0 object-contain brightness-110"
                   width={28}
                   height={28}
                 />

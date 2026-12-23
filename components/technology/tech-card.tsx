@@ -47,13 +47,9 @@ export const TechCard = memo<TechCardProps>(
     const displayName = resolvedGoodName
       ? formatGoodName(resolvedGoodName)
       : tech.name;
-    // Large goods images will live in /images/goods-large/ once ready — falls back to badge icon for now
     const imgSrc = resolvedGoodName
-      ? `/images/goods-large/${resolvedGoodName}.webp`
-      : `/images/technos/${eraFolder}/${tech.id}.webp`;
-    const imgFallback = resolvedGoodName
       ? getItemIconLocal(resolvedGoodName)
-      : null;
+      : `/images/technos/${eraFolder}/${tech.id}.webp`;
 
     return (
       /* mt-3 laisse de la place pour l'image qui déborde vers le haut */
@@ -66,12 +62,7 @@ export const TechCard = memo<TechCardProps>(
             fill
             className={cn("object-contain drop-shadow-lg")}
             onError={(e) => {
-              const target = e.target as HTMLImageElement;
-              if (imgFallback && target.src !== imgFallback) {
-                target.src = imgFallback;
-              } else {
-                target.style.display = "none";
-              }
+              e.currentTarget.style.display = "none";
             }}
           />
         </div>

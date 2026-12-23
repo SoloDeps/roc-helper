@@ -193,15 +193,11 @@ function TechNodeWithContext({ id, data, selected }: NodeProps<TechFlowNode>) {
   const displayName = resolvedGoodName
     ? formatGoodName(resolvedGoodName)
     : name;
-  // Large goods images will live in /images/goods-large/ once ready — falls back to badge icon for now
   const imgSrc = resolvedGoodName
-    ? `/images/goods-large/${resolvedGoodName}.webp`
+    ? getItemIconLocal(resolvedGoodName)
     : eraFolder
       ? `/images/technos/${eraFolder}/${id}.webp`
       : null;
-  const imgFallback = resolvedGoodName
-    ? getItemIconLocal(resolvedGoodName)
-    : null;
 
   // mt-3 on wrapper to allow image overflow upward (handled by ReactFlow node wrapper via style)
   return (
@@ -221,12 +217,7 @@ function TechNodeWithContext({ id, data, selected }: NodeProps<TechFlowNode>) {
             fill
             className={cn("object-contain drop-shadow-lg")}
             onError={(e) => {
-              const target = e.target as HTMLImageElement;
-              if (imgFallback && target.src !== imgFallback) {
-                target.src = imgFallback;
-              } else {
-                target.style.display = "none";
-              }
+              e.currentTarget.style.display = "none";
             }}
           />
         </div>

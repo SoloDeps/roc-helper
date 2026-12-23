@@ -149,7 +149,7 @@ export function TradePostCard({
               <Image
                 src={resourceIcon}
                 alt={resource}
-                className="size-6 select-none"
+                className="size-6 object-contain select-none"
                 draggable={false}
                 onError={(e) => {
                   e.currentTarget.src = "/images/goods/default.webp";

@@ -127,7 +127,7 @@ export const technos_EG: TechnoData[] = [
       {
         title: "10,000 Aspers",
         desc: "Gives you 10,000 Aspers",
-        img: { kind: "local", path: "/images/goods-large/asper.webp" },
+        img: { kind: "local", path: "/images/goods/aspers.webp" },
       },
       {
         title: "Shipyard",

@@ -252,7 +252,7 @@ export const technos_AF: TechnoData[] = [
       {
         title: "Headdress",
         desc: "Unlocks the good Headdress for you, so that you can produce it in Maya Empire",
-        img: { kind: "local", path: "/images/goods-large/headdress.webp" },
+        img: { kind: "local", path: "/images/goods/headdress.webp" },
       },
       {
         title: "Worker Home",
@@ -415,7 +415,7 @@ export const technos_AF: TechnoData[] = [
       {
         title: "Ritual Dagger",
         desc: "Unlocks the good Ritual Dagger for you, so that you can produce it in Maya Empire",
-        img: { kind: "local", path: "/images/goods-large/ritual_dagger.webp" },
+        img: { kind: "local", path: "/images/goods/ritual_dagger.webp" },
       },
     ],
   },

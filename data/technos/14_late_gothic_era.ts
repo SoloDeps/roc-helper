@@ -492,7 +492,7 @@ export const technos_LG: TechnoData[] = [
       {
         title: "15,000 Aspers",
         desc: "Gives you 15,000 Aspers",
-        img: { kind: "local", path: "/images/goods-large/asper.webp" },
+        img: { kind: "local", path: "/images/goods/aspers.webp" },
       },
       {
         title: "Domestic Farm",
@@ -529,7 +529,7 @@ export const technos_LG: TechnoData[] = [
       {
         title: "15,000 Aspers",
         desc: "Gives you 15,000 Aspers",
-        img: { kind: "local", path: "/images/goods-large/asper.webp" },
+        img: { kind: "local", path: "/images/goods/aspers.webp" },
       },
       {
         title: "Small Home",
@@ -1403,7 +1403,7 @@ export const technos_LG: TechnoData[] = [
       {
         title: "25,000 Aspers",
         desc: "Gives you 25,000 Aspers",
-        img: { kind: "local", path: "/images/goods-large/asper.webp" },
+        img: { kind: "local", path: "/images/goods/aspers.webp" },
       },
       {
         title: "Average Home",
@@ -1600,7 +1600,7 @@ export const technos_LG: TechnoData[] = [
       {
         title: "25,000 Aspers",
         desc: "Gives you 25,000 Aspers",
-        img: { kind: "local", path: "/images/goods-large/asper.webp" },
+        img: { kind: "local", path: "/images/goods/aspers.webp" },
       },
       {
         title: "Small Home",
@@ -1822,7 +1822,7 @@ export const technos_LG: TechnoData[] = [
       {
         title: "100,000 Aspers",
         desc: "Gives you 100,000 Aspers",
-        img: { kind: "local", path: "/images/goods-large/asper.webp" },
+        img: { kind: "local", path: "/images/goods/aspers.webp" },
       },
     ],
   },

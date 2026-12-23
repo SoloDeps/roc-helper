@@ -395,7 +395,7 @@ export const technos_HM: TechnoData[] = [
       {
         title: "Oil Lamp",
         desc: "Unlocks the good Oil Lamp for you, so that you can produce it in Arabia",
-        img: { kind: "local", path: "/images/goods-large/oil_lamp.webp" },
+        img: { kind: "local", path: "/images/goods/oil_lamp.webp" },
       },
     ],
   },
@@ -513,7 +513,7 @@ export const technos_HM: TechnoData[] = [
       {
         title: "Carpet",
         desc: "Unlocks the good Carpet for you, so that you can produce it in Arabia",
-        img: { kind: "local", path: "/images/goods-large/carpet.webp" },
+        img: { kind: "local", path: "/images/goods/carpet.webp" },
       },
       {
         title: "Medium Home",

@@ -325,7 +325,7 @@ export const technos_IE: TechnoData[] = [
       {
         title: "Stockfish",
         desc: "Unlocks the good Stockfish for you, so that you can produce it in Viking Kingdom",
-        img: { kind: "local", path: "/images/goods-large/stockfish.webp" },
+        img: { kind: "local", path: "/images/goods/stockfish.webp" },
       },
       {
         title: "Tavern",
@@ -441,12 +441,12 @@ export const technos_IE: TechnoData[] = [
       {
         title: "Spice Treasure",
         desc: "Unlocks the good Spice Treasure for you, so that you can produce it in Viking Kingdom",
-        img: { kind: "local", path: "/images/goods-large/spice_treasure.webp" },
+        img: { kind: "local", path: "/images/goods/spice_treasure.webp" },
       },
       {
         title: "Jewel Treasure",
         desc: "Unlocks the good Jewel Treasure for you, so that you can produce it in Viking Kingdom",
-        img: { kind: "local", path: "/images/goods-large/gem_treasure.webp" },
+        img: { kind: "local", path: "/images/goods/gem_treasure.webp" },
       },
       {
         title: "Luxurious Sailing Port",

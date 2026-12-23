@@ -143,7 +143,7 @@ export const StatsBadge = memo(function StatsBadge({
             alt={materialIcon}
             width={25}
             height={25}
-            className="h-[25px] w-auto select-none shrink-0"
+            className="size-[25px] object-contain select-none shrink-0"
           />
         )}
 

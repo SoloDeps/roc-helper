@@ -52,7 +52,7 @@ export const ResourceBadge = memo(function ResourceBadge({
         <Image
           src={src}
           alt={`${alt} - ${slugify(value)}`}
-          className="h-[25px] w-auto select-none shrink-0"
+          className="size-[25px] object-contain select-none shrink-0"
           draggable={false}
           onError={handleError}
           width={25}

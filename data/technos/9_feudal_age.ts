@@ -385,7 +385,7 @@ export const technos_FA: TechnoData[] = [
       {
         title: "Mead",
         desc: "Unlocks the good Mead for you, so that you can produce it in Viking Kingdom",
-        img: { kind: "local", path: "/images/goods-large/mead.webp" },
+        img: { kind: "local", path: "/images/goods/mead.webp" },
       },
       {
         title: "Tavern Runestone",
@@ -476,13 +476,13 @@ export const technos_FA: TechnoData[] = [
         desc: "Unlocks the good Ceramic Treasure for you, so that you can produce it in Viking Kingdom",
         img: {
           kind: "local",
-          path: "/images/goods-large/ceramic_treasure.webp",
+          path: "/images/goods/ceramic_treasure.webp",
         },
       },
       {
         title: "Gold Treasure",
         desc: "Unlocks the good Gold Treasure for you, so that you can produce it in Viking Kingdom",
-        img: { kind: "local", path: "/images/goods-large/gold_treasure.webp" },
+        img: { kind: "local", path: "/images/goods/gold_treasure.webp" },
       },
       {
         title: "Luxurious Sailing Port",

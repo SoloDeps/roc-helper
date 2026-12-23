@@ -29,7 +29,7 @@ export function ResourceItem({
         <Image
           src={icon}
           alt={name || ""}
-          className="h-auto w-7 md:w-8 select-none"
+          className="size-7 md:size-8 object-contain shrink-0 select-none"
           draggable={false}
           width={28}
           height={28}

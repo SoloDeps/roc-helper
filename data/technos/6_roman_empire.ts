@@ -295,7 +295,7 @@ export const technos_RE: TechnoData[] = [
       {
         title: "Clay",
         desc: "Unlocks the good Clay for you, so that you can produce it in China",
-        img: { kind: "local", path: "/images/goods-large/clay.webp" },
+        img: { kind: "local", path: "/images/goods/clay.webp" },
       },
       {
         title: "Average Home",
@@ -509,7 +509,7 @@ export const technos_RE: TechnoData[] = [
       {
         title: "Porcelain",
         desc: "Unlocks the good Porcelain for you, so that you can produce it in China",
-        img: { kind: "local", path: "/images/goods-large/porcelain.webp" },
+        img: { kind: "local", path: "/images/goods/porcelain.webp" },
       },
       {
         title: "Clay Processor",
@@ -1215,7 +1215,7 @@ export const technos_RE: TechnoData[] = [
       {
         title: "20 Gems",
         desc: "Gives you 20 Gems",
-        img: { kind: "local", path: "/images/goods-large/gem.webp" },
+        img: { kind: "local", path: "/images/goods/gems.webp" },
       },
     ],
   },

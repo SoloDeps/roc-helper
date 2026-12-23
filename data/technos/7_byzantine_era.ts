@@ -283,7 +283,7 @@ export const technos_BE: TechnoData[] = [
       {
         title: "Ancestor Mask",
         desc: "Unlocks the good Ancestor Mask for you, so that you can produce it in Maya Empire",
-        img: { kind: "local", path: "/images/goods-large/ancestor_mask.webp" },
+        img: { kind: "local", path: "/images/goods/ancestor_mask.webp" },
       },
       {
         title: "Chronicler",
@@ -293,7 +293,7 @@ export const technos_BE: TechnoData[] = [
       {
         title: "Calendar Stone",
         desc: "Unlocks the good Calendar Stone for you, so that you can produce it in Maya Empire",
-        img: { kind: "local", path: "/images/goods-large/calendar_stone.webp" },
+        img: { kind: "local", path: "/images/goods/calendar_stone.webp" },
       },
     ],
   },
