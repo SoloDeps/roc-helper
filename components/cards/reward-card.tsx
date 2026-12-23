@@ -7,6 +7,7 @@ import {
   getWikiImageUrl,
 } from "@/lib/utils";
 import { imagesUrl } from "@/lib/catalog";
+import { getWikiFallbackIcon } from "@/lib/wiki-fallback-icon";
 import type { Reward, RewardImgSource } from "@/types/shared";
 import { ABBR_TO_ERA_ID } from "@/lib/era-mappings";
 import Image from "next/image";
@@ -69,14 +70,22 @@ export function RewardCard({
   techId,
   userSelections,
 }: RewardCardProps) {
-  const { src, invert } = resolveRewardImage(
-    reward.img,
-    techId,
-    userSelections,
-  );
-  const [imgError, setImgError] = useState(false);
+  const resolved = resolveRewardImage(reward.img, techId, userSelections);
+  // L'URL en échec plutôt qu'un booléen : la carte est réutilisée d'une techno
+  // à l'autre, l'échec d'une image ne doit pas masquer la suivante.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  const isWiki = reward.img.kind === "wiki";
+  // Image absente du wiki (ère récente) → icône flat du type de bâtiment.
+  const fallbackIcon =
+    reward.img.kind === "wiki" && failedSrc === resolved.src
+      ? getWikiFallbackIcon(reward.img.imageName)
+      : null;
+  const { src, invert } = fallbackIcon
+    ? { src: imagesUrl[fallbackIcon], invert: true }
+    : resolved;
+  const imgError = failedSrc === src;
+
+  const isWiki = reward.img.kind === "wiki" && !fallbackIcon;
   const isNewFeature = reward.desc === "New Feature";
 
   return (
@@ -98,7 +107,7 @@ export function RewardCard({
               alt={reward.title}
               fill
               className="object-cover object-center brightness-105 ml-1"
-              onError={() => setImgError(true)}
+              onError={() => setFailedSrc(src)}
             />
           ) : (
             <div className="size-full bg-background-400/50" />
@@ -118,7 +127,7 @@ export function RewardCard({
                     ? "opacity-40 invert-100 dark:invert-10 dark:opacity-70"
                     : "",
                 )}
-                onError={() => setImgError(true)}
+                onError={() => setFailedSrc(src)}
               />
             ) : (
               <div className="size-11 opacity-20 bg-muted rounded" />
