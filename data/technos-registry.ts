@@ -14,6 +14,7 @@ import { technos_KS } from "./technos/11_kingdom_of_sicily";
 import { technos_HM } from "./technos/12_high_middle_ages";
 import { technos_EG } from "./technos/13_early_gothic_era";
 import { technos_LG } from "./technos/14_late_gothic_era";
+import { technos_HE } from "./technos/15_hanseatic_era";
 
 // ============================================================================
 // REGISTRY - Mapping eraId → TechnoData[]
@@ -33,6 +34,7 @@ export const TECHNOLOGY_REGISTRY: Record<string, TechnoData[]> = {
   high_middle_ages: technos_HM,
   early_gothic_era: technos_EG,
   late_gothic_era: technos_LG,
+  hanseatic_era: technos_HE,
 };
 
 /**
