@@ -7,22 +7,28 @@
 //
 // Ce fichier confronte l'ANCIENNE implémentation, copiée verbatim, à la
 // nouvelle, sur un jeu construit à partir de la donnée réelle et couvrant les
-// cinq sources : bâtiments, technos, aires ottomanes, comptoirs, campagne.
+// cinq sources : bâtiments, technos, zones et comptoirs (ottomans et baltes), campagne.
 
 import { describe, it, expect } from "vitest";
 import { calculateTotalCosts } from "@/lib/utils/calculations";
 import type { CostsLike } from "./costs";
 import { TECHNOLOGY_REGISTRY } from "@/data/technos-registry";
 import { ELEMENT_DATA_REGISTRY } from "@/data/registry";
-import { getAvailableAreas, getAreaData, getAllTradePosts } from "@/lib/ottoman-data-loader";
+import {
+  TRADING_CULTURES,
+  getAllTradePosts,
+  getAreaData,
+  getAreaId,
+  getAvailableAreas,
+} from "@/lib/trading-cultures";
 import { getCampaignsByEra, CAMPAIGN_ERA_IDS } from "@/data/campaigns/campaigns-registry";
 import { ERAS } from "@/lib/catalog";
 import { slugify } from "@/lib/utils";
 import type { CampaignEntity } from "@/lib/db/schema";
 import type {
   HydratedBuilding,
-  HydratedOttomanArea,
-  HydratedOttomanTradePost,
+  HydratedArea,
+  HydratedTradePost,
   HydratedTechno,
 } from "@/lib/db/data-hydration";
 import type { BuildingData, TechnoData } from "@/types/shared";
@@ -43,8 +49,8 @@ interface OldTotals {
 function old_calculateTotalCosts(
   buildings: HydratedBuilding[],
   technos: HydratedTechno[],
-  areas: HydratedOttomanArea[],
-  tradePosts: HydratedOttomanTradePost[],
+  areas: HydratedArea[],
+  tradePosts: HydratedTradePost[],
   campaignEntities?: CampaignEntity[],
 ): OldTotals {
   const totals: OldTotals = {
@@ -209,15 +215,18 @@ function makeTechnos(hiddenEvery: number, cpEvery: number): HydratedTechno[] {
   return out;
 }
 
-function makeAreas(hiddenEvery: number): HydratedOttomanArea[] {
-  const out: HydratedOttomanArea[] = [];
+function makeAreas(hiddenEvery: number): HydratedArea[] {
+  const out: HydratedArea[] = [];
   let i = 0;
-  for (const areaIndex of getAvailableAreas()) {
+  for (const { culture, areaIndex } of TRADING_CULTURES.flatMap((c) =>
+    getAvailableAreas(c.id).map((areaIndex) => ({ culture: c.id, areaIndex })),
+  )) {
     // `getAreaData` rend un `Good[]` PLAT, pas un objet indexé par niveau.
-    const goods = getAreaData(areaIndex);
+    const goods = getAreaData(culture, areaIndex);
     if (!goods?.length) continue;
     out.push({
-      id: `oa_${areaIndex}`,
+      id: getAreaId(culture, areaIndex),
+      culture,
       areaIndex,
       costs: {
         resources: {},
@@ -230,15 +239,18 @@ function makeAreas(hiddenEvery: number): HydratedOttomanArea[] {
   return out;
 }
 
-function makeTradePosts(hiddenEvery: number): HydratedOttomanTradePost[] {
-  const out: HydratedOttomanTradePost[] = [];
+function makeTradePosts(hiddenEvery: number): HydratedTradePost[] {
+  const out: HydratedTradePost[] = [];
   let i = 0;
-  for (const tp of getAllTradePosts()) {
+  for (const tp of TRADING_CULTURES.flatMap((c) =>
+    getAllTradePosts(c.id).map((tp) => ({ ...tp, culture: c.id })),
+  )) {
     const allGoods = Object.values(tp.levels ?? {}).flatMap((g) =>
       Array.isArray(g) ? g : [],
     );
     out.push({
-      id: `otp_${i}`,
+      id: tp.id,
+      culture: tp.culture,
       name: tp.name,
       area: tp.area,
       resource: tp.resource,
@@ -293,8 +305,8 @@ describe("calculateTotalCosts ≡ l'ancienne implémentation", () => {
     label: string;
     b: HydratedBuilding[];
     t: HydratedTechno[];
-    a: HydratedOttomanArea[];
-    p: HydratedOttomanTradePost[];
+    a: HydratedArea[];
+    p: HydratedTradePost[];
     c: CampaignEntity[];
   }> = [
     {

@@ -2,13 +2,13 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { getWikiDB, areaIndexToId, tradePostIndexToId } from "@/lib/db/schema";
+import { getWikiDB } from "@/lib/db/schema";
 import { getEraAbbr } from "@/lib/era-mappings";
 import {
   getAllHydratedBuildings,
   getAllHydratedTechnos,
-  getAllHydratedOttomanAreas,
-  getAllHydratedOttomanTradePosts,
+  getAllHydratedAreas,
+  getAllHydratedTradePosts,
   getHydratedBuilding,
 } from "@/lib/db/data-hydration";
 import { useBuildingSelections } from "@/hooks/use-building-selections";
@@ -143,26 +143,14 @@ export function useToggleTechnosByEra() {
 }
 
 // ============================================================================
-// OTTOMAN AREAS
+// ZONES (toutes cultures commerciales)
 // ============================================================================
 
-export function useOttomanAreas() {
-  return useLiveQuery(() => getAllHydratedOttomanAreas());
+export function useTradingAreas() {
+  return useLiveQuery(() => getAllHydratedAreas());
 }
 
-export function useAddOttomanArea() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ areaIndex }: { areaIndex: number }) => {
-      const db = getWikiDB();
-      await db.ottomanAreas.put({ id: areaIndexToId(areaIndex), hidden: 0 });
-    },
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["ottoman-areas"] }),
-  });
-}
-
-export function useRemoveOttomanArea() {
+export function useRemoveTradingArea() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
@@ -174,7 +162,7 @@ export function useRemoveOttomanArea() {
   });
 }
 
-export function useToggleOttomanAreaHidden() {
+export function useToggleTradingAreaHidden() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
@@ -189,30 +177,14 @@ export function useToggleOttomanAreaHidden() {
 }
 
 // ============================================================================
-// OTTOMAN TRADE POSTS
+// COMPTOIRS (toutes cultures commerciales)
 // ============================================================================
 
-export function useOttomanTradePosts() {
-  return useLiveQuery(() => getAllHydratedOttomanTradePosts());
+export function useTradePosts() {
+  return useLiveQuery(() => getAllHydratedTradePosts());
 }
 
-export function useAddOttomanTradePost() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ tradePostIndex }: { tradePostIndex: number }) => {
-      const db = getWikiDB();
-      await db.ottomanTradePosts.put({
-        id: tradePostIndexToId(tradePostIndex),
-        levels: { unlock: 0, lvl2: 0, lvl3: 0, lvl4: 0, lvl5: 0, lvl6: 0 },
-        hidden: 0,
-      });
-    },
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["ottoman-tradeposts"] }),
-  });
-}
-
-export function useRemoveOttomanTradePost() {
+export function useRemoveTradePost() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
@@ -224,7 +196,7 @@ export function useRemoveOttomanTradePost() {
   });
 }
 
-export function useToggleOttomanTradePostHidden() {
+export function useToggleTradePostHidden() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
@@ -238,7 +210,7 @@ export function useToggleOttomanTradePostHidden() {
   });
 }
 
-export function useToggleOttomanTradePostLevel() {
+export function useToggleTradePostLevel() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({

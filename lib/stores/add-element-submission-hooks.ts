@@ -3,12 +3,17 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { useAddElementStore } from "./add-element-store";
-import { getWikiDB, areaIndexToId, tradePostIndexToId } from "@/lib/db/schema";
+import { getWikiDB } from "@/lib/db/schema";
 import { ERAS } from "@/lib/catalog";
 import { getTechnologiesByEra } from "@/data/technos-registry";
 import { getCampaignsByEra } from "@/data/campaigns/campaigns-registry";
 import { useSelectCampaignEra } from "./campaign-page-store";
-import { getAllTradePosts } from "@/lib/ottoman-data-loader";
+import {
+  getTradingCulture,
+  parseAreaId,
+  parseTradePostId,
+  type TradingCultureId,
+} from "@/lib/trading-cultures";
 import { useSelectEra } from "./technology-page-store";
 import { useQueryClient } from "@tanstack/react-query";
 import { PRESET_SECTIONS, getEntriesForEra } from "@/data/presets";
@@ -93,16 +98,19 @@ export function useSubmitTechno() {
 }
 
 // ============================================================================
-// OTTOMAN AREAS SUBMISSION
+// TRADING AREAS SUBMISSION
 // ============================================================================
 
-export function useSubmitOttomanAreas() {
-  const { ottomanSelection, closeModal, clearOttomanSelection } =
+export function useSubmitTradingAreas(cultureId: TradingCultureId) {
+  const { tradingSelection, closeModal, clearTradingSelection } =
     useAddElementStore();
   const queryClient = useQueryClient();
 
   const submit = async () => {
-    const selectedAreas = Array.from(ottomanSelection.selectedAreas);
+    const { areaPrefix } = getTradingCulture(cultureId);
+    const selectedAreas = Array.from(tradingSelection.selectedAreas).filter(
+      (id) => id.startsWith(areaPrefix),
+    );
     if (selectedAreas.length === 0) {
       toast.error("No areas selected");
       return;
@@ -112,11 +120,12 @@ export function useSubmitOttomanAreas() {
     const duplicates: number[] = [];
     const toAdd: Array<{ id: string; hidden: number }> = [];
 
-    for (const areaIndex of selectedAreas) {
-      const areaId = areaIndexToId(areaIndex);
+    for (const areaId of selectedAreas) {
+      const parsed = parseAreaId(areaId);
+      if (!parsed) continue;
       const existing = await db.ottomanAreas.get(areaId);
       if (existing) {
-        duplicates.push(areaIndex);
+        duplicates.push(parsed.areaIndex);
       } else {
         toAdd.push({ id: areaId, hidden: 0 });
       }
@@ -136,7 +145,7 @@ export function useSubmitOttomanAreas() {
         await db.ottomanAreas.bulkPut(toAdd);
         queryClient.invalidateQueries({ queryKey: ["ottoman-areas"] });
         toast.success(`${toAdd.length} areas added successfully`);
-        clearOttomanSelection();
+        clearTradingSelection();
         closeModal();
       } catch (error) {
         console.error("❌ Failed to add areas:", error);
@@ -151,23 +160,25 @@ export function useSubmitOttomanAreas() {
 }
 
 // ============================================================================
-// OTTOMAN TRADE POSTS SUBMISSION
+// TRADE POSTS SUBMISSION
 // ============================================================================
 
-export function useSubmitOttomanTradePosts() {
-  const { ottomanSelection, closeModal, clearOttomanSelection } =
+export function useSubmitTradePosts(cultureId: TradingCultureId) {
+  const { tradingSelection, closeModal, clearTradingSelection } =
     useAddElementStore();
   const queryClient = useQueryClient();
 
   const submit = async () => {
-    const selectedTradePosts = Array.from(ottomanSelection.selectedTradePosts);
+    const { tradePostPrefix } = getTradingCulture(cultureId);
+    const selectedTradePosts = Array.from(
+      tradingSelection.selectedTradePosts,
+    ).filter((id) => id.startsWith(tradePostPrefix));
     if (selectedTradePosts.length === 0) {
       toast.error("No trade posts selected");
       return;
     }
 
     const db = getWikiDB();
-    const allTradePosts = getAllTradePosts();
     const duplicates: string[] = [];
     const toAdd: Array<{
       id: string;
@@ -182,15 +193,12 @@ export function useSubmitOttomanTradePosts() {
       hidden: number;
     }> = [];
 
-    for (const tradePostName of selectedTradePosts) {
-      const tradePostIndex = allTradePosts.findIndex(
-        (tp) => tp.name === tradePostName,
-      );
-      if (tradePostIndex === -1) continue;
-      const tradePostId = tradePostIndexToId(tradePostIndex);
+    for (const tradePostId of selectedTradePosts) {
+      const parsed = parseTradePostId(tradePostId);
+      if (!parsed) continue;
       const existing = await db.ottomanTradePosts.get(tradePostId);
       if (existing) {
-        duplicates.push(tradePostName);
+        duplicates.push(parsed.tradePost.name);
       } else {
         toAdd.push({
           id: tradePostId,
@@ -214,7 +222,7 @@ export function useSubmitOttomanTradePosts() {
         await db.ottomanTradePosts.bulkPut(toAdd);
         queryClient.invalidateQueries({ queryKey: ["ottoman-tradeposts"] });
         toast.success(`${toAdd.length} trade posts added successfully`);
-        clearOttomanSelection();
+        clearTradingSelection();
         closeModal();
       } catch (error) {
         console.error("❌ Failed to add trade posts:", error);

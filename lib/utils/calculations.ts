@@ -2,8 +2,8 @@
 
 import {
   HydratedBuilding,
-  HydratedOttomanArea,
-  HydratedOttomanTradePost,
+  HydratedArea,
+  HydratedTradePost,
   HydratedTechno,
 } from "@/lib/db/data-hydration";
 import type { CampaignEntity } from "@/lib/db/schema";
@@ -30,8 +30,8 @@ export interface ResourceTotals {
 export function calculateTotalCosts(
   buildings: HydratedBuilding[],
   technos: HydratedTechno[],
-  areas: HydratedOttomanArea[],
-  tradePosts: HydratedOttomanTradePost[],
+  areas: HydratedArea[],
+  tradePosts: HydratedTradePost[],
   campaignEntities?: CampaignEntity[],
 ): ResourceTotals {
   const entries: CostEntry[] = [];

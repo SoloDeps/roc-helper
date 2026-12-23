@@ -63,7 +63,9 @@
 >   où il ouvre le premier atelier. Il est écarté ici, les ateliers existant déjà ; s'il
 >   comptait, on aurait 7 / 2 / 2.
 >
-> **Reste à faire** : les comptoirs et aires baltes.
+> **Zones et comptoirs baltes** : saisis dans `data/allieds/baltic/**`, partie 2 comprise bien
+> que ses comptoirs portent l'âge `ComingSoon`. Les deux cultures commerciales partagent le
+> même code, décrit par `lib/trading-cultures.ts`.
 
 Game design du 2026-10-26 (checksum `vbFbHLBDE+SQ_…`), comparé à celui du 2026-10-25.
 HE est une ère de l'application à part entière (plus de drapeau `released`) : ce que

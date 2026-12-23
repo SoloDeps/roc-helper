@@ -768,6 +768,35 @@ export const CATALOG: Category[] = [
       },
     ],
   },
+  // baltic
+  {
+    id: "baltic",
+    name: "Baltic",
+    imgType: "baltic",
+    invertColor: false,
+    subcategories: [
+      {
+        id: "baltic_areas",
+        name: "Areas",
+        imgType: "scout",
+        buildings: [],
+      },
+      {
+        id: "baltic_tradeposts",
+        name: "Trade Posts",
+        imgType: "shipyard",
+        buildings: [],
+      },
+      {
+        id: "baltic_ship",
+        name: "Ships",
+        imgType: "shipyard",
+        buildings: [
+          { id: "nations_ship", name: "Baltic Ship", imgType: "shipyard" },
+        ],
+      },
+    ],
+  },
 ];
 
 // ============================================================================

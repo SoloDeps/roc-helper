@@ -38,7 +38,7 @@ répartie dans **`lib/`**, sans sous-dossier dédié. C'est elle qui joue le rô
 
 | Rôle | Fichiers |
 |---|---|
-| **Loaders** (data → objets typés) | `lib/element-data-loader.ts`, `lib/ottoman-data-loader.ts`, `data/registry.ts`, `data/technos-registry.ts`, `data/campaigns/campaigns-registry.ts`, `data/wonders/index.ts` |
+| **Loaders** (data → objets typés) | `lib/element-data-loader.ts`, `lib/trading-cultures.ts`, `data/registry.ts`, `data/technos-registry.ts`, `data/campaigns/campaigns-registry.ts`, `data/wonders/index.ts` |
 | **Hydratation** (data statique + état utilisateur Dexie) | `lib/db/data-hydration.ts` |
 | **Calcul** (agrégation de coûts) | `lib/utils/calculations.ts`, `lib/wonders-utils.ts`, agrégateurs inline dans `app/technologies/page.tsx` et `components/campaign/campaign-info-panel.tsx` |
 | **Résolution graphe** (arbres techno/campagne) | `lib/path-utils.ts`, `lib/layout-graph.ts` |
@@ -748,7 +748,7 @@ schéma de persistance.
 | Bâtiments | `ELEMENT_DATA_REGISTRY` (`data/registry.ts`) via `getBuildingData()` | ✅ oui, mais max_qty contourné ailleurs (§6.2) |
 | Technos | `TECHNOLOGY_REGISTRY` (`data/technos-registry.ts`) via `getTechnologiesByEra()` | ✅ oui |
 | Campagne | `CAMPAIGN_REGISTRY` (privé) via `getCampaignsByEra()` | ✅ oui |
-| Ottoman | `areas_table` + `trade_post_table` via `lib/ottoman-data-loader.ts` | ⚠️ contourné une fois (§6.6) |
+| Cultures commerciales (ottomane, balte) | `areas_table` + `trade_post_table` via `lib/trading-cultures.ts` | ⚠️ contourné une fois (§6.6) |
 | Wonders | `WONDERS` / `WONDER_CODES` (`data/wonders/index.ts`) ; coûts via `wonder-config.ts` | ✅ oui — système de coûts unique (§6.5) |
 | Ères | `ERAS` (`data/config.ts`) | ✅ oui — source unique, tout le reste en dérive (§6.1) |
 | Goods d'ère | ✗ deux sources (`ERA_GOODS` et `goodsUrlByEra`) (§6.1) | ❌ |

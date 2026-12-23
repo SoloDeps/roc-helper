@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
+import { getTradingSelectionKind } from "@/lib/trading-cultures";
 import { getCatalogItem } from "@/lib/catalog";
 import { getBuildingData } from "@/lib/element-data-loader";
 import { getWikiDB } from "@/lib/db/schema";
@@ -24,7 +25,7 @@ export type FlowStep =
   | "subcategory"
   | "element"
   | "configuration"
-  | "ottoman_selection"
+  | "trading_selection"
   | "preset_era"
   | "preset_selection";
 
@@ -34,8 +35,9 @@ export interface NavigationPath {
   elementId?: string;
 }
 
-export interface OttomanSelection {
-  selectedAreas: Set<number>;
+export interface TradingSelection {
+  // Ids Dexie (`oa_3`, `btp_12`) : uniques entre les cultures
+  selectedAreas: Set<string>;
   selectedTradePosts: Set<string>;
 }
 
@@ -71,7 +73,7 @@ interface AddElementState {
   directEraMode: boolean;
   path: NavigationPath;
   config: ElementConfig;
-  ottomanSelection: OttomanSelection;
+  tradingSelection: TradingSelection;
   presetSelection: PresetSelection;
   breadcrumbTrail: Array<{ id: string; name: string; step: FlowStep }>;
   lastAddedElementId: string | null;
@@ -93,9 +95,9 @@ interface AddElementState {
   setSelectedEra: (era: string) => void;
   setBuildingType: (type: "construction" | "upgrade") => void;
 
-  toggleOttomanArea: (areaIndex: number) => void;
-  toggleOttomanTradePost: (tradePostName: string) => void;
-  clearOttomanSelection: () => void;
+  toggleTradingArea: (areaId: string) => void;
+  toggleTradePost: (tradePostId: string) => void;
+  clearTradingSelection: () => void;
 
   // Preset actions
   setPresetEra: (eraAbbr: string) => void;
@@ -105,7 +107,6 @@ interface AddElementState {
   clearPresetSelection: () => void;
 
   isTechnologyPath: () => boolean;
-  isOttomanPath: () => boolean;
   updateBreadcrumbTrail: () => void;
 }
 
@@ -164,7 +165,7 @@ export const useAddElementStore = create<AddElementState>()(
         directEraMode: false,
         path: {},
         config: DEFAULT_CONFIG,
-        ottomanSelection: {
+        tradingSelection: {
           selectedAreas: new Set(),
           selectedTradePosts: new Set(),
         },
@@ -186,7 +187,7 @@ export const useAddElementStore = create<AddElementState>()(
             directEraMode: false,
             path: {},
             config: DEFAULT_CONFIG,
-            ottomanSelection: {
+            tradingSelection: {
               selectedAreas: new Set(),
               selectedTradePosts: new Set(),
             },
@@ -204,11 +205,6 @@ export const useAddElementStore = create<AddElementState>()(
           return path.categoryId === "technology";
         },
 
-        isOttomanPath: () => {
-          const { path } = get();
-          return path.categoryId === "ottoman";
-        },
-
         selectCategory: (categoryId) => {
           const isTech = categoryId === "technology";
           const isCampaign = categoryId === "campaign";
@@ -223,16 +219,11 @@ export const useAddElementStore = create<AddElementState>()(
 
         selectSubcategory: (subcategoryId) => {
           const { path } = get();
-          const isOttoman = path.categoryId === "ottoman";
 
-          if (
-            isOttoman &&
-            (subcategoryId === "ottoman_areas" ||
-              subcategoryId === "ottoman_tradeposts")
-          ) {
+          if (getTradingSelectionKind(path.categoryId, subcategoryId)) {
             set((state) => ({
               path: { ...state.path, subcategoryId },
-              currentStep: "ottoman_selection",
+              currentStep: "trading_selection",
             }));
           } else {
             set((state) => ({
@@ -251,47 +242,47 @@ export const useAddElementStore = create<AddElementState>()(
           get().updateBreadcrumbTrail();
         },
 
-        toggleOttomanArea: (areaIndex) => {
+        toggleTradingArea: (areaId) => {
           set((state) => {
             const newSelectedAreas = new Set(
-              state.ottomanSelection.selectedAreas,
+              state.tradingSelection.selectedAreas,
             );
-            if (newSelectedAreas.has(areaIndex)) {
-              newSelectedAreas.delete(areaIndex);
+            if (newSelectedAreas.has(areaId)) {
+              newSelectedAreas.delete(areaId);
             } else {
-              newSelectedAreas.add(areaIndex);
+              newSelectedAreas.add(areaId);
             }
             return {
-              ottomanSelection: {
-                ...state.ottomanSelection,
+              tradingSelection: {
+                ...state.tradingSelection,
                 selectedAreas: newSelectedAreas,
               },
             };
           });
         },
 
-        toggleOttomanTradePost: (tradePostName) => {
+        toggleTradePost: (tradePostId) => {
           set((state) => {
             const newSelectedTradePosts = new Set(
-              state.ottomanSelection.selectedTradePosts,
+              state.tradingSelection.selectedTradePosts,
             );
-            if (newSelectedTradePosts.has(tradePostName)) {
-              newSelectedTradePosts.delete(tradePostName);
+            if (newSelectedTradePosts.has(tradePostId)) {
+              newSelectedTradePosts.delete(tradePostId);
             } else {
-              newSelectedTradePosts.add(tradePostName);
+              newSelectedTradePosts.add(tradePostId);
             }
             return {
-              ottomanSelection: {
-                ...state.ottomanSelection,
+              tradingSelection: {
+                ...state.tradingSelection,
                 selectedTradePosts: newSelectedTradePosts,
               },
             };
           });
         },
 
-        clearOttomanSelection: () => {
+        clearTradingSelection: () => {
           set({
-            ottomanSelection: {
+            tradingSelection: {
               selectedAreas: new Set(),
               selectedTradePosts: new Set(),
             },
@@ -363,7 +354,7 @@ export const useAddElementStore = create<AddElementState>()(
               };
             }
 
-            if (state.currentStep === "ottoman_selection") {
+            if (state.currentStep === "trading_selection") {
               return {
                 currentStep: "subcategory",
                 path: { ...state.path, subcategoryId: undefined },
@@ -692,11 +683,8 @@ export const useModalState = () => useAddElementStore((state) => state.isOpen);
 export const useIsTechnologyPath = () =>
   useAddElementStore((state) => state.isTechnologyPath());
 
-export const useIsOttomanPath = () =>
-  useAddElementStore((state) => state.isOttomanPath());
-
-export const useOttomanSelection = () =>
-  useAddElementStore((state) => state.ottomanSelection);
+export const useTradingSelection = () =>
+  useAddElementStore((state) => state.tradingSelection);
 
 export const usePresetSelection = () =>
   useAddElementStore((state) => state.presetSelection);

@@ -2,6 +2,7 @@
 
 import { getWikiDB } from "@/lib/db/schema";
 import { getEraAbbr } from "@/lib/era-mappings";
+import { getTradingCulture, type TradingCultureId } from "@/lib/trading-cultures";
 
 export async function deleteAllBuildings(buildingIds: string[]): Promise<void> {
   const db = getWikiDB();
@@ -21,14 +22,22 @@ export async function deleteAllTechnosByEra(eraId: string): Promise<void> {
   }
 }
 
-export async function deleteAllOttomanAreas(): Promise<void> {
+export async function deleteAllAreas(cultureId: TradingCultureId): Promise<void> {
   const db = getWikiDB();
-  await db.ottomanAreas.clear();
+  await db.ottomanAreas
+    .where("id")
+    .startsWith(getTradingCulture(cultureId).areaPrefix)
+    .delete();
 }
 
-export async function deleteAllOttomanTradePosts(): Promise<void> {
+export async function deleteAllTradePosts(
+  cultureId: TradingCultureId,
+): Promise<void> {
   const db = getWikiDB();
-  await db.ottomanTradePosts.clear();
+  await db.ottomanTradePosts
+    .where("id")
+    .startsWith(getTradingCulture(cultureId).tradePostPrefix)
+    .delete();
 }
 
 export async function deleteAllTechnologies(): Promise<void> {

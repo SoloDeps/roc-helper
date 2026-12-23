@@ -7,48 +7,57 @@ import { Loader2, MapPin, Store } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   useAddElementStore,
-  useOttomanSelection,
+  useTradingSelection,
 } from "@/lib/stores/add-element-store";
 import {
-  useSubmitOttomanAreas,
-  useSubmitOttomanTradePosts,
+  useSubmitTradingAreas,
+  useSubmitTradePosts,
 } from "@/lib/stores/add-element-submission-hooks";
 import {
-  getAvailableAreas,
   getAllTradePosts,
+  getAreaId,
+  getAreaTradePostNames,
+  getAvailableAreas,
+  getTradingCulture,
   hasAreaData,
-} from "@/lib/ottoman-data-loader";
-import { trade_post_table } from "@/data/allieds/ottoman/trade_posts";
-import { useOttomanAreas, useOttomanTradePosts } from "@/hooks/use-database";
+  type TradingCultureId,
+} from "@/lib/trading-cultures";
+import { useTradingAreas, useTradePosts } from "@/hooks/use-database";
 
 // ============================================================================
-// OTTOMAN AREAS SELECTION
+// AREAS SELECTION
 // ============================================================================
 
-interface OttomanAreasSelectionProps {
+interface TradingAreasSelectionProps {
+  cultureId: TradingCultureId;
   onSubmit?: () => void;
 }
 
-export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
-  ({ onSubmit }) => {
-    const { toggleOttomanArea } = useAddElementStore();
-    const { selectedAreas } = useOttomanSelection();
-    const { submit, isLoading } = useSubmitOttomanAreas();
+export const TradingAreasSelection = memo<TradingAreasSelectionProps>(
+  ({ cultureId, onSubmit }) => {
+    const { toggleTradingArea } = useAddElementStore();
+    const { selectedAreas } = useTradingSelection();
+    const { submit, isLoading } = useSubmitTradingAreas(cultureId);
 
     // Get already added areas from DB (useLiveQuery returns data directly)
-    const existingAreas = useOttomanAreas();
-    const existingAreaIndices = useMemo(
-      () => new Set((existingAreas || []).map((a) => a.areaIndex)),
+    const existingAreas = useTradingAreas();
+    const existingAreaIds = useMemo(
+      () => new Set((existingAreas || []).map((a) => a.id)),
       [existingAreas],
     );
 
     // Get available areas (filter out already added ones)
     const availableAreas = useMemo(() => {
-      const all = getAvailableAreas();
-      return all.filter(
-        (idx) => !existingAreaIndices.has(idx) && hasAreaData(idx),
-      );
-    }, [existingAreaIndices]);
+      return getAvailableAreas(cultureId)
+        .filter((areaIndex) => hasAreaData(cultureId, areaIndex))
+        .map((areaIndex) => ({ id: getAreaId(cultureId, areaIndex), areaIndex }))
+        .filter(({ id }) => !existingAreaIds.has(id));
+    }, [cultureId, existingAreaIds]);
+
+    // La sélection du store couvre toutes les cultures : ne compter que celle-ci
+    const selectedCount = availableAreas.filter(({ id }) =>
+      selectedAreas.has(id),
+    ).length;
 
     const handleSubmit = useCallback(async () => {
       await submit();
@@ -57,21 +66,21 @@ export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
 
     const allSelected =
       availableAreas.length > 0 &&
-      availableAreas.every((idx) => selectedAreas.has(idx));
+      availableAreas.every(({ id }) => selectedAreas.has(id));
 
     const handleSelectAll = useCallback(() => {
       if (allSelected) {
-        availableAreas.forEach((idx) => {
-          if (selectedAreas.has(idx)) toggleOttomanArea(idx);
+        availableAreas.forEach(({ id }) => {
+          if (selectedAreas.has(id)) toggleTradingArea(id);
         });
       } else {
-        availableAreas.forEach((idx) => {
-          if (!selectedAreas.has(idx)) toggleOttomanArea(idx);
+        availableAreas.forEach(({ id }) => {
+          if (!selectedAreas.has(id)) toggleTradingArea(id);
         });
       }
-    }, [allSelected, availableAreas, selectedAreas, toggleOttomanArea]);
+    }, [allSelected, availableAreas, selectedAreas, toggleTradingArea]);
 
-    const hasSelection = selectedAreas.size > 0;
+    const hasSelection = selectedCount > 0;
 
     if (availableAreas.length === 0) {
       return (
@@ -81,7 +90,8 @@ export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
             All areas have been added
           </h3>
           <p className="text-sm text-muted-foreground">
-            You&apos;ve already added all available Ottoman areas to your list.
+            You&apos;ve already added all available{" "}
+            {getTradingCulture(cultureId).shortName} areas to your list.
           </p>
         </div>
       );
@@ -91,7 +101,7 @@ export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
       <div className="flex flex-col h-full">
         <div className="flex items-center justify-between bg-background z-10 py-2 border-b border-alpha-300 -mx-4 -mt-4 px-4">
           <p className="text-sm text-muted-foreground">
-            {selectedAreas.size} / {availableAreas.length} selected
+            {selectedCount} / {availableAreas.length} selected
           </p>
           <Button
             size="sm"
@@ -105,16 +115,13 @@ export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
         <div className="flex-1 overflow-y-auto pb-24 md:pb-4 pt-3">
           <div className="space-y-2 pb-4">
             <div className="grid grid-cols-1 gap-2">
-              {availableAreas.map((areaIndex) => {
-                const isSelected = selectedAreas.has(areaIndex);
-                const areaNames = trade_post_table
-                  .filter((tp) => tp.area === areaIndex)
-                  .map((tp) => tp.name.replace(/ (Village|City)$/, ""))
-                  .join(", ");
+              {availableAreas.map(({ id, areaIndex }) => {
+                const isSelected = selectedAreas.has(id);
+                const areaNames = getAreaTradePostNames(cultureId, areaIndex);
 
                 return (
                   <div
-                    key={areaIndex}
+                    key={id}
                     className={cn(
                       "flex items-center gap-3 p-3 rounded-sm border cursor-pointer transition-all",
                       "hover:bg-accent/70",
@@ -122,11 +129,11 @@ export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
                         ? "bg-primary/10 border-primary"
                         : "bg-background-100 border-alpha-300",
                     )}
-                    onClick={() => toggleOttomanArea(areaIndex)}
+                    onClick={() => toggleTradingArea(id)}
                   >
                     <Checkbox
                       checked={isSelected}
-                      onCheckedChange={() => toggleOttomanArea(areaIndex)}
+                      onCheckedChange={() => toggleTradingArea(id)}
                       className={cn(
                         "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-white",
                       )}
@@ -164,7 +171,7 @@ export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
                 Adding...
               </>
             ) : (
-              `Add ${selectedAreas.size} ${selectedAreas.size === 1 ? "area" : "areas"}`
+              `Add ${selectedCount} ${selectedCount === 1 ? "area" : "areas"}`
             )}
           </Button>
         </div>
@@ -173,34 +180,38 @@ export const OttomanAreasSelection = memo<OttomanAreasSelectionProps>(
   },
 );
 
-OttomanAreasSelection.displayName = "OttomanAreasSelection";
+TradingAreasSelection.displayName = "TradingAreasSelection";
 
 // ============================================================================
-// OTTOMAN TRADE POSTS SELECTION
+// TRADE POSTS SELECTION
 // ============================================================================
 
-interface OttomanTradePostsSelectionProps {
+interface TradePostsSelectionProps {
+  cultureId: TradingCultureId;
   onSubmit?: () => void;
 }
 
-export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
-  ({ onSubmit }) => {
-    const { toggleOttomanTradePost } = useAddElementStore();
-    const { selectedTradePosts } = useOttomanSelection();
-    const { submit, isLoading } = useSubmitOttomanTradePosts();
+export const TradePostsSelection = memo<TradePostsSelectionProps>(
+  ({ cultureId, onSubmit }) => {
+    const { toggleTradePost } = useAddElementStore();
+    const { selectedTradePosts } = useTradingSelection();
+    const { submit, isLoading } = useSubmitTradePosts(cultureId);
 
     // Get already added trade posts from DB (useLiveQuery returns data directly)
-    const existingTradePosts = useOttomanTradePosts();
-    const existingNames = useMemo(
-      () => new Set((existingTradePosts || []).map((tp) => tp.name)),
+    const existingTradePosts = useTradePosts();
+    const existingIds = useMemo(
+      () => new Set((existingTradePosts || []).map((tp) => tp.id)),
       [existingTradePosts],
     );
 
     // Get available trade posts (filter out already added ones)
     const availableTradePosts = useMemo(() => {
-      const all = getAllTradePosts();
-      return all.filter((tp) => !existingNames.has(tp.name));
-    }, [existingNames]);
+      return getAllTradePosts(cultureId).filter((tp) => !existingIds.has(tp.id));
+    }, [cultureId, existingIds]);
+
+    const selectedCount = availableTradePosts.filter((tp) =>
+      selectedTradePosts.has(tp.id),
+    ).length;
 
     // Group trade posts by area
     const tradePostsByArea = useMemo(() => {
@@ -221,26 +232,26 @@ export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
 
     const allSelected =
       availableTradePosts.length > 0 &&
-      availableTradePosts.every((tp) => selectedTradePosts.has(tp.name));
+      availableTradePosts.every((tp) => selectedTradePosts.has(tp.id));
 
     const handleSelectAll = useCallback(() => {
       if (allSelected) {
         availableTradePosts.forEach((tp) => {
-          if (selectedTradePosts.has(tp.name)) toggleOttomanTradePost(tp.name);
+          if (selectedTradePosts.has(tp.id)) toggleTradePost(tp.id);
         });
       } else {
         availableTradePosts.forEach((tp) => {
-          if (!selectedTradePosts.has(tp.name)) toggleOttomanTradePost(tp.name);
+          if (!selectedTradePosts.has(tp.id)) toggleTradePost(tp.id);
         });
       }
     }, [
       allSelected,
       availableTradePosts,
       selectedTradePosts,
-      toggleOttomanTradePost,
+      toggleTradePost,
     ]);
 
-    const hasSelection = selectedTradePosts.size > 0;
+    const hasSelection = selectedCount > 0;
 
     if (availableTradePosts.length === 0) {
       return (
@@ -250,8 +261,8 @@ export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
             All trade posts have been added
           </h3>
           <p className="text-sm text-muted-foreground">
-            You&apos;ve already added all available Ottoman trade posts to your
-            list.
+            You&apos;ve already added all available{" "}
+            {getTradingCulture(cultureId).shortName} trade posts to your list.
           </p>
         </div>
       );
@@ -261,7 +272,7 @@ export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
       <div className="flex flex-col h-full">
         <div className="flex items-center justify-between bg-background z-10 py-2 border-b border-alpha-300 -mx-4 -mt-4 px-4">
           <p className="text-sm text-muted-foreground">
-            {selectedTradePosts.size} / {availableTradePosts.length} selected
+            {selectedCount} / {availableTradePosts.length} selected
           </p>
           <Button
             size="sm"
@@ -283,11 +294,11 @@ export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
 
                 <div className="grid grid-cols-1 gap-2 pl-6">
                   {tradePosts.map((tradePost) => {
-                    const isSelected = selectedTradePosts.has(tradePost.name);
+                    const isSelected = selectedTradePosts.has(tradePost.id);
 
                     return (
                       <div
-                        key={tradePost.name}
+                        key={tradePost.id}
                         className={cn(
                           "flex items-center gap-3 p-3 rounded-sm border cursor-pointer transition-all",
                           "hover:bg-accent/70",
@@ -295,12 +306,12 @@ export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
                             ? "bg-primary/10 border-primary"
                             : "bg-background-100 border-alpha-300",
                         )}
-                        onClick={() => toggleOttomanTradePost(tradePost.name)}
+                        onClick={() => toggleTradePost(tradePost.id)}
                       >
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={() =>
-                            toggleOttomanTradePost(tradePost.name)
+                            toggleTradePost(tradePost.id)
                           }
                           className={cn(
                             "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-white",
@@ -339,7 +350,7 @@ export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
                 Adding...
               </>
             ) : (
-              `Add ${selectedTradePosts.size} ${selectedTradePosts.size === 1 ? "trade post" : "trade posts"}`
+              `Add ${selectedCount} ${selectedCount === 1 ? "trade post" : "trade posts"}`
             )}
           </Button>
         </div>
@@ -348,4 +359,4 @@ export const OttomanTradePostsSelection = memo<OttomanTradePostsSelectionProps>(
   },
 );
 
-OttomanTradePostsSelection.displayName = "OttomanTradePostsSelection";
+TradePostsSelection.displayName = "TradePostsSelection";

@@ -10,14 +10,14 @@ import {
   getGoodNameFromPriorityEra,
   getItemIconLocal,
 } from "@/lib/utils";
-import type { HydratedOttomanArea } from "@/lib/db/data-hydration";
+import type { HydratedArea } from "@/lib/db/data-hydration";
 import Image from "next/image";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { trade_post_table } from "@/data/allieds/ottoman/trade_posts";
+import { getAreaTradePostNames } from "@/lib/trading-cultures";
 import { parseRankGoodKey } from "@/resolvers/goods-keys";
 
 interface AreaCardProps {
-  area: HydratedOttomanArea;
+  area: HydratedArea;
   userSelections: string[][];
   onRemove: (id: string) => void;
   onToggleHidden: (id: string) => void;
@@ -123,10 +123,7 @@ export function AreaCard({
                   Area {areaIndex}
                 </h3>
                 <span className="text-[13px] font-medium text-muted-foreground leading-tight">
-                  {trade_post_table
-                    .filter((tp) => tp.area === areaIndex)
-                    .map((tp) => tp.name.replace(/ (Village|City)$/, ""))
-                    .join(", ")}
+                  {getAreaTradePostNames(area.culture, areaIndex)}
                 </span>
               </div>
 

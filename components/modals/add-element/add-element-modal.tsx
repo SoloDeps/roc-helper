@@ -26,9 +26,13 @@ import { ConfigurationPanel } from "./configuration-panel";
 import { TechnologySelection } from "../technology-selection-component";
 import { CampaignSelection } from "../campaign-selection-component";
 import {
-  OttomanAreasSelection,
-  OttomanTradePostsSelection,
-} from "../ottoman-selection-components";
+  TradingAreasSelection,
+  TradePostsSelection,
+} from "../trading-selection-components";
+import {
+  findTradingCulture,
+  getTradingSelectionKind,
+} from "@/lib/trading-cultures";
 import { PresetEraSelection } from "./preset-era-selection";
 import { PresetBuilder } from "./preset-builder";
 import Image from "next/image";
@@ -362,32 +366,26 @@ const ConfigurationStep = memo(() => {
 ConfigurationStep.displayName = "ConfigurationStep";
 
 /**
- * Ottoman Selection Step
+ * Trading Selection Step — zones et comptoirs d'une culture commerciale
  */
-const OttomanSelectionStep = memo(() => {
+const TradingSelectionStep = memo(() => {
   const path = useNavigationPath();
-  const isAreas = path.subcategoryId === "ottoman_areas";
-  const isTradePosts = path.subcategoryId === "ottoman_tradeposts";
+  const culture = findTradingCulture(path.categoryId);
+  const kind = getTradingSelectionKind(path.categoryId, path.subcategoryId);
 
-  if (isAreas) {
-    return (
-      <div className="h-full pb-20 md:pb-0">
-        <OttomanAreasSelection />
-      </div>
-    );
-  }
+  if (!culture || !kind) return null;
 
-  if (isTradePosts) {
-    return (
-      <div className="h-full pb-20 md:pb-0">
-        <OttomanTradePostsSelection />
-      </div>
-    );
-  }
-
-  return null;
+  return (
+    <div className="h-full pb-20 md:pb-0">
+      {kind === "areas" ? (
+        <TradingAreasSelection cultureId={culture.id} />
+      ) : (
+        <TradePostsSelection cultureId={culture.id} />
+      )}
+    </div>
+  );
 });
-OttomanSelectionStep.displayName = "OttomanSelectionStep";
+TradingSelectionStep.displayName = "TradingSelectionStep";
 
 /**
  * Modal content router
@@ -403,7 +401,7 @@ const ModalContent = memo(() => {
         {currentStep === "category" && <CategoryStep />}
         {currentStep === "subcategory" && <SubcategoryStep />}
         {currentStep === "element" && <ElementStep />}
-        {currentStep === "ottoman_selection" && <OttomanSelectionStep />}
+        {currentStep === "trading_selection" && <TradingSelectionStep />}
         {currentStep === "configuration" && <ConfigurationStep />}
         {currentStep === "preset_era" && <PresetEraSelection />}
         {currentStep === "preset_selection" && <PresetBuilder />}

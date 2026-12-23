@@ -20,18 +20,18 @@ import {
   getGoodNameFromPriorityEra,
   getItemIconLocal,
 } from "@/lib/utils";
-import type { HydratedOttomanTradePost } from "@/lib/db/data-hydration";
+import type { HydratedTradePost } from "@/lib/db/data-hydration";
 import Image from "next/image";
 import { parseRankGoodKey } from "@/resolvers/goods-keys";
 
 interface TradePostCardProps {
-  tradePost: HydratedOttomanTradePost;
+  tradePost: HydratedTradePost;
   userSelections: string[][];
   onRemove: (id: string) => void;
   onToggleHidden: (id: string) => void;
   onToggleLevel: (
     id: string,
-    level: keyof HydratedOttomanTradePost["levels"],
+    level: keyof HydratedTradePost["levels"],
   ) => void;
 }
 

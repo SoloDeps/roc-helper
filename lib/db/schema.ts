@@ -61,6 +61,8 @@ export interface UserWonderEntity {
 export class RocWikiDB extends Dexie {
   buildings!: Table<BuildingEntity, string>;
   technos!: Table<TechnoEntity, string>;
+  // Zones et comptoirs de TOUTES les cultures commerciales, distinguées par le
+  // préfixe d'id (`lib/trading-cultures.ts`). Nom historique : pas de migration.
   ottomanAreas!: Table<OttomanAreaEntity, string>;
   ottomanTradePosts!: Table<OttomanTradePostEntity, string>;
   campaigns!: Table<CampaignEntity, string>;
@@ -135,18 +137,4 @@ export async function resetWikiDB(): Promise<void> {
     wikiDbInstance = null;
   }
   getWikiDB();
-}
-
-export function areaIndexToId(index: number): string {
-  return `oa_${index}`;
-}
-export function idToAreaIndex(id: string): number {
-  return parseInt(id.replace("oa_", ""));
-}
-
-export function tradePostIndexToId(index: number): string {
-  return `otp_${index}`;
-}
-export function idToTradePostIndex(id: string): number {
-  return parseInt(id.replace("otp_", ""));
 }

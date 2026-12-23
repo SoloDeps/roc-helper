@@ -17,18 +17,18 @@ import { useUIStore } from "@/lib/stores/ui-store";
 import {
   useBuildings,
   useTechnos,
-  useOttomanAreas,
-  useOttomanTradePosts,
+  useTradingAreas,
+  useTradePosts,
   useRemoveBuilding,
   useUpdateBuildingQuantity,
   useToggleBuildingHidden,
   useRemoveTechnosByEra,
   useToggleTechnosByEra,
-  useRemoveOttomanArea,
-  useToggleOttomanAreaHidden,
-  useRemoveOttomanTradePost,
-  useToggleOttomanTradePostHidden,
-  useToggleOttomanTradePostLevel,
+  useRemoveTradingArea,
+  useToggleTradingAreaHidden,
+  useRemoveTradePost,
+  useToggleTradePostHidden,
+  useToggleTradePostLevel,
   useCampaigns,
   useRemoveCampaignRegionsByEra,
   useToggleCampaignRegionsByEra,
@@ -36,20 +36,21 @@ import {
 import { useBuildingSelections } from "@/hooks/use-building-selections";
 import {
   toggleHideAllBuildings,
-  toggleHideAllOttomanAreas,
-  toggleHideAllOttomanTradePosts,
+  toggleHideAllAreas,
+  toggleHideAllTradePosts,
 } from "@/lib/db/hide-show-utils";
 import {
   deleteAllBuildings,
   deleteAllTechnologies,
-  deleteAllOttomanAreas,
-  deleteAllOttomanTradePosts,
+  deleteAllAreas,
+  deleteAllTradePosts,
   deleteAllCampaigns,
 } from "@/lib/db/delete-utils";
 import { ERA_ORDER } from "@/data/config";
 import { ERA_ID_TO_ABBR } from "@/lib/era-mappings";
 import { EraCode } from "@/types/shared";
 import { CATALOG } from "@/lib/catalog";
+import { TRADING_CULTURES } from "@/lib/trading-cultures";
 import { getCampaignsByEra } from "@/data/campaigns/campaigns-registry";
 import { ERAS } from "@/lib/catalog";
 import { type EraAbbr } from "@/lib/constants";
@@ -146,8 +147,8 @@ export function ItemList() {
   // États de chargement individuels
   const buildingsData = useBuildings();
   const technosData = useTechnos();
-  const areasData = useOttomanAreas();
-  const tradePostsData = useOttomanTradePosts();
+  const areasData = useTradingAreas();
+  const tradePostsData = useTradePosts();
   const campaignsData = useCampaigns();
 
   //  Détection du chargement initial
@@ -172,11 +173,11 @@ export function ItemList() {
   const toggleHidden = useToggleBuildingHidden();
   const removeTechnosByEra = useRemoveTechnosByEra();
   const toggleTechnosByEra = useToggleTechnosByEra();
-  const removeArea = useRemoveOttomanArea();
-  const toggleAreaHidden = useToggleOttomanAreaHidden();
-  const removeTradePost = useRemoveOttomanTradePost();
-  const toggleTradePostHidden = useToggleOttomanTradePostHidden();
-  const toggleTradePostLevel = useToggleOttomanTradePostLevel();
+  const removeArea = useRemoveTradingArea();
+  const toggleAreaHidden = useToggleTradingAreaHidden();
+  const removeTradePost = useRemoveTradePost();
+  const toggleTradePostHidden = useToggleTradePostHidden();
+  const toggleTradePostLevel = useToggleTradePostLevel();
   const removeCampaignsByEra = useRemoveCampaignRegionsByEra();
   const toggleCampaignsByEra = useToggleCampaignRegionsByEra();
 
@@ -223,24 +224,33 @@ export function ItemList() {
     return filtered;
   }, [campaignsByEra, hideCampaigns, hideHidden]);
 
-  // FILTER OTTOMAN
-  const filteredAreas = useMemo(() => {
-    let filtered = [...areas];
-    if (location && location !== "ottoman") {
-      filtered = [];
-    }
-    if (hideHidden) filtered = filtered.filter((a) => !a.hidden);
-    return filtered;
-  }, [areas, location, hideHidden]);
-
-  const filteredTradePosts = useMemo(() => {
-    let filtered = [...tradePosts];
-    if (location && location !== "ottoman") {
-      filtered = [];
-    }
-    if (hideHidden) filtered = filtered.filter((tp) => !tp.hidden);
-    return filtered;
-  }, [tradePosts, location, hideHidden]);
+  // CULTURES COMMERCIALES — zones et comptoirs, triés et filtrés par culture.
+  // `areas` / `tradePosts` gardent les éléments masqués (compteurs), `visible*` non.
+  const tradingSections = useMemo(
+    () =>
+      TRADING_CULTURES.filter((c) => !location || location === c.id).map(
+        (culture) => {
+          const cultureAreas = areas
+            .filter((a) => a.culture === culture.id)
+            .sort((a, b) => a.areaIndex - b.areaIndex);
+          const culturePosts = tradePosts
+            .filter((tp) => tp.culture === culture.id)
+            .sort((a, b) => a.area - b.area);
+          return {
+            culture,
+            areasId: `${culture.id}-areas`,
+            tradePostsId: `${culture.id}-tradeposts`,
+            areas: cultureAreas,
+            tradePosts: culturePosts,
+            visibleAreas: cultureAreas.filter((a) => !hideHidden || !a.hidden),
+            visibleTradePosts: culturePosts.filter(
+              (tp) => !hideHidden || !tp.hidden,
+            ),
+          };
+        },
+      ),
+    [areas, tradePosts, location, hideHidden],
+  );
 
   // GROUP BUILDINGS BY CATEGORY + ELEMENT
   const buildingsByElement = useMemo(() => {
@@ -380,12 +390,9 @@ export function ItemList() {
       ids.push(`element-${groupKey}`);
     });
 
-    if (filteredAreas.length > 0) {
-      ids.push("ottoman-areas");
-    }
-
-    if (filteredTradePosts.length > 0) {
-      ids.push("ottoman-tradeposts");
+    for (const section of tradingSections) {
+      if (section.visibleAreas.length > 0) ids.push(section.areasId);
+      if (section.visibleTradePosts.length > 0) ids.push(section.tradePostsId);
     }
 
     return ids;
@@ -394,8 +401,7 @@ export function ItemList() {
     technosByEra,
     hideTechnos,
     buildingsByElement,
-    filteredAreas,
-    filteredTradePosts,
+    tradingSections,
   ]);
 
   //  Handle expand all trigger
@@ -425,14 +431,14 @@ export function ItemList() {
       currentCounts.set(accordionId, buildingsInElement.length);
     });
 
-    // Count ottoman areas
-    if (filteredAreas.length > 0) {
-      currentCounts.set("ottoman-areas", areas.length);
-    }
-
-    // Count ottoman trade posts
-    if (filteredTradePosts.length > 0) {
-      currentCounts.set("ottoman-tradeposts", tradePosts.length);
+    // Count areas and trade posts of each trading culture
+    for (const section of tradingSections) {
+      if (section.visibleAreas.length > 0) {
+        currentCounts.set(section.areasId, section.areas.length);
+      }
+      if (section.visibleTradePosts.length > 0) {
+        currentCounts.set(section.tradePostsId, section.tradePosts.length);
+      }
     }
 
     // Detect which accordions have new items
@@ -458,10 +464,7 @@ export function ItemList() {
     technosByEra,
     hideTechnos,
     buildingsByElement,
-    filteredAreas.length,
-    areas.length,
-    filteredTradePosts.length,
-    tradePosts.length,
+    tradingSections,
     addToAccordionsState,
   ]);
 
@@ -576,62 +579,71 @@ export function ItemList() {
       };
     });
 
-    // Ottoman areas drawer
-    if (filteredAreas.length > 0) {
-      data["ottoman-areas"] = {
-        title: "Areas",
-        allHidden: areas.every((a) => a.hidden),
-        onToggleAllHidden: async () => {
-          await toggleHideAllOttomanAreas();
-          queryClient.invalidateQueries({
-            queryKey: ["ottoman-areas"],
-            refetchType: "all",
-          });
-        },
-        onDeleteAll: async () => {
-          await deleteAllOttomanAreas();
-          queryClient.invalidateQueries({
-            queryKey: ["ottoman-areas"],
-            refetchType: "all",
-          });
-        },
-        deleteConfirmMessage: (
-          <>
-            This action cannot be <b>undone</b>.
-            <br />
-            This will permanently delete <b>all Ottoman areas</b>.
-          </>
-        ),
-      };
-    }
-
-    // Ottoman trade posts drawer
-    if (filteredTradePosts.length > 0) {
-      data["ottoman-tradeposts"] = {
-        title: "Trade Posts",
-        allHidden: tradePosts.every((tp) => tp.hidden),
-        onToggleAllHidden: async () => {
-          await toggleHideAllOttomanTradePosts();
-          queryClient.invalidateQueries({
-            queryKey: ["ottoman-tradeposts"],
-            refetchType: "all",
-          });
-        },
-        onDeleteAll: async () => {
-          await deleteAllOttomanTradePosts();
-          queryClient.invalidateQueries({
-            queryKey: ["ottoman-tradeposts"],
-            refetchType: "all",
-          });
-        },
-        deleteConfirmMessage: (
-          <>
-            This action cannot be <b>undone</b>.
-            <br />
-            This will permanently delete <b>all Ottoman trade posts</b>.
-          </>
-        ),
-      };
+    // Trading cultures drawers
+    for (const section of tradingSections) {
+      const { culture } = section;
+      if (section.visibleAreas.length > 0) {
+        data[section.areasId] = {
+          title: "Areas",
+          allHidden: section.areas.every((a) => a.hidden),
+          onToggleAllHidden: async () => {
+            await toggleHideAllAreas(culture.id);
+            queryClient.invalidateQueries({
+              queryKey: ["ottoman-areas"],
+              refetchType: "all",
+            });
+          },
+          onDeleteAll: async () => {
+            await deleteAllAreas(culture.id);
+            queryClient.invalidateQueries({
+              queryKey: ["ottoman-areas"],
+              refetchType: "all",
+            });
+          },
+          deleteConfirmMessage: (
+            <>
+              This action cannot be <b>undone</b>.
+              <br />
+              This will permanently delete{" "}
+              <b>
+                all {culture.shortName} areas
+              </b>
+              .
+            </>
+          ),
+        };
+      }
+      if (section.visibleTradePosts.length > 0) {
+        data[section.tradePostsId] = {
+          title: "Trade Posts",
+          allHidden: section.tradePosts.every((tp) => tp.hidden),
+          onToggleAllHidden: async () => {
+            await toggleHideAllTradePosts(culture.id);
+            queryClient.invalidateQueries({
+              queryKey: ["ottoman-tradeposts"],
+              refetchType: "all",
+            });
+          },
+          onDeleteAll: async () => {
+            await deleteAllTradePosts(culture.id);
+            queryClient.invalidateQueries({
+              queryKey: ["ottoman-tradeposts"],
+              refetchType: "all",
+            });
+          },
+          deleteConfirmMessage: (
+            <>
+              This action cannot be <b>undone</b>.
+              <br />
+              This will permanently delete{" "}
+              <b>
+                all {culture.shortName} trade posts
+              </b>
+              .
+            </>
+          ),
+        };
+      }
     }
 
     return data;
@@ -644,10 +656,7 @@ export function ItemList() {
     hideTechnos,
     technos,
     buildingsByElement,
-    filteredAreas,
-    areas,
-    filteredTradePosts,
-    tradePosts,
+    tradingSections,
     toggleTechnosByEra,
   ]);
 
@@ -883,98 +892,58 @@ export function ItemList() {
             </React.Fragment>
           ))}
 
-          {/* OTTOMAN SECTION — single header for both areas and trade posts */}
-          {(filteredAreas.length > 0 || filteredTradePosts.length > 0) && (
-            <SectionHeader label="Ottoman Empire" />
-          )}
+          {/* TRADING CULTURES — un en-tête par culture, zones puis comptoirs */}
+          {tradingSections.map((section) => (
+            <React.Fragment key={section.culture.id}>
+              {(section.visibleAreas.length > 0 ||
+                section.visibleTradePosts.length > 0) && (
+                <SectionHeader label={section.culture.name} />
+              )}
 
-          {/* OTTOMAN AREAS ACCORDION */}
-          {filteredAreas.length > 0 && (
-            <>
-              <ReusableAccordion
-                id="ottoman-areas"
-                title="Areas"
-                selectedCount={filteredAreas.length}
-                hiddenCount={areas.filter((a) => a.hidden).length}
-                allHidden={areas.every((a) => a.hidden)}
-                onToggleAllHidden={async () => {
-                  await toggleHideAllOttomanAreas();
-                  queryClient.invalidateQueries({
-                    queryKey: ["ottoman-areas"],
-                    refetchType: "all",
-                  });
-                }}
-                onDeleteAll={async () => {
-                  await deleteAllOttomanAreas();
-                  queryClient.invalidateQueries({
-                    queryKey: ["ottoman-areas"],
-                    refetchType: "all",
-                  });
-                }}
-                deleteConfirmMessage={
-                  <>
-                    This action cannot be <b>undone</b>.
-                    <br />
-                    This will permanently delete <b>all Ottoman areas</b>.
-                  </>
-                }
-                inlineSubtitle
-                onOpenMobileActions={() => setActiveDrawer("ottoman-areas")}
-              >
-                {[...filteredAreas]
-                  .sort((a, b) => a.areaIndex - b.areaIndex)
-                  .map((area) => (
+              {section.visibleAreas.length > 0 && (
+                <ReusableAccordion
+                  id={section.areasId}
+                  title="Areas"
+                  selectedCount={section.visibleAreas.length}
+                  hiddenCount={section.areas.filter((a) => a.hidden).length}
+                  allHidden={drawerData[section.areasId].allHidden}
+                  onToggleAllHidden={drawerData[section.areasId].onToggleAllHidden}
+                  onDeleteAll={drawerData[section.areasId].onDeleteAll}
+                  deleteConfirmMessage={
+                    drawerData[section.areasId].deleteConfirmMessage
+                  }
+                  inlineSubtitle
+                  onOpenMobileActions={() => setActiveDrawer(section.areasId)}
+                >
+                  {section.visibleAreas.map((a) => (
                     <AreaCard
-                      key={area.id}
-                      area={area}
+                      key={a.id}
+                      area={a}
                       userSelections={userSelections}
                       onRemove={(id) => removeArea.mutate(id)}
                       onToggleHidden={(id) => toggleAreaHidden.mutate(id)}
                     />
                   ))}
-              </ReusableAccordion>
-            </>
-          )}
+                </ReusableAccordion>
+              )}
 
-          {/* OTTOMAN TRADE POSTS ACCORDION */}
-          {filteredTradePosts.length > 0 && (
-            <>
-              <ReusableAccordion
-                id="ottoman-tradeposts"
-                title="Trade Posts"
-                selectedCount={filteredTradePosts.length}
-                hiddenCount={tradePosts.filter((tp) => tp.hidden).length}
-                allHidden={tradePosts.every((tp) => tp.hidden)}
-                onToggleAllHidden={async () => {
-                  await toggleHideAllOttomanTradePosts();
-                  queryClient.invalidateQueries({
-                    queryKey: ["ottoman-tradeposts"],
-                    refetchType: "all",
-                  });
-                }}
-                onDeleteAll={async () => {
-                  await deleteAllOttomanTradePosts();
-                  queryClient.invalidateQueries({
-                    queryKey: ["ottoman-tradeposts"],
-                    refetchType: "all",
-                  });
-                }}
-                deleteConfirmMessage={
-                  <>
-                    This action cannot be <b>undone</b>.
-                    <br />
-                    This will permanently delete <b>all Ottoman trade posts</b>.
-                  </>
-                }
-                helpText="Check the level checkboxes on cards to mark as completed or hidden"
-                inlineSubtitle
-                onOpenMobileActions={() =>
-                  setActiveDrawer("ottoman-tradeposts")
-                }
-              >
-                {[...filteredTradePosts]
-                  .sort((a, b) => a.area - b.area)
-                  .map((tp) => (
+              {section.visibleTradePosts.length > 0 && (
+                <ReusableAccordion
+                  id={section.tradePostsId}
+                  title="Trade Posts"
+                  selectedCount={section.visibleTradePosts.length}
+                  hiddenCount={section.tradePosts.filter((tp) => tp.hidden).length}
+                  allHidden={drawerData[section.tradePostsId].allHidden}
+                  onToggleAllHidden={drawerData[section.tradePostsId].onToggleAllHidden}
+                  onDeleteAll={drawerData[section.tradePostsId].onDeleteAll}
+                  deleteConfirmMessage={
+                    drawerData[section.tradePostsId].deleteConfirmMessage
+                  }
+                  helpText="Check the level checkboxes on cards to mark as completed or hidden"
+                  inlineSubtitle
+                  onOpenMobileActions={() => setActiveDrawer(section.tradePostsId)}
+                >
+                  {section.visibleTradePosts.map((tp) => (
                     <TradePostCard
                       key={tp.id}
                       tradePost={tp}
@@ -986,9 +955,10 @@ export function ItemList() {
                       }
                     />
                   ))}
-              </ReusableAccordion>
-            </>
-          )}
+                </ReusableAccordion>
+              )}
+            </React.Fragment>
+          ))}
         </Accordion>
       </div>
 

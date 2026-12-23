@@ -10,6 +10,7 @@ import {
   getImageForItem,
   type NavigableItem,
 } from "@/lib/catalog";
+import { getTradingSelectionKind } from "@/lib/trading-cultures";
 
 /**
  * Construire l'ID complet d'un building au format: category_subcategory_building
@@ -49,11 +50,8 @@ export function getChildren(parentId: string): NavigableItem[] {
   for (const cat of categories) {
     const subcategory = cat.subcategories?.find((sub) => sub.id === parentId);
     if (subcategory) {
-      //  Pour Ottoman, seules areas et tradeposts sont gérés via ottoman_selection step
-      if (
-        cat.id === "ottoman" &&
-        ["ottoman_areas", "ottoman_tradeposts"].includes(parentId)
-      ) {
+      //  Zones et comptoirs des cultures commerciales : étape trading_selection
+      if (getTradingSelectionKind(cat.id, parentId)) {
         return [];
       }
 

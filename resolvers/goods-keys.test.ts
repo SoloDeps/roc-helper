@@ -3,7 +3,7 @@ import { isRankGoodKey, parseRankGoodKey, GOOD_RANKS } from "./goods-keys";
 import { TECHNOLOGY_REGISTRY } from "@/data/technos-registry";
 import { ELEMENT_DATA_REGISTRY } from "@/data/registry";
 import * as WONDER_GOODS from "@/data/wonders/goods-costs";
-import { getAllTradePosts, getAvailableAreas, getAreaData } from "@/lib/ottoman-data-loader";
+import { TRADING_CULTURES, getAllTradePosts } from "@/lib/trading-cultures";
 import { getGoodNameFromPriorityEra, getItemIconLocal } from "@/lib/utils";
 import { buildingsAbbr } from "@/lib/constants";
 import type { BuildingData, TechnoData } from "@/types/shared";
@@ -43,11 +43,11 @@ function realGoodKeys(): string[] {
   }
 
   // `getAreaData` rend un `Good[]` PLAT, pas un objet indexé par niveau.
-  for (const areaIndex of getAvailableAreas()) {
-    for (const g of getAreaData(areaIndex) ?? []) keys.add(g.resource);
+  for (const { areas } of TRADING_CULTURES) {
+    for (const g of Object.values(areas).flat()) keys.add(g.resource);
   }
 
-  for (const tp of getAllTradePosts()) {
+  for (const tp of TRADING_CULTURES.flatMap((c) => getAllTradePosts(c.id))) {
     for (const goods of Object.values(tp.levels ?? {})) {
       if (Array.isArray(goods)) for (const g of goods) keys.add(g.resource);
     }
@@ -251,22 +251,22 @@ describe("call site — la résolution du nom de bien (étape 5)", () => {
 });
 
 describe("call site — lib/db/data-hydration.ts, classement bien vs ressource (étape 5)", () => {
-  it("≡ le test de préfixe, sur toutes les ressources ottomanes réelles", () => {
-    const ottoman = new Set<string>();
-    for (const areaIndex of getAvailableAreas()) {
-      for (const g of getAreaData(areaIndex) ?? []) ottoman.add(g.resource);
+  it("≡ le test de préfixe, sur toutes les ressources ottomanes et baltes réelles", () => {
+    const trading = new Set<string>();
+    for (const { areas } of TRADING_CULTURES) {
+      for (const g of Object.values(areas).flat()) trading.add(g.resource);
     }
-    for (const tp of getAllTradePosts()) {
+    for (const tp of TRADING_CULTURES.flatMap((c) => getAllTradePosts(c.id))) {
       for (const goods of Object.values(tp.levels ?? {})) {
-        if (Array.isArray(goods)) for (const g of goods) ottoman.add(g.resource);
+        if (Array.isArray(goods)) for (const g of goods) trading.add(g.resource);
       }
     }
 
-    expect(ottoman.size).toBeGreaterThan(10);
+    expect(trading.size).toBeGreaterThan(10);
     // Il DOIT y avoir des clés de rang, sinon le test ne prouve rien.
-    expect([...ottoman].some((r) => OLD_PREFIX.test(r.toLowerCase()))).toBe(true);
+    expect([...trading].some((r) => OLD_PREFIX.test(r.toLowerCase()))).toBe(true);
 
-    const divergences = [...ottoman].filter((resource) => {
+    const divergences = [...trading].filter((resource) => {
       const normalized = resource.toLowerCase();
       return OLD_PREFIX.test(normalized) !== isRankGoodKey(normalized);
     });

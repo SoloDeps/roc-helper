@@ -1,12 +1,16 @@
 "use client";
 
-import { getWikiDB, areaIndexToId } from "./schema";
+import { getWikiDB } from "./schema";
 import {
   getTechnologiesByEra,
   TECHNOLOGY_REGISTRY,
 } from "@/data/technos-registry";
 import { getBuildingData } from "@/lib/element-data-loader";
-import { getAreaData, getTradePostByIndex } from "@/lib/ottoman-data-loader";
+import {
+  parseAreaId,
+  parseTradePostId,
+  type TradingCultureId,
+} from "@/lib/trading-cultures";
 import { getEraAbbr } from "@/lib/era-mappings";
 import { slugify } from "@/lib/utils";
 import { DEFAULT_MAX_QTY } from "@/data/config";
@@ -53,8 +57,9 @@ export interface HydratedBuilding {
   hidden: boolean;
 }
 
-export interface HydratedOttomanArea {
+export interface HydratedArea {
   id: string;
+  culture: TradingCultureId;
   areaIndex: number;
   costs: {
     resources: Record<string, number>;
@@ -63,8 +68,9 @@ export interface HydratedOttomanArea {
   hidden: boolean;
 }
 
-export interface HydratedOttomanTradePost {
+export interface HydratedTradePost {
   id: string;
+  culture: TradingCultureId;
   name: string;
   area: number;
   resource: string;
@@ -240,35 +246,25 @@ export async function getAllHydratedBuildings(): Promise<HydratedBuilding[]> {
 }
 
 // ============================================================================
-// OTTOMAN AREAS
+// ZONES DES CULTURES COMMERCIALES
 // ============================================================================
 
-export async function getHydratedOttomanArea(
-  areaIndex: number,
-): Promise<HydratedOttomanArea | null> {
-  const db = getWikiDB();
-  const id = areaIndexToId(areaIndex);
-  const userState = await db.ottomanAreas.get(id);
+export async function getHydratedArea(
+  id: string,
+): Promise<HydratedArea | null> {
+  const parsed = parseAreaId(id);
+  if (!parsed) return null;
+  const { culture, areaIndex } = parsed;
 
-  const areaData = getAreaData(areaIndex);
-  if (!areaData) return null;
+  const db = getWikiDB();
+  const userState = await db.ottomanAreas.get(id);
 
   const resources: Record<string, number> = {};
   const goods: Array<{ resource: string; amount: number }> = [];
-  const ottomanGoods = [
-    "wheat",
-    "pomegranate",
-    "confection",
-    "syrup",
-    "mohair",
-    "apricot",
-    "tea",
-    "brocade",
-  ];
 
-  areaData.forEach((item) => {
+  culture.areas[areaIndex].forEach((item) => {
     const resourceName = item.resource.toLowerCase();
-    if (ottomanGoods.includes(resourceName)) {
+    if (culture.goods.includes(resourceName)) {
       goods.push({ resource: slugify(resourceName), amount: item.amount });
     } else {
       resources[resourceName] = item.amount;
@@ -277,23 +273,22 @@ export async function getHydratedOttomanArea(
 
   return {
     id,
+    culture: culture.id,
     areaIndex,
     costs: { resources, goods },
     hidden: userState ? !!userState.hidden : false,
   };
 }
 
-export async function getAllHydratedOttomanAreas(): Promise<
-  HydratedOttomanArea[]
+export async function getAllHydratedAreas(): Promise<
+  HydratedArea[]
 > {
   const db = getWikiDB();
   const userStates = await db.ottomanAreas.toArray();
-  const result: HydratedOttomanArea[] = [];
+  const result: HydratedArea[] = [];
 
   for (const state of userStates) {
-    const match = state.id.match(/^oa_(\d+)$/);
-    if (!match) continue;
-    const hydrated = await getHydratedOttomanArea(parseInt(match[1]));
+    const hydrated = await getHydratedArea(state.id);
     if (hydrated) result.push(hydrated);
   }
 
@@ -301,28 +296,19 @@ export async function getAllHydratedOttomanAreas(): Promise<
 }
 
 // ============================================================================
-// OTTOMAN TRADE POSTS
+// COMPTOIRS DES CULTURES COMMERCIALES
 // ============================================================================
 
 function calculateTradePostCosts(
   tradePostData: {
     levels: { [key: number]: Array<{ resource: string; amount: number }> };
   },
-  checkedLevels: HydratedOttomanTradePost["levels"],
-): HydratedOttomanTradePost["costs"] {
-  const costs: HydratedOttomanTradePost["costs"] = { resources: {}, goods: [] };
+  checkedLevels: HydratedTradePost["levels"],
+  cultureGoods: string[],
+): HydratedTradePost["costs"] {
+  const costs: HydratedTradePost["costs"] = { resources: {}, goods: [] };
   const goodsMap = new Map<string, number>();
-  const ottomanGoods = [
-    "wheat",
-    "pomegranate",
-    "confection",
-    "syrup",
-    "mohair",
-    "apricot",
-    "tea",
-    "brocade",
-  ];
-  const levelMapping: Record<keyof HydratedOttomanTradePost["levels"], number> =
+  const levelMapping: Record<keyof HydratedTradePost["levels"], number> =
     {
       unlock: 1,
       lvl2: 2,
@@ -335,7 +321,7 @@ function calculateTradePostCosts(
   Object.entries(checkedLevels).forEach(([levelKey, isChecked]) => {
     if (isChecked) return;
     const levelNum =
-      levelMapping[levelKey as keyof HydratedOttomanTradePost["levels"]];
+      levelMapping[levelKey as keyof HydratedTradePost["levels"]];
     const levelData = tradePostData.levels?.[levelNum];
     if (!levelData || !Array.isArray(levelData)) return;
 
@@ -349,7 +335,7 @@ function calculateTradePostCosts(
         normalizedResource = slugify(resourceName);
       }
       if (
-        ottomanGoods.includes(resourceName) ||
+        cultureGoods.includes(resourceName) ||
         isRankGoodKey(normalizedResource)
       ) {
         const normalized = slugify(resourceName);
@@ -368,17 +354,15 @@ function calculateTradePostCosts(
   return costs;
 }
 
-export async function getHydratedOttomanTradePost(
+export async function getHydratedTradePost(
   id: string,
-): Promise<HydratedOttomanTradePost | null> {
+): Promise<HydratedTradePost | null> {
+  const parsed = parseTradePostId(id);
+  if (!parsed) return null;
+  const { culture, tradePost: tradePostData } = parsed;
+
   const db = getWikiDB();
   const userState = await db.ottomanTradePosts.get(id);
-  const match = id.match(/^otp_(\d+)$/);
-  if (!match) return null;
-
-  const tradePostIndex = parseInt(match[1]);
-  const tradePostData = getTradePostByIndex(tradePostIndex);
-  if (!tradePostData) return null;
 
   const rawLevels = userState?.levels ?? {
     unlock: 0,
@@ -388,7 +372,7 @@ export async function getHydratedOttomanTradePost(
     lvl5: 0,
     lvl6: 0,
   };
-  const levels: HydratedOttomanTradePost["levels"] = {
+  const levels: HydratedTradePost["levels"] = {
     unlock: !!rawLevels.unlock,
     lvl2: !!rawLevels.lvl2,
     lvl3: !!rawLevels.lvl3,
@@ -405,24 +389,25 @@ export async function getHydratedOttomanTradePost(
 
   return {
     id,
+    culture: culture.id,
     name: tradePostData.name,
     area: tradePostData.area,
     resource: tradePostData.resource,
     levels,
-    costs: calculateTradePostCosts(sourceData, levels),
+    costs: calculateTradePostCosts(sourceData, levels, culture.goods),
     sourceData,
     hidden: userState ? !!userState.hidden : false,
   };
 }
 
-export async function getAllHydratedOttomanTradePosts(): Promise<
-  HydratedOttomanTradePost[]
+export async function getAllHydratedTradePosts(): Promise<
+  HydratedTradePost[]
 > {
   const db = getWikiDB();
   const userStates = await db.ottomanTradePosts.toArray();
-  const result: HydratedOttomanTradePost[] = [];
+  const result: HydratedTradePost[] = [];
   for (const state of userStates) {
-    const hydrated = await getHydratedOttomanTradePost(state.id);
+    const hydrated = await getHydratedTradePost(state.id);
     if (hydrated) result.push(hydrated);
   }
   return result;

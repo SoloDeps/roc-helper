@@ -112,12 +112,12 @@ export interface TechnoData {
   rewards?: Reward[]; // Structured rewards (nouveau format)
 }
 
-// OTTOMAN - AREAS
+// CULTURES COMMERCIALES (ottomane, balte) - ZONES
 export interface OttomanAreaData {
   [key: number]: Good[];
 }
 
-// OTTOMAN - TRADE POSTS
+// CULTURES COMMERCIALES - COMPTOIRS
 export type TradePostLevels = {
   [level: number]: Good[];
 } & {
@@ -129,10 +129,12 @@ export type TradePostLevels = {
 };
 
 export interface TradePostData {
+  /** Numéro du jeu, clé Dexie. Absent côté ottoman : la position y sert de clé. */
+  gameId?: number;
   area: number;
   name: string;
   resource: string; // "wheat", "pomegranate", etc.
-  levels: TradePostLevels; // 5 niveaux min, 6 pour les non-premium
+  levels: TradePostLevels; // 5 niveaux min, 6 si le dernier est connu
 }
 
 // ERA GOODS

@@ -6,8 +6,8 @@ import { useBuildingSelections } from "@/hooks/use-building-selections";
 import {
   useBuildings,
   useTechnos,
-  useOttomanAreas,
-  useOttomanTradePosts,
+  useTradingAreas,
+  useTradePosts,
   useCampaigns,
 } from "@/hooks/use-database";
 import {
@@ -73,8 +73,8 @@ function getDifferenceColor(difference: number): string {
 function useAllEntities() {
   const buildingsData = useBuildings();
   const technosData = useTechnos();
-  const areasData = useOttomanAreas();
-  const tradePostsData = useOttomanTradePosts();
+  const areasData = useTradingAreas();
+  const tradePostsData = useTradePosts();
   const campaignsData = useCampaigns();
 
   //  AMÉLIORATION: Détection plus précise du loading
@@ -100,8 +100,8 @@ function useAllEntities() {
 function useTotalCosts(
   buildings: ReturnType<typeof useBuildings>,
   technos: ReturnType<typeof useTechnos>,
-  areas: ReturnType<typeof useOttomanAreas>,
-  tradePosts: ReturnType<typeof useOttomanTradePosts>,
+  areas: ReturnType<typeof useTradingAreas>,
+  tradePosts: ReturnType<typeof useTradePosts>,
   campaigns?: ReturnType<typeof useCampaigns>,
 ) {
   return useMemo(() => {

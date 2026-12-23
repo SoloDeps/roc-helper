@@ -5,10 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { buttonVariants } from "@/components/ui/button";
 import { useFiltersStore } from "@/lib/stores/filters-store";
+import { TRADING_CULTURES } from "@/lib/trading-cultures";
 import {
   useBuildings,
-  useOttomanAreas,
-  useOttomanTradePosts,
+  useTradingAreas,
+  useTradePosts,
 } from "@/hooks/use-database";
 import { useId, useMemo } from "react";
 import { Filter, X } from "lucide-react";
@@ -30,8 +31,8 @@ export function FiltersDrawer() {
   // Store
   const filters = useFiltersStore();
   const buildings = useBuildings() ?? [];
-  const areas = useOttomanAreas() ?? [];
-  const tradePosts = useOttomanTradePosts() ?? [];
+  const areas = useTradingAreas() ?? [];
+  const tradePosts = useTradePosts() ?? [];
 
   // Extract unique values
   const { availableTypes, availableLocations } = useMemo(() => {
@@ -43,12 +44,14 @@ export function FiltersDrawer() {
       new Set(buildings.map((b) => b.category).filter(Boolean)),
     );
 
-    // Add "ottoman" if there are areas or trade posts
-    if (
-      (areas.length > 0 || tradePosts.length > 0) &&
-      !locations.includes("ottoman")
-    ) {
-      locations.push("ottoman");
+    // Add trading cultures that have areas or trade posts
+    for (const { id } of TRADING_CULTURES) {
+      if (
+        !locations.includes(id) &&
+        [...areas, ...tradePosts].some((item) => item.culture === id)
+      ) {
+        locations.push(id);
+      }
     }
 
     return {

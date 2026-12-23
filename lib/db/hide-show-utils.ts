@@ -2,6 +2,7 @@
 
 import { getWikiDB } from "@/lib/db/schema";
 import { getEraAbbr } from "@/lib/era-mappings";
+import { getTradingCulture, type TradingCultureId } from "@/lib/trading-cultures";
 
 // ============================================================================
 // BUILDINGS
@@ -76,59 +77,33 @@ export async function toggleHideAllTechnosByEra(eraId: string): Promise<void> {
 }
 
 // ============================================================================
-// OTTOMAN AREAS
+// ZONES ET COMPTOIRS — une seule culture à la fois, les tables sont partagées
 // ============================================================================
 
-export async function hideAllOttomanAreas(): Promise<void> {
+export async function toggleHideAllAreas(
+  cultureId: TradingCultureId,
+): Promise<void> {
   const db = getWikiDB();
-  const areas = await db.ottomanAreas.toArray();
-  const updates = areas
-    .filter((a) => !a.hidden)
-    .map((a) => ({ ...a, hidden: 1 as number }));
-  if (updates.length > 0) await db.ottomanAreas.bulkPut(updates);
+  const areas = await db.ottomanAreas
+    .where("id")
+    .startsWith(getTradingCulture(cultureId).areaPrefix)
+    .toArray();
+  const hidden = areas.every((a) => !!a.hidden) ? 0 : 1;
+  await db.ottomanAreas.bulkPut(areas.map((a) => ({ ...a, hidden })));
 }
 
-export async function showAllOttomanAreas(): Promise<void> {
+export async function toggleHideAllTradePosts(
+  cultureId: TradingCultureId,
+): Promise<void> {
   const db = getWikiDB();
-  const areas = await db.ottomanAreas.toArray();
-  const updates = areas.map((a) => ({ ...a, hidden: 0 as number }));
-  if (updates.length > 0) await db.ottomanAreas.bulkPut(updates);
-}
-
-export async function toggleHideAllOttomanAreas(): Promise<void> {
-  const db = getWikiDB();
-  const areas = await db.ottomanAreas.toArray();
-  const allHidden = areas.every((a) => !!a.hidden);
-  if (allHidden) await showAllOttomanAreas();
-  else await hideAllOttomanAreas();
-}
-
-// ============================================================================
-// OTTOMAN TRADE POSTS
-// ============================================================================
-
-export async function hideAllOttomanTradePosts(): Promise<void> {
-  const db = getWikiDB();
-  const tradePosts = await db.ottomanTradePosts.toArray();
-  const updates = tradePosts
-    .filter((tp) => !tp.hidden)
-    .map((tp) => ({ ...tp, hidden: 1 as number }));
-  if (updates.length > 0) await db.ottomanTradePosts.bulkPut(updates);
-}
-
-export async function showAllOttomanTradePosts(): Promise<void> {
-  const db = getWikiDB();
-  const tradePosts = await db.ottomanTradePosts.toArray();
-  const updates = tradePosts.map((tp) => ({ ...tp, hidden: 0 as number }));
-  if (updates.length > 0) await db.ottomanTradePosts.bulkPut(updates);
-}
-
-export async function toggleHideAllOttomanTradePosts(): Promise<void> {
-  const db = getWikiDB();
-  const tradePosts = await db.ottomanTradePosts.toArray();
-  const allHidden = tradePosts.every((tp) => !!tp.hidden);
-  if (allHidden) await showAllOttomanTradePosts();
-  else await hideAllOttomanTradePosts();
+  const tradePosts = await db.ottomanTradePosts
+    .where("id")
+    .startsWith(getTradingCulture(cultureId).tradePostPrefix)
+    .toArray();
+  const hidden = tradePosts.every((tp) => !!tp.hidden) ? 0 : 1;
+  await db.ottomanTradePosts.bulkPut(
+    tradePosts.map((tp) => ({ ...tp, hidden })),
+  );
 }
 
 // ============================================================================
