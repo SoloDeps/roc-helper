@@ -5,6 +5,7 @@ import {
   CAMPAIGN_ERA_IDS as ERA_IDS_EXTRACT,
 } from "./campaigns";
 import { CAMPAIGN_RAW_DATA } from "@/data/campaigns/generated/campaign.generated";
+import { getItemIconLocal } from "@/lib/utils";
 import { campaign_SA } from "@/data/campaigns/01_stone_age";
 import { campaign_BA } from "@/data/campaigns/02_bronze_age";
 import { campaign_ME } from "@/data/campaigns/03_minoan_era";
@@ -228,5 +229,81 @@ describe("groupCampaignsByEra", () => {
 
   it("rend un tableau vide pour une ère inconnue", () => {
     expect(getFromExtract("pas_une_ere")).toEqual([]);
+  });
+});
+
+// HE n'a pas de saisie à la main à laquelle la confronter : ses totaux et ses
+// régions remarquables sont figés ici.
+describe("campagne de l'ère hanséatique", () => {
+  const he = getFromExtract("hanseatic_era");
+  const parId = new Map(he.map((r) => [r.id, r]));
+
+  it("25 régions, de Buda à Hamburg, 112 parties, 44,4 M de pièces d'exploration", () => {
+    expect(he.map((r) => r.id)).toEqual(
+      Array.from({ length: 25 }, (_, i) => `he_${i + 1}`),
+    );
+    expect(he[0].name).toBe("Buda");
+    expect(he[24].name).toBe("Hamburg");
+    expect(he.reduce((n, r) => n + r.parts.length, 0)).toBe(112);
+    expect(he.reduce((n, r) => n + r.scout.coins, 0)).toBe(44_400_000);
+  });
+
+  it("total des récompenses, régions et parties confondues", () => {
+    const totaux: Record<string, number> = {};
+    for (const region of he) {
+      for (const { resource, amount } of [
+        ...region.regionRewards,
+        ...region.parts.flatMap((p) => p.rewards),
+      ]) {
+        totaux[resource] = (totaux[resource] ?? 0) + amount;
+      }
+    }
+    expect(totaux).toEqual({
+      lubeck_mark: 1_203_000,
+      coins: 6_015_000,
+      food: 3_842_000,
+      research_points: 97,
+      expansion_capital_harbor: 11,
+      expansion_capital: 5,
+      trading_culture_balticnations: 10,
+      gears: 2_600,
+      wonder_orb: 2,
+    });
+  });
+
+  it("he_12 et he_25 sont les boss, à une seule partie, aux mêmes rangs qu'en LG", () => {
+    const boss = (eraId: string) =>
+      getFromExtract(eraId)
+        .filter((r) => r.boss)
+        .map((r) => ({ rang: r.id.split("_")[1], colonne: r.column, parties: r.parts.length }));
+
+    expect(boss("hanseatic_era")).toEqual([
+      { rang: "12", colonne: 8, parties: 1 },
+      { rang: "25", colonne: 17, parties: 1 },
+    ]);
+    expect(boss("hanseatic_era")).toEqual(boss("late_gothic_era"));
+    expect(he.filter((r) => r.parts.length === 1).map((r) => r.id)).toEqual(["he_12", "he_25"]);
+  });
+
+  it("les libellés gardent leurs accents", () => {
+    expect(
+      ["he_3", "he_5", "he_10", "he_12", "he_16", "he_22", "he_23"].map(
+        (id) => parId.get(id)!.name,
+      ),
+    ).toEqual([
+      "Kraków",
+      "Niepołomice Forest",
+      "Dobrzyń Land",
+      "Kraków Academy",
+      "Åland Islands",
+      "Öland",
+      "Rügen",
+    ]);
+  });
+
+  it("trading_culture_balticnations partage la carte marine ottomane", () => {
+    expect(getItemIconLocal("trading_culture_balticnations")).toBe(
+      getItemIconLocal("trading_culture_ottomanempire"),
+    );
   });
 });

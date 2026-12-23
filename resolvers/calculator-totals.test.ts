@@ -398,4 +398,20 @@ describe("calculateTotalCosts ≡ l'ancienne implémentation", () => {
     const allHidden = all.map((c) => ({ ...c, hidden: 1 }));
     expect(calculateTotalCosts([], [], [], [], allHidden).main.coins).toBeUndefined();
   });
+
+  it("la campagne HE ajoute 44,4 M de coins, moins les régions complétées ou masquées", () => {
+    const he = getCampaignsByEra("hanseatic_era");
+    const entities = he.map((r) => ({ id: r.id, cp: 0, hidden: 0 }));
+    expect(calculateTotalCosts([], [], [], [], entities).main).toEqual({ coins: 44_400_000 });
+
+    const partiel = entities.map((c) => ({
+      ...c,
+      cp: c.id === "he_12" ? 1 : 0,
+      hidden: c.id === "he_25" ? 1 : 0,
+    }));
+    const exclus = he
+      .filter((r) => r.id === "he_12" || r.id === "he_25")
+      .reduce((n, r) => n + r.scout.coins, 0);
+    expect(calculateTotalCosts([], [], [], [], partiel).main.coins).toBe(44_400_000 - exclus);
+  });
 });
